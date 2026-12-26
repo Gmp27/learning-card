@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D2C8E" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VOCABU" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <title>VOCABU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Standard-Fallback Theme: C14 Royal Sapphire */
+      --hg-bg: #0D2C8E;
+      --panel-bg: #1746A2;
+      --btn-bg: #3B82F6;
+      --btn-active-bg: #7DB2FF;
+      --border-col: #7DB2FF;
+      --card-bg: #E6F0FF;
+      --bhg: #DCEBFF;
+      --bti: #3B82F6;
+      --bti-text: #FFFFFF;
+      --bta: #7DB2FF;
+      --bta-text: #0D2C8E;
+      --text-light: #FFFFFF;
+      --btn-active-text: #0D2C8E;
+      --card-text: #0D2C8E;
+      --card-muted: #2B4FA8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Comfortaa', system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--hg-bg);
+      color: var(--text-light);
+    }
+
+    /* #hg - SeitenHintergrund */
+    #hg {
+      width: 100%;
+      height: 100dvh;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow: hidden;
+      background-color: var(--hg-bg);
+    }
+
+    .panel {
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-col);
+      border-radius: 5px;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Schwebender Status-Toast oben mittig */
+    #toast {
+      position: fixed;
+      top: 42px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background-color: var(--panel-bg);
+      color: var(--text-light);
+      border: 1px solid var(--border-col);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 9.5px;
+      font-weight: 700;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* #ues (SA) - SprachAuswahl */
+    #ues {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 5px;
+      padding: 4px;
+    }
+
+    .ues-side {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .ues-side.active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--text-light);
+    }
+    .ues-side > * {
+      pointer-events: none;
+    }
+
+    .flag-svg {
+      width: 20px;
+      height: 13px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* #ab (TA) - ThemenAuswahl */
+    #ab {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      position: relative;
+    }
+
+    .ab-top-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.35fr) 32px;
+      gap: 3px;
+      width: 100%;
+      align-items: stretch;
+    }
+
+    #topic-rows-container {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .topic-row {
+      display: grid;
+      gap: 3px;
+      width: 100%;
+    }
+    .topic-row.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .topic-row.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .topic-btn,
+    .ab-select-btn,
+    .theme-icon-btn {
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 3px;
+      gap: 3px;
+      font-size: 7.5px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.2px;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .topic-btn.active,
+    .ab-select-btn.active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--text-light);
+      font-weight: 700;
+    }
+
+    .topic-btn.placeholder {
+      cursor: default;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .topic-label {
+      overflow: visible;
+      text-overflow: clip;
+      white-space: nowrap;
+    }
+
+    /* Rahmenlose graue Counter in #ab */
+    .topic-badge {
+      border: none;
+      background-color: transparent;
+      padding: 0;
+      font-variant-numeric: tabular-nums;
+      color: #D1D5DB;
+      font-size: 7px;
+      font-weight: 700;
+      line-height: 1.05;
+      flex-shrink: 0;
+    }
+    .topic-btn.active .topic-badge {
+      color: #4B5563;
+    }
+
+    /* display: flex sorgt dafür, dass "Alle Daten" exakt bündig sitzt */
+    .ab-select-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+    }
+    .ab-select-btn {
+      width: 100%;
+      display: flex;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      right: 0;
+      min-width: 150px;
+      max-height: 220px;
+      overflow-y: auto;
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-col);
+      border-radius: 4px;
+      padding: 2px;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 80;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .dropdown-menu.open {
+      display: flex;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      font-size: 9px;
+      font-weight: 600;
+      padding: 4px 6px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .dropdown-item.active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--text-light);
+      font-weight: 700;
+    }
+
+    .theme-icon-btn {
+      width: 100%;
+      padding: 0;
+      font-size: 12px;
+    }
+
+    /* #ls (LS) - LernStand */
+    #ls {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 1fr) auto;
+      gap: 3px;
+      padding: 3px 4px;
+      border: 1px solid var(--border-col);
+      border-radius: 5px;
+      background-color: var(--bhg);
+      flex-shrink: 0;
+    }
+
+    .ls-btn {
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--bti);
+      color: var(--bti-text);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 3px 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .ls-btn.active {
+      background-color: var(--bta);
+      color: var(--bta-text);
+      border: 1.5px solid var(--hg-bg);
+    }
+
+    /* Rahmenlose Counter in #ls */
+    .ls-badge {
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-variant-numeric: tabular-nums;
+      font-size: 8.5px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    #btn-reset {
+      padding: 3px 8px;
+    }
+    #btn-reset.confirm {
+      background-color: #DC2626;
+      border-color: #991B1B;
+      color: #FFFFFF;
+    }
+
+    /* #karte - 3D-Flip-Karte */
+    .karte-stage {
+      perspective: 1100px;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+    }
+
+    #karte {
+      width: 100%;
+      height: 100%;
+      background-color: var(--card-bg);
+      color: var(--card-text);
+      border: 1px solid var(--border-col);
+      border-radius: 5px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease, opacity 0.18s ease;
+    }
+    #karte.flipping {
+      transform: rotateY(90deg) scale(0.97);
+    }
+    #karte.slide-next {
+      transform: translateX(-28px) rotateY(-8deg);
+      opacity: 0.35;
+    }
+    #karte.slide-prev {
+      transform: translateX(28px) rotateY(8deg);
+      opacity: 0.35;
+    }
+
+    .card-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-col);
+    }
+
+    .card-topic-label {
+      justify-self: start;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--card-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-side-tag {
+      justify-self: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--card-muted);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-listen {
+      justify-self: end;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: transparent;
+      color: var(--card-text);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-listen:active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+    }
+
+    .circle-icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5px;
+      line-height: 1;
+    }
+
+    .card-body {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 6px;
+      cursor: pointer;
+      overflow-y: auto;
+    }
+
+    .card-main-word {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--card-text);
+      word-break: break-word;
+    }
+
+    .card-footer {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-col);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--card-muted);
+    }
+
+    #card-counter {
+      justify-self: start;
+      white-space: nowrap;
+    }
+
+    .btn-flip {
+      justify-self: center;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: transparent;
+      color: var(--card-text);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-flip:active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+    }
+
+    #card-date {
+      justify-self: end;
+      white-space: nowrap;
+    }
+
+    /* #ub (UB) - Untere Bedienleiste */
+    #ub {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
+      gap: 4px 5px;
+      padding: 4px 5px;
+      align-items: stretch;
+    }
+
+    .ub-side-btn {
+      grid-row: 1 / 3;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 6px 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #btn-prev { grid-column: 1; }
+    #btn-next { grid-column: 3; }
+
+    .ub-shuffle-btn {
+      grid-column: 2;
+      grid-row: 1;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      font-size: 9.2px;
+      font-weight: 600;
+      padding: 3.5px 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ub-rate-row {
+      grid-column: 2;
+      grid-row: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4px;
+    }
+
+    .ub-rate-btn {
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      font-size: 8.8px;
+      font-weight: 700;
+      line-height: 1.15;
+      padding: 3px 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .ub-rate-btn.active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--text-light);
+    }
+
+    .ub-side-btn:active,
+    .ub-shuffle-btn:active,
+    .ub-rate-btn:active,
+    .topic-btn:active,
+    .theme-icon-btn:active {
+      filter: brightness(1.1);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- #hg: SeitenHintergrund -->
+  <div id="hg">
+    <!-- #ues (SA): SprachAuswahl -->
+    <header id="ues" class="panel">
+      <button id="btn-lang-en" class="ues-side active" type="button">
+        <svg class="flag-svg" viewBox="0 0 60 36" aria-hidden="true">
+          <rect width="60" height="36" fill="#012169" />
+          <path d="M0,0 L60,36 M60,0 L0,36" stroke="#FFFFFF" stroke-width="6" />
+          <path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="3" />
+          <path d="M30,0 V36 M0,18 H60" stroke="#FFFFFF" stroke-width="10" />
+          <path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6" />
+        </svg>
+        <span id="label-en">Let's Go / E&gt;D</span>
+      </button>
+
+      <button id="btn-lang-es" class="ues-side" type="button">
+        <span id="label-es">¡Vamos! / S&gt;D</span>
+        <svg class="flag-svg" viewBox="0 0 60 36" aria-hidden="true">
+          <rect width="60" height="9" y="0" fill="#AA151B" />
+          <rect width="60" height="18" y="9" fill="#F1BF00" />
+          <rect width="60" height="9" y="27" fill="#AA151B" />
+          <rect x="13" y="13" width="6" height="9" rx="2" fill="#AA151B" stroke="#8C6D00" stroke-width="0.6" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- #ab (TA): ThemenAuswahl -->
+    <section id="ab" class="panel" aria-label="Themenauswahl">
+      <div class="ab-top-row">
+        <button id="btn-all-topics" class="topic-btn active" type="button">
+          <span class="topic-label">Alle Vokabeln</span>
+          <span class="topic-badge" id="badge-all">0</span>
+        </button>
+
+        <div class="ab-select-wrap">
+          <button id="btn-date-filter" class="ab-select-btn" type="button">
+            <span id="date-filter-label">Alle Daten (0)</span>
+          </button>
+          <div id="date-dropdown" class="dropdown-menu"></div>
+        </div>
+
+        <button id="btn-theme-cycle" class="theme-icon-btn" type="button" title="Farbset wechseln" aria-label="Farbset wechseln">🎨</button>
+      </div>
+
+      <div id="topic-rows-container"></div>
+    </section>
+
+    <!-- #ls (LS): LernStand -->
+    <section id="ls" aria-label="Lernstand">
+      <button id="btn-ls-new" class="ls-btn active" type="button">
+        <span>Ungelöst</span>
+        <span class="ls-badge" id="badge-new">0</span>
+      </button>
+      <button id="btn-ls-practice" class="ls-btn" type="button">
+        <span>Üben</span>
+        <span class="ls-badge" id="badge-practice">0</span>
+      </button>
+      <button id="btn-ls-known" class="ls-btn" type="button">
+        <span>Kann ich</span>
+        <span class="ls-badge" id="badge-known">0</span>
+      </button>
+      <button id="btn-reset" class="ls-btn" type="button">Reset</button>
+    </section>
+
+    <!-- #karte: 3D-Flip-Karte -->
+    <main class="karte-stage">
+      <article id="karte">
+        <div class="card-header">
+          <div class="card-topic-label" id="card-topic">Nomen</div>
+          <div class="card-side-tag" id="card-side-tag">ENGLISCH</div>
+          <button id="btn-listen" class="btn-listen" type="button">
+            <span class="circle-icon" aria-hidden="true">🔊</span>
+            <span>Anhören</span>
+          </button>
+        </div>
+
+        <div class="card-body" id="card-body" title="Tippen zum Umdrehen">
+          <div class="card-main-word" id="card-word">conversation</div>
+        </div>
+
+        <div class="card-footer">
+          <div id="card-counter">Karte 1 von 1</div>
+          <button id="btn-flip" class="btn-flip" type="button">
+            <span aria-hidden="true">↻</span>
+            <span>Umdrehen</span>
+          </button>
+          <div id="card-date">09.12.2026</div>
+        </div>
+      </article>
+    </main>
+
+    <!-- #ub (UB): Untere Bedienleiste -->
+    <footer id="ub" class="panel">
+      <button id="btn-prev" class="ub-side-btn" type="button">← Zurück</button>
+      <button id="btn-shuffle" class="ub-shuffle-btn" type="button">Karten mischen</button>
+      <div class="ub-rate-row">
+        <button id="btn-practice" class="ub-rate-btn" type="button">
+          <span aria-hidden="true">↻</span>
+          <span>Nochmal üben</span>
+        </button>
+        <button id="btn-known" class="ub-rate-btn" type="button">
+          <span aria-hidden="true">✓</span>
+          <span>Kann ich schon</span>
+        </button>
+      </div>
+      <button id="btn-next" class="ub-side-btn" type="button">Weiter →</button>
+    </footer>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. MINIMALE FALLBACK-VOKABELN (1 EN & 1 ES)
+       ===================================================================== */
+    const FALLBACK_EN = [
+      { id: 'e1', topic: 'Nomen', foreign: 'conversation', de: 'das Gespräch, die Unterhaltung', date: '09.12.2026' }
+    ];
+    const FALLBACK_ES = [
+      { id: 's1', topic: 'Nomen', foreign: 'la fiesta', de: 'die Feier, die Party', date: '01.12.2026' }
+    ];
+
+    /* =====================================================================
+       2. SHEET_SOURCES (csvUrl als leere String-Platzhalter für Browser-fetch)
+       ===================================================================== */
+    const SHEET_SOURCES = {
+      JWS: {
+        label: 'JWS',
+        storageKey: 'jws_progress_v1',
+        cacheKey: 'vocabu_cache_jws_v1',
+        csvUrl: ''
+      },
+      JWE: {
+        label: 'JWE',
+        storageKey: 'jwe_progress_v1',
+        cacheKey: 'vocabu_cache_jwe_v1',
+        csvUrl: ''
+      },
+      CS: {
+        label: 'CS',
+        storageKey: 'vamos_6d_theme',
+        cacheKey: 'vocabu_cache_cs_v1',
+        csvUrl: ''
+      }
+    };
+
+    /* Standard-Farbset Fallback: C14 Royal Sapphire */
+    const FALLBACK_THEMES = [
+      {
+        name: 'C14 Royal Sapphire',
+        hgBg: '#0D2C8E',
+        panelBg: '#1746A2',
+        btnBg: '#3B82F6',
+        btnActiveBg: '#7DB2FF',
+        borderCol: '#7DB2FF',
+        cardBg: '#E6F0FF',
+        bhg: '#DCEBFF',
+        bti: '#3B82F6',
+        bta: '#7DB2FF'
+      }
+    ];
+
+    /* 5 dynamische Themen-Reihen in #ab */
+    const TOPIC_ROWS = [
+      { cols: 4, items: ['Nomen', 'Menschen', 'Orte', 'Natur'] },
+      { cols: 4, items: ['Dinge', 'Schule', 'Verben', 'Adjektive'] },
+      { cols: 3, items: ['Zahlen & Zeiten', 'Satzbausteine', 'Sätze & Phrasen'] },
+      { cols: 3, items: ['Simple Past', null, null], enOnlyFirst: true },
+      { cols: 3, items: [null, null, null] }
+    ];
+
+    /* =====================================================================
+       3. APP-STATUS
+       ===================================================================== */
+    let dataEN = [...FALLBACK_EN];
+    let dataES = [...FALLBACK_ES];
+    let themes = [...FALLBACK_THEMES];
+    let themeIndex = 0;
+
+    let currentLang = 'en';        // 'en' | 'es'
+    let directionEN = 'foreign';   // 'foreign' (E>D) | 'de' (D>E)
+    let directionES = 'foreign';   // 'foreign' (S>D) | 'de' (D>S)
+
+    let selectedTopic = 'ALL';
+    let selectedDate = 'ALL';
+    let selectedStatus = 'new';    // 'new' | 'practice' | 'known'
+
+    let deck = [];
+    let currentIndex = 0;
+    let isFlipped = false;
+    let resetConfirmTimer = null;
+    let toastTimer = null;
+
+    /* =====================================================================
+       4. HILFSFUNKTIONEN (Toast, CSV-Parser, Theme-Parser, Storage)
+       ===================================================================== */
+    function showToast(msg, duration = 2600) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), duration);
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+      const clean = text.replace(/^\uFEFF/, '');
+
+      for (let i = 0; i < clean.length; i++) {
+        const c = clean[i];
+        const next = clean[i + 1];
+        if (inQuotes) {
+          if (c === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (c === '"') {
+            inQuotes = false;
+          } else {
+            field += c;
+          }
+        } else {
+          if (c === '"') {
+            inQuotes = true;
+          } else if (c === ',') {
+            row.push(field.trim());
+            field = '';
+          } else if (c === '\r' && next === '\n') {
+            row.push(field.trim());
+            if (row.some(Boolean)) rows.push(row);
+            row = [];
+            field = '';
+            i++;
+          } else if (c === '\n' || c === '\r') {
+            row.push(field.trim());
+            if (row.some(Boolean)) rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += c;
+          }
+        }
+      }
+      row.push(field.trim());
+      if (row.some(Boolean)) rows.push(row);
+      return rows;
+    }
+
+    function parseVocabRows(rows, prefix) {
+      if (!rows.length) return [];
+      const header = rows[0].map(h => h.toLowerCase().trim());
+      const hasHeader = header.some(h => ['id', 'thema', 'topic', 'deutsch', 'de', 'spanisch', 'englisch', 'foreign'].includes(h));
+      const startIdx = hasHeader ? 1 : 0;
+
+      const idxOf = (names, fallback) => {
+        const i = header.findIndex(h => names.includes(h));
+        return i >= 0 ? i : fallback;
+      };
+
+      const iId = hasHeader ? idxOf(['id', 'nr', 'nr.'], 0) : 0;
+      const iTopic = hasHeader ? idxOf(['topic', 'thema', 'kategorie'], 1) : 1;
+      const iForeign = hasHeader ? idxOf(['foreign', 'englisch', 'spanisch', 'english', 'spanish', 'wort'], 2) : 2;
+      const iDe = hasHeader ? idxOf(['de', 'deutsch', 'german', 'übersetzung'], 3) : 3;
+      const iDate = hasHeader ? idxOf(['date', 'datum'], 4) : 4;
+
+      const list = [];
+      for (let r = startIdx; r < rows.length; r++) {
+        const cols = rows[r];
+        const rawTopic = (cols[iTopic] || '').trim();
+        const foreign = (cols[iForeign] || '').trim();
+        const de = (cols[iDe] || '').trim();
+        if (!foreign && !de) continue;
+
+        let topic = rawTopic || 'Nomen';
+        if (topic === 'Farben & Adjektive' || topic === 'Adjektive & Farben') {
+          topic = 'Adjektive';
+        }
+        const id = (cols[iId] || `${prefix}_${r}`).trim();
+        const date = (cols[iDate] || '').trim();
+        list.push({ id, topic, foreign, de, date });
+      }
+      return list;
+    }
+
+    function hexLuminance(hex) {
+      const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec((hex || '').trim());
+      if (!m) return 0.5;
+      const [r, g, b] = [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)];
+      return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    }
+
+    function parseThemeRows(rows) {
+      if (!rows.length) return [];
+      const header = rows[0].map(h => h.toLowerCase().trim());
+      const parsed = [];
+
+      const hasCssVars = header.some(h => h.includes('--hg-bg') || h.includes('hg_bg'));
+      const bhgIdx = header.findIndex(h => h === 'bhg' || h === 'bgh' || h === '--bhg' || h === 'lsh' || h.includes('bhg') || h.includes('bgh'));
+      const btiIdx = header.findIndex(h => h === 'bti' || h === '--bti' || h.includes('bti'));
+      const btaIdx = header.findIndex(h => h === 'bta' || h === '--bta' || h.includes('bta'));
+
+      for (let r = 1; r < rows.length; r++) {
+        const cols = rows[r];
+        if (!cols.length) continue;
+
+        /* Explizit Spalte B (Index 1) als Color-Set-Name auslesen */
+        const name = (cols[1] || cols[0] || `Farbset ${r}`).trim();
+
+        const colD = (cols[3] || '').trim();
+        const headerBhg = bhgIdx >= 0 ? (cols[bhgIdx] || '').trim() : '';
+        const explicitBhg = /^#[0-9a-f]{6}$/i.test(headerBhg)
+          ? headerBhg
+          : (/^#[0-9a-f]{6}$/i.test(colD) ? colD : '');
+
+        const rawBti = btiIdx >= 0 ? (cols[btiIdx] || '').trim() : '';
+        const explicitBti = /^#[0-9a-f]{6}$/i.test(rawBti) ? rawBti : '';
+
+        const rawBta = btaIdx >= 0 ? (cols[btaIdx] || '').trim() : '';
+        const explicitBta = /^#[0-9a-f]{6}$/i.test(rawBta) ? rawBta : '';
+
+        if (hasCssVars) {
+          const getCol = (key) => {
+            const idx = header.findIndex(h => h.includes(key));
+            return idx >= 0 ? (cols[idx] || '').trim() : '';
+          };
+          const hgBg = getCol('hg-bg') || getCol('hg_bg');
+          const panelBg = getCol('panel-bg') || getCol('panel_bg');
+          const btnBg = getCol('btn-bg') || getCol('btn_bg');
+          const btnActiveBg = getCol('btn-active-bg') || getCol('btn_active_bg') || getCol('border-col');
+          const cardBg = getCol('card-bg') || getCol('card_bg');
+          const bhg = explicitBhg || getCol('bhg') || getCol('bgh') || cardBg;
+
+          if (/^#[0-9a-f]{6}$/i.test(hgBg)) {
+            const resolvedBtnBg = btnBg || panelBg || hgBg;
+            const resolvedBtnActiveBg = btnActiveBg || btnBg || '#7DB2FF';
+            parsed.push({
+              name,
+              hgBg,
+              panelBg: panelBg || hgBg,
+              btnBg: resolvedBtnBg,
+              btnActiveBg: resolvedBtnActiveBg,
+              borderCol: resolvedBtnActiveBg,
+              cardBg: cardBg || '#FFFFFF',
+              bhg: bhg || '#DCEBFF',
+              bti: explicitBti || resolvedBtnBg,
+              bta: explicitBta || resolvedBtnActiveBg
+            });
+          }
+        } else {
+          const hexes = cols.filter(c => /^#[0-9a-f]{6}$/i.test((c || '').trim())).map(c => c.trim());
+          if (hexes.length >= 5) {
+            const sorted = [...hexes].sort((a, b) => hexLuminance(a) - hexLuminance(b));
+            parsed.push({
+              name,
+              hgBg: sorted[0],
+              panelBg: sorted[1],
+              btnBg: sorted[2],
+              btnActiveBg: sorted[3],
+              borderCol: sorted[3],
+              cardBg: sorted[sorted.length - 1],
+              bhg: explicitBhg || '#DCEBFF',
+              bti: explicitBti || sorted[2],
+              bta: explicitBta || sorted[3]
+            });
+          }
+        }
+      }
+      return parsed;
+    }
+
+    function applyTheme(t) {
+      if (!t) return;
+      const root = document.documentElement.style;
+      const bhg = t.bhg || '#DCEBFF';
+      const bti = t.bti || t.btnBg;
+      const bta = t.bta || t.btnActiveBg;
+
+      root.setProperty('--hg-bg', t.hgBg);
+      root.setProperty('--panel-bg', t.panelBg);
+      root.setProperty('--btn-bg', t.btnBg);
+      root.setProperty('--btn-active-bg', t.btnActiveBg);
+      root.setProperty('--border-col', t.borderCol);
+      root.setProperty('--card-bg', t.cardBg);
+      root.setProperty('--bhg', bhg);
+      root.setProperty('--bti', bti);
+      root.setProperty('--bta', bta);
+
+      const dark = hexLuminance(t.hgBg) < 0.55;
+      root.setProperty('--text-light', dark ? '#FFFFFF' : '#111827');
+      root.setProperty('--btn-active-text', hexLuminance(t.btnActiveBg) > 0.55 ? '#0D2C8E' : '#FFFFFF');
+      root.setProperty('--bti-text', hexLuminance(bti) > 0.55 ? '#0D2C8E' : '#FFFFFF');
+      root.setProperty('--bta-text', hexLuminance(bta) > 0.55 ? '#0D2C8E' : '#FFFFFF');
+      root.setProperty('--card-text', hexLuminance(t.cardBg) > 0.55 ? t.hgBg : '#FFFFFF');
+      root.setProperty('--card-muted', hexLuminance(t.cardBg) > 0.55 ? t.panelBg : '#E5E7EB');
+
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', t.hgBg);
+    }
+
+    function getProgressKey() {
+      return currentLang === 'en' ? SHEET_SOURCES.JWE.storageKey : SHEET_SOURCES.JWS.storageKey;
+    }
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(getProgressKey()) || '{}');
+      } catch {
+        return {};
+      }
+    }
+    function saveProgress(map) {
+      try {
+        localStorage.setItem(getProgressKey(), JSON.stringify(map));
+      } catch {}
+    }
+    function getActiveData() {
+      return currentLang === 'en' ? dataEN : dataES;
+    }
+    function getDirection() {
+      return currentLang === 'en' ? directionEN : directionES;
+    }
+
+    /* =====================================================================
+       5. CACHING, SYNC & TOASTER 1 (BEIM START)
+       ===================================================================== */
+    function loadCaches() {
+      try {
+        const cEn = JSON.parse(localStorage.getItem(SHEET_SOURCES.JWE.cacheKey) || 'null');
+        if (Array.isArray(cEn) && cEn.length) dataEN = cEn;
+      } catch {}
+      try {
+        const cEs = JSON.parse(localStorage.getItem(SHEET_SOURCES.JWS.cacheKey) || 'null');
+        if (Array.isArray(cEs) && cEs.length) dataES = cEs;
+      } catch {}
+      try {
+        const cCs = JSON.parse(localStorage.getItem(SHEET_SOURCES.CS.cacheKey) || 'null');
+        if (Array.isArray(cCs) && cCs.length) themes = cCs;
+      } catch {}
+      try {
+        const savedThemeName = localStorage.getItem(SHEET_SOURCES.CS.storageKey);
+        if (savedThemeName) {
+          const idx = themes.findIndex(t => t.name === savedThemeName);
+          if (idx >= 0) themeIndex = idx;
+        }
+      } catch {}
+      applyTheme(themes[themeIndex] || FALLBACK_THEMES[0]);
+    }
+
+    async function syncSheets() {
+      const hasUrls = Boolean(SHEET_SOURCES.JWE.csvUrl || SHEET_SOURCES.JWS.csvUrl || SHEET_SOURCES.CS.csvUrl);
+
+      if (hasUrls) {
+        const [resJwe, resJws, resCs] = await Promise.allSettled([
+          SHEET_SOURCES.JWE.csvUrl
+            ? fetch(SHEET_SOURCES.JWE.csvUrl).then(r => { if (!r.ok) throw new Error('JWE'); return r.text(); })
+            : Promise.reject(new Error('EMPTY')),
+          SHEET_SOURCES.JWS.csvUrl
+            ? fetch(SHEET_SOURCES.JWS.csvUrl).then(r => { if (!r.ok) throw new Error('JWS'); return r.text(); })
+            : Promise.reject(new Error('EMPTY')),
+          SHEET_SOURCES.CS.csvUrl
+            ? fetch(SHEET_SOURCES.CS.csvUrl).then(r => { if (!r.ok) throw new Error('CS'); return r.text(); })
+            : Promise.reject(new Error('EMPTY'))
+        ]);
+
+        if (resJwe.status === 'fulfilled') {
+          const parsed = parseVocabRows(parseCSV(resJwe.value), 'e');
+          if (parsed.length) {
+            dataEN = parsed;
+            localStorage.setItem(SHEET_SOURCES.JWE.cacheKey, JSON.stringify(dataEN));
+          }
+        }
+        if (resJws.status === 'fulfilled') {
+          const parsed = parseVocabRows(parseCSV(resJws.value), 's');
+          if (parsed.length) {
+            dataES = parsed;
+            localStorage.setItem(SHEET_SOURCES.JWS.cacheKey, JSON.stringify(dataES));
+          }
+        }
+        if (resCs.status === 'fulfilled') {
+          const parsed = parseThemeRows(parseCSV(resCs.value));
+          if (parsed.length) {
+            themes = parsed;
+            localStorage.setItem(SHEET_SOURCES.CS.cacheKey, JSON.stringify(themes));
+            const savedName = localStorage.getItem(SHEET_SOURCES.CS.storageKey);
+            const idx = themes.findIndex(t => t.name === savedName);
+            themeIndex = idx >= 0 ? idx : 0;
+            applyTheme(themes[themeIndex]);
+          }
+        }
+      }
+
+      rebuildDeck(false);
+      renderAll();
+
+      /* TOASTER 1: IMMER beim Start anzeigen (auch bei leeren csvUrl oder offline) */
+      showToast(`✓ Geladen: ${dataEN.length} Englisch · ${dataES.length} Spanisch · ${themes.length} Color Sets`, 3500);
+    }
+
+    /* =====================================================================
+       6. FILTER, DECK & RENDERING
+       ===================================================================== */
+    function getFilteredByDateAndTopic(ignoreTopic = false) {
+      return getActiveData().filter(item => {
+        const okDate = selectedDate === 'ALL' || item.date === selectedDate;
+        const okTopic = ignoreTopic || selectedTopic === 'ALL' || item.topic === selectedTopic;
+        return okDate && okTopic;
+      });
+    }
+
+    function rebuildDeck(resetIdx = true) {
+      const progress = loadProgress();
+      const base = getFilteredByDateAndTopic(false);
+      deck = base.filter(item => (progress[item.id] || 'new') === selectedStatus);
+      if (resetIdx) currentIndex = 0;
+      if (currentIndex >= deck.length) currentIndex = Math.max(0, deck.length - 1);
+      isFlipped = false;
+    }
+
+    function renderTopicRows() {
+      const container = document.getElementById('topic-rows-container');
+      container.innerHTML = '';
+      const dateFiltered = getActiveData().filter(i => selectedDate === 'ALL' || i.date === selectedDate);
+      const countByTopic = {};
+      dateFiltered.forEach(i => {
+        countByTopic[i.topic] = (countByTopic[i.topic] || 0) + 1;
+      });
+
+      document.getElementById('badge-all').textContent = dateFiltered.length;
+      document.getElementById('btn-all-topics').classList.toggle('active', selectedTopic === 'ALL');
+
+      TOPIC_ROWS.forEach(rowDef => {
+        const rowEl = document.createElement('div');
+        rowEl.className = `topic-row cols-${rowDef.cols}`;
+
+        rowDef.items.forEach((topicName, idx) => {
+          const isHiddenEnOnly = rowDef.enOnlyFirst && idx === 0 && currentLang !== 'en';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+
+          if (!topicName || isHiddenEnOnly) {
+            btn.className = 'topic-btn placeholder';
+            btn.disabled = true;
+            btn.setAttribute('aria-hidden', 'true');
+          } else {
+            const cnt = countByTopic[topicName] || 0;
+            btn.className = 'topic-btn' + (selectedTopic === topicName ? ' active' : '');
+            btn.innerHTML = `<span class="topic-label">${topicName}</span><span class="topic-badge">${cnt}</span>`;
+            btn.addEventListener('click', () => {
+              selectedTopic = topicName;
+              rebuildDeck(true);
+              renderAll();
+            });
+          }
+          rowEl.appendChild(btn);
+        });
+        container.appendChild(rowEl);
+      });
+    }
+
+    function renderDateDropdown() {
+      const all = getActiveData();
+      const counts = {};
+      all.forEach(i => {
+        if (i.date) counts[i.date] = (counts[i.date] || 0) + 1;
+      });
+      const dates = Object.keys(counts).sort((a, b) => b.localeCompare(a));
+
+      const labelEl = document.getElementById('date-filter-label');
+      labelEl.textContent = selectedDate === 'ALL'
+        ? `Alle Daten (${all.length})`
+        : `${selectedDate} (${counts[selectedDate] || 0})`;
+
+      const menu = document.getElementById('date-dropdown');
+      menu.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'dropdown-item' + (selectedDate === 'ALL' ? ' active' : '');
+      allBtn.textContent = `Alle Daten (${all.length})`;
+      allBtn.addEventListener('click', () => {
+        selectedDate = 'ALL';
+        menu.classList.remove('open');
+        rebuildDeck(true);
+        renderAll();
+      });
+      menu.appendChild(allBtn);
+
+      dates.forEach(d => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dropdown-item' + (selectedDate === d ? ' active' : '');
+        b.textContent = `${d} (${counts[d]})`;
+        b.addEventListener('click', () => {
+          selectedDate = d;
+          menu.classList.remove('open');
+          rebuildDeck(true);
+          renderAll();
+        });
+        menu.appendChild(b);
+      });
+    }
+
+    function renderLS() {
+      const progress = loadProgress();
+      const base = getFilteredByDateAndTopic(false);
+      let cNew = 0, cPractice = 0, cKnown = 0;
+      base.forEach(item => {
+        const st = progress[item.id] || 'new';
+        if (st === 'practice') cPractice++;
+        else if (st === 'known') cKnown++;
+        else cNew++;
+      });
+
+      document.getElementById('badge-new').textContent = cNew;
+      document.getElementById('badge-practice').textContent = cPractice;
+      document.getElementById('badge-known').textContent = cKnown;
+
+      document.getElementById('btn-ls-new').classList.toggle('active', selectedStatus === 'new');
+      document.getElementById('btn-ls-practice').classList.toggle('active', selectedStatus === 'practice');
+      document.getElementById('btn-ls-known').classList.toggle('active', selectedStatus === 'known');
+    }
+
+    function renderCard() {
+      const topicEl = document.getElementById('card-topic');
+      const tagEl = document.getElementById('card-side-tag');
+      const wordEl = document.getElementById('card-word');
+      const counterEl = document.getElementById('card-counter');
+      const dateEl = document.getElementById('card-date');
+      const btnPractice = document.getElementById('btn-practice');
+      const btnKnown = document.getElementById('btn-known');
+
+      if (!deck.length) {
+        topicEl.textContent = selectedTopic === 'ALL' ? 'Fertig' : selectedTopic;
+        tagEl.textContent = currentLang === 'en' ? 'ENGLISCH' : 'SPANISCH';
+        wordEl.textContent = 'Keine Karten in dieser Auswahl';
+        counterEl.textContent = 'Karte 0 von 0';
+        dateEl.textContent = '—';
+        btnPractice.classList.remove('active');
+        btnKnown.classList.remove('active');
+        return;
+      }
+
+      const card = deck[currentIndex];
+      const dir = getDirection();
+      const showForeign = dir === 'foreign' ? !isFlipped : isFlipped;
+
+      topicEl.textContent = card.topic;
+      tagEl.textContent = showForeign
+        ? (currentLang === 'en' ? 'ENGLISCH' : 'SPANISCH')
+        : 'DEUTSCH';
+      wordEl.textContent = showForeign ? card.foreign : card.de;
+      counterEl.textContent = `Karte ${currentIndex + 1} von ${deck.length}`;
+      dateEl.textContent = card.date || '';
+
+      const progress = loadProgress();
+      const st = progress[card.id] || 'new';
+      btnPractice.classList.toggle('active', st === 'practice');
+      btnKnown.classList.toggle('active', st === 'known');
+    }
+
+    function renderHeader() {
+      document.getElementById('btn-lang-en').classList.toggle('active', currentLang === 'en');
+      document.getElementById('btn-lang-es').classList.toggle('active', currentLang === 'es');
+      document.getElementById('label-en').textContent = directionEN === 'foreign' ? "Let's Go / E>D" : "Let's Go / D>E";
+      document.getElementById('label-es').textContent = directionES === 'foreign' ? '¡Vamos! / S>D' : '¡Vamos! / D>S';
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderDateDropdown();
+      renderTopicRows();
+      renderLS();
+      renderCard();
+    }
+
+    /* =====================================================================
+       7. INTERAKTIONEN, WEB SPEECH API & TOASTER 2 (COLOR SET WECHSEL)
+       ===================================================================== */
+    function animateFlip() {
+      if (!deck.length) return;
+      const el = document.getElementById('karte');
+      el.classList.add('flipping');
+      setTimeout(() => {
+        isFlipped = !isFlipped;
+        renderCard();
+        el.classList.remove('flipping');
+      }, 110);
+    }
+
+    function navigate(delta) {
+      if (!deck.length) return;
+      const el = document.getElementById('karte');
+      const cls = delta > 0 ? 'slide-next' : 'slide-prev';
+      el.classList.add(cls);
+      setTimeout(() => {
+        currentIndex = (currentIndex + delta + deck.length) % deck.length;
+        isFlipped = false;
+        renderCard();
+        el.classList.remove(cls);
+      }, 100);
+    }
+
+    function speakCurrent() {
+      if (!deck.length || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const card = deck[currentIndex];
+      const dir = getDirection();
+      const showForeign = dir === 'foreign' ? !isFlipped : isFlipped;
+      const text = showForeign ? card.foreign : card.de;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = showForeign ? (currentLang === 'en' ? 'en-GB' : 'es-ES') : 'de-DE';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function setCardStatus(newStatus) {
+      if (!deck.length) return;
+      const card = deck[currentIndex];
+      const progress = loadProgress();
+      progress[card.id] = newStatus;
+      saveProgress(progress);
+      rebuildDeck(false);
+      renderLS();
+      renderCard();
+    }
+
+    document.getElementById('btn-lang-en').addEventListener('click', () => {
+      if (currentLang === 'en') {
+        directionEN = directionEN === 'foreign' ? 'de' : 'foreign';
+      } else {
+        currentLang = 'en';
+        selectedTopic = 'ALL';
+        selectedDate = 'ALL';
+      }
+      rebuildDeck(true);
+      renderAll();
+    });
+
+    document.getElementById('btn-lang-es').addEventListener('click', () => {
+      if (currentLang === 'es') {
+        directionES = directionES === 'foreign' ? 'de' : 'foreign';
+      } else {
+        currentLang = 'es';
+        selectedTopic = 'ALL';
+        selectedDate = 'ALL';
+      }
+      rebuildDeck(true);
+      renderAll();
+    });
+
+    document.getElementById('btn-all-topics').addEventListener('click', () => {
+      selectedTopic = 'ALL';
+      rebuildDeck(true);
+      renderAll();
+    });
+
+    document.getElementById('btn-date-filter').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('date-dropdown').classList.toggle('open');
+    });
+
+    document.addEventListener('click', () => {
+      document.getElementById('date-dropdown').classList.remove('open');
+    });
+
+    /* TOASTER 2: Name des Color Sets aus Spalte B beim Durchsteppen anzeigen */
+    document.getElementById('btn-theme-cycle').addEventListener('click', () => {
+      themeIndex = (themeIndex + 1) % themes.length;
+      const t = themes[themeIndex];
+      applyTheme(t);
+      localStorage.setItem(SHEET_SOURCES.CS.storageKey, t.name);
+      showToast(`🎨 ${t.name}`, 2200);
+    });
+
+    document.getElementById('btn-ls-new').addEventListener('click', () => {
+      selectedStatus = 'new';
+      rebuildDeck(true);
+      renderAll();
+    });
+    document.getElementById('btn-ls-practice').addEventListener('click', () => {
+      selectedStatus = 'practice';
+      rebuildDeck(true);
+      renderAll();
+    });
+    document.getElementById('btn-ls-known').addEventListener('click', () => {
+      selectedStatus = 'known';
+      rebuildDeck(true);
+      renderAll();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      const btn = document.getElementById('btn-reset');
+      if (btn.classList.contains('confirm')) {
+        clearTimeout(resetConfirmTimer);
+        btn.classList.remove('confirm');
+        btn.textContent = 'Reset';
+        localStorage.removeItem(getProgressKey());
+        selectedStatus = 'new';
+        rebuildDeck(true);
+        renderAll();
+        showToast('✓ Lernstand zurückgesetzt');
+      } else {
+        btn.classList.add('confirm');
+        btn.textContent = 'Sicher?';
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+          btn.classList.remove('confirm');
+          btn.textContent = 'Reset';
+        }, 3000);
+      }
+    });
+
+    document.getElementById('btn-flip').addEventListener('click', animateFlip);
+    document.getElementById('card-body').addEventListener('click', animateFlip);
+    document.getElementById('btn-listen').addEventListener('click', speakCurrent);
+
+    document.getElementById('btn-prev').addEventListener('click', () => navigate(-1));
+    document.getElementById('btn-next').addEventListener('click', () => navigate(1));
+
+    document.getElementById('btn-shuffle').addEventListener('click', () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      currentIndex = 0;
+      isFlipped = false;
+      renderCard();
+      showToast('🔀 Karten gemischt');
+    });
+
+    document.getElementById('btn-practice').addEventListener('click', () => setCardStatus('practice'));
+    document.getElementById('btn-known').addEventListener('click', () => setCardStatus('known'));
+
+    /* App starten */
+    loadCaches();
+    rebuildDeck(true);
+    renderAll();
+    syncSheets();
+  </script>
+</body>
+</html>
