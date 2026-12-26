@@ -557,18 +557,43 @@
     .theme-icon-btn:active { filter: brightness(1.1); }
 
 
-/* S20 FE: Karte niedriger, Buttons spürbar höher */
+    /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+    /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+/* =========================================================================
+   BEIDE GERÄTE: Kartenhöhe bleibt exakt gleich, Buttons füllen den Rest
+   ========================================================================= */
+
+/* Karte: Höhe bleibt unverändert wie im S20 FE Screenshot */
 .karte-stage {
-  flex: 0 1 auto !important;
+  flex: 0 0 auto !important;
   height: clamp(230px, 42dvh, 380px) !important;
   max-height: 46dvh !important;
 }
 
+/* #hg verteilt übrigen Platz sauber auf die Panels statt Leerraum unten */
+#hg {
+  justify-content: space-between !important;
+}
+
+/* Schriftgrößen kompakt & fest (kein Überlauf mehr auf Pixel 10 Pro XL) */
 #ues .ues-btn,
 #ues .ues-side {
-  min-height: 40px !important;
-  padding-top: 8px !important;
-  padding-bottom: 8px !important;
+  min-height: clamp(38px, 5.2dvh, 46px) !important;
+  font-size: clamp(10.5px, 1.5dvh, 12px) !important;
+  padding: 6px 8px !important;
+}
+
+#ab {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-evenly !important;
+}
+
+#ab .ab-row,
+#ab .topic-row {
+  flex: 1 1 0 !important;
 }
 
 #ab .topic-btn,
@@ -576,46 +601,51 @@
 #ab .ab-select-btn,
 #ab #paletteBtn,
 #ab .theme-icon-btn {
-  min-height: 30px !important;
-  padding-top: 5px !important;
-  padding-bottom: 5px !important;
-  font-size: clamp(10.5px, 2.5vw, 12px) !important;
+  min-height: clamp(28px, 3.8dvh, 34px) !important;
+  font-size: clamp(8.5px, 1.25dvh, 10px) !important;
+  padding: 3px 4px !important;
+}
+
+#ab .topic-badge {
+  font-size: clamp(7.5px, 1.05dvh, 9px) !important;
+}
+
+#ls {
+  flex: 0 0 auto !important;
 }
 
 #ls .ls-btn {
-  min-height: 34px !important;
-  padding-top: 6px !important;
-  padding-bottom: 6px !important;
-  font-size: clamp(10.5px, 2.4vw, 12px) !important;
+  min-height: clamp(32px, 4.4dvh, 40px) !important;
+  font-size: clamp(8.5px, 1.25dvh, 10px) !important;
+  padding: 4px 4px !important;
 }
 
-#karte .btn-listen,
-#karte .card-ghost-btn,
-#karte .btn-flip {
-  min-height: 32px !important;
-  padding: 5px 10px !important;
+#ub {
+  flex: 0 0 auto !important;
 }
 
 #ub .ub-side,
 #ub .ub-side-btn {
-  min-height: 76px !important;
-  padding-top: 10px !important;
-  padding-bottom: 10px !important;
-  font-size: clamp(11.5px, 2.7vw, 13.5px) !important;
+  min-height: clamp(72px, 10.5dvh, 90px) !important;
+  font-size: clamp(9.5px, 1.35dvh, 11px) !important;
+  padding: 8px 6px !important;
 }
 
 #ub #btnShuffle,
 #ub .ub-shuffle-btn {
-  min-height: 34px !important;
-  font-size: clamp(11px, 2.5vw, 12.5px) !important;
+  min-height: clamp(30px, 4.2dvh, 38px) !important;
+  font-size: clamp(9px, 1.25dvh, 10.5px) !important;
 }
 
 #ub .ub-rate-btn {
-  min-height: 44px !important;
-  font-size: clamp(10.5px, 2.4vw, 12px) !important;
+  min-height: clamp(40px, 5.8dvh, 52px) !important;
+  font-size: clamp(8.5px, 1.2dvh, 10px) !important;
+  padding: 4px 4px !important;
 }
 
-    
+    /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+    /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+    /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
       </style>
 </head>
 <body>
