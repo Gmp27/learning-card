@@ -556,53 +556,67 @@
     .topic-btn:active,
     .theme-icon-btn:active { filter: brightness(1.1); }
 
-    /* =========================================================================
-   S20 FE / PIXEL PROPORTIONS-FIX (in <style> von index.html einfügen/ersetzen)
-   ========================================================================= */
+
+/* S20 FE: Karte niedriger, Buttons spürbar höher */
 .karte-stage {
-  flex: 1 1 auto;
-  min-height: 0;
-  max-height: 35dvh;
-  width: 100%;
-  perspective: 1100px;
-  display: flex;
+  flex: 0 1 auto !important;
+  height: clamp(230px, 42dvh, 380px) !important;
+  max-height: 46dvh !important;
 }
 
-.topic-btn,
-#dateSelect,
-#paletteBtn {
-  min-height: clamp(26px, 3.2dvh, 32px);
-  font-size: clamp(10px, 2.5vw, 12px);
+#ues .ues-btn,
+#ues .ues-side {
+  min-height: 40px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
 }
 
-.topic-badge {
-  font-size: clamp(9px, 2.1vw, 10.5px);
+#ab .topic-btn,
+#ab #dateSelect,
+#ab .ab-select-btn,
+#ab #paletteBtn,
+#ab .theme-icon-btn {
+  min-height: 30px !important;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+  font-size: clamp(10.5px, 2.5vw, 12px) !important;
 }
 
-.ls-btn {
-  min-height: clamp(28px, 3.5dvh, 34px);
-  font-size: clamp(10px, 2.4vw, 12px);
+#ls .ls-btn {
+  min-height: 34px !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  font-size: clamp(10.5px, 2.4vw, 12px) !important;
 }
 
-.ls-badge {
-  font-size: clamp(9px, 2vw, 10px);
+#karte .btn-listen,
+#karte .card-ghost-btn,
+#karte .btn-flip {
+  min-height: 32px !important;
+  padding: 5px 10px !important;
 }
 
-.ub-side {
-  min-height: clamp(54px, 7.5dvh, 72px);
-  font-size: clamp(11px, 2.7vw, 13px);
+#ub .ub-side,
+#ub .ub-side-btn {
+  min-height: 76px !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+  font-size: clamp(11.5px, 2.7vw, 13.5px) !important;
 }
 
-#btnShuffle {
-  min-height: clamp(28px, 3.4dvh, 34px);
-  font-size: clamp(10.5px, 2.5vw, 12.5px);
+#ub #btnShuffle,
+#ub .ub-shuffle-btn {
+  min-height: 34px !important;
+  font-size: clamp(11px, 2.5vw, 12.5px) !important;
 }
 
-.ub-rate-btn {
-  min-height: clamp(38px, 5dvh, 48px);
-  font-size: clamp(10px, 2.4vw, 12px);
+#ub .ub-rate-btn {
+  min-height: 44px !important;
+  font-size: clamp(10.5px, 2.4vw, 12px) !important;
 }
-  </style>
+
+    
+      </style>
 </head>
 <body>
   <div id="toast" role="status" aria-live="polite"></div>
