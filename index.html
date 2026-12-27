@@ -27,11 +27,12 @@
       --btn-active-bg: #7DB2FF;
       --btn-active-text: #0D2C8E;
       --border-col: #7DB2FF;
-      --bhg: #DCEBFF;
-      --ls-surface: var(--bhg);
-      --ls-btn-bg: var(--bhg);
+      --bhg: #1746A2;
+      --ls-surface: var(--panel-bg);
+      --ls-btn-bg: #3B82F6;
       --ls-btn-active: #7DB2FF;
-      --ls-text: #0D2C8E;
+      --ls-text: #FFFFFF;
+      --ls-active-text: #0D2C8E;
       --text-light: #FFFFFF;
       --counter-gray: #CBD5E1;
       --card-bg: #E6F0FF;
@@ -279,9 +280,9 @@
       max-height: 20px;
     }
 
-    /* #ls — Hintergrund immer BHG */
+    /* #ls — gleiche Hintergrundfarbe wie #ues, #ab und #ub */
     #ls {
-      background-color: var(--bhg) !important;
+      background-color: var(--panel-bg);
       border: 1px solid var(--border-col);
       border-radius: 5px;
       padding: 3px 4px;
@@ -296,7 +297,7 @@
       height: 26px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
-      background-color: var(--bhg);
+      background-color: var(--ls-btn-bg);
       color: var(--ls-text);
       font-size: 9px;
       font-weight: 700;
@@ -311,14 +312,16 @@
 
     .ls-btn.active {
       background-color: var(--ls-btn-active);
-      border-color: var(--ls-text);
-      box-shadow: inset 0 0 0 1px var(--ls-text);
+      color: var(--ls-active-text);
+      border-color: var(--text-light);
     }
 
     .ls-badge {
       font-size: 8.2px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+      background-color: transparent;
+      border: none;
     }
 
     #btn-reset { flex: 0 0 auto; padding: 0 9px; }
@@ -503,17 +506,9 @@
     #btn-known { background-color: var(--ub-soft); color: var(--card-text); border-color: var(--text-light); }
 
     /* Geräte-Umschalter S20 */
-    html[data-device="s20"] #ues .ues-side {
-      height: 38px;
-    }
-
-    html[data-device="s20"] #ls .ls-btn {
-      height: 32px;
-    }
-
-    html[data-device="s20"] #ub .ub-side-btn {
-      height: 74px;
-    }
+    html[data-device="s20"] #ues .ues-side { height: 38px; }
+    html[data-device="s20"] #ls .ls-btn { height: 32px; }
+    html[data-device="s20"] #ub .ub-side-btn { height: 74px; }
 
     #toast {
       position: fixed;
@@ -582,7 +577,7 @@
       <div id="topics-grid"></div>
     </section>
 
-    <section id="ls" aria-label="Lernstand">
+    <section id="ls" class="panel" aria-label="Lernstand">
       <button id="filter-unsolved" type="button" class="ls-btn active" data-status-filter="unsolved">
         <span>Ungelöst</span><span id="cnt-unsolved" class="ls-badge">0</span>
       </button>
@@ -697,6 +692,8 @@
     let JWS_DATA = loadCache(SHEET_SOURCES.JWS.cacheKey) || DEFAULT_JWS;
     let THEMES = loadCache(SHEET_SOURCES.CS.cacheKey) || DEFAULT_THEMES;
     let THEME_ROWS = loadCache(SHEET_SOURCES.THEMES.cacheKey) || DEFAULT_THEME_ROWS;
+
+    let flipTimer = null;
 
     let state = {
       lang: "en",
@@ -824,19 +821,42 @@
     function rowsToThemes(rows) {
       if (rows.length < 2) return [];
       const themes = [];
-      const header = rows[0];
+      const header = rows[0].map(h => String(h || "").trim());
+      const hexRe = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+
       for (let i = 1; i < rows.length; i++) {
         const r = rows[i];
         const label = (r[1] || r[0] || "").trim();
         if (!label) continue;
+
         const vars = {};
         for (let c = 0; c < header.length; c++) {
-          const key = (header[c] || "").trim();
+          const key = header[c];
           const v = (r[c] || "").trim();
-          if (key.startsWith("--") && v) vars[key] = v;
+          if (key.startsWith("--") && v) {
+            vars[key] = v;
+          }
         }
+
+        // Fallback: wenn die Header-Zeile keine --Variablen-Namen enthält, aber Hex-Werte vorliegen
+        if (Object.keys(vars).length === 0) {
+          const hexCols = r.map(x => String(x || "").trim()).filter(x => hexRe.test(x));
+          if (hexCols.length >= 2) {
+            vars["--hg-bg"] = hexCols[0];
+            vars["--panel-bg"] = hexCols[1];
+            vars["--btn-bg"] = hexCols[2] || hexCols[1];
+            vars["--btn-active-bg"] = hexCols[3] || hexCols[2] || hexCols[1];
+            vars["--border-col"] = hexCols[3] || hexCols[2] || hexCols[1];
+            vars["--card-bg"] = hexCols[4] || "#E6F0FF";
+          }
+        }
+
         if (Object.keys(vars).length > 0) {
-          themes.push({ name: label.toLowerCase().replace(/[^a-z0-9]+/g, "-"), label, vars });
+          themes.push({
+            name: label.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+            label,
+            vars
+          });
         }
       }
       return themes;
@@ -857,19 +877,15 @@
 
     function applyTheme(idx) {
       if (!THEMES.length) return;
-      state.themeIdx = idx % THEMES.length;
+      state.themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
       const th = THEMES[state.themeIdx];
+      document.documentElement.removeAttribute("style");
       document.documentElement.setAttribute("data-theme", th.name || "c14-royal-sapphire");
       if (th.vars) {
         Object.entries(th.vars).forEach(([k, v]) => {
-          if (k === "--ls-surface" || k === "--ls-btn-bg") return;
           document.documentElement.style.setProperty(k, v);
         });
-      } else {
-        document.documentElement.removeAttribute("style");
       }
-      const lsEl = document.getElementById("ls");
-      if (lsEl) lsEl.style.backgroundColor = "var(--bhg)";
       localStorage.setItem(SHEET_SOURCES.CS.storageKey, String(state.themeIdx));
     }
 
@@ -882,7 +898,17 @@
       return state.topic === "Alle" ? d : d.filter(item => item.topic === state.topic);
     }
 
+    function resetFlipState() {
+      if (flipTimer) {
+        clearTimeout(flipTimer);
+        flipTimer = null;
+      }
+      const el = document.getElementById("karte");
+      if (el) el.classList.remove("flip-out", "flip-in-start");
+    }
+
     function rebuildDeck() {
+      resetFlipState();
       const base = getFilteredByDateAndTopic(getSourceData());
       const prog = loadProgress(state.lang);
       state.deck = base.filter(item => (prog[item.id] || "unsolved") === state.statusFilter);
@@ -1021,9 +1047,11 @@
 
     function flipCard() {
       if (!state.deck.length) return;
+      resetFlipState();
       const el = document.getElementById("karte");
       el.classList.add("flip-out");
-      setTimeout(() => {
+      flipTimer = setTimeout(() => {
+        flipTimer = null;
         state.flipped = !state.flipped;
         renderCard();
         el.classList.remove("flip-out");
@@ -1093,9 +1121,19 @@
         }
       }
 
+      applyTheme(state.themeIdx);
       rebuildDeck();
       renderAll();
-      showToast(`${updated ? "✓ Geladen" : "Offline-Cache"}: EN ${JWE_DATA.length} · ES ${JWS_DATA.length} · Reihen ${THEME_ROWS.length}`, 3000);
+
+      const themeCount = THEME_ROWS.reduce(
+        (sum, row) => sum + row.slots.filter(Boolean).length,
+        0
+      );
+      const prefix = updated ? "" : "Offline · ";
+      showToast(
+        `${prefix}EN ${JWE_DATA.length} · ES ${JWS_DATA.length} · CS ${THEMES.length} · TH ${themeCount}`,
+        3000
+      );
     }
 
     document.getElementById("ues-en").onclick = () => {
@@ -1162,17 +1200,20 @@
     document.getElementById("btn-listen").onclick = speakCard;
     document.getElementById("btn-prev").onclick = () => {
       if (!state.deck.length) return;
+      resetFlipState();
       state.index = (state.index - 1 + state.deck.length) % state.deck.length;
       state.flipped = false;
       renderCard();
     };
     document.getElementById("btn-next").onclick = () => {
       if (!state.deck.length) return;
+      resetFlipState();
       state.index = (state.index + 1) % state.deck.length;
       state.flipped = false;
       renderCard();
     };
     document.getElementById("btn-shuffle").onclick = () => {
+      resetFlipState();
       for (let i = state.deck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [state.deck[i], state.deck[j]] = [state.deck[j], state.deck[i]];
@@ -1195,4 +1236,9 @@
     syncSheets();
   </script>
 </body>
-</html>
+</html>'''
+
+with open("index-v2.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print(f"Saved index-v2.html, bytes: {len(html_content.encode('utf-8'))}")
