@@ -561,97 +561,76 @@
     /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 /* =========================================================================
-   Pixel 10 Pro XL Fix (S20 FE bleibt durch @media unberührt)
+   EIN SAUBERES LAYOUT FÜR S20 FE & PIXEL 10 PRO XL (OHNE @MEDIA-TRICKS)
    ========================================================================= */
-@media (min-height: 820px) {
-  #hg {
-    height: 100dvh !important;
-    max-height: 100dvh !important;
-    padding: 4px !important;
-    gap: 3px !important;
-    overflow: hidden !important;
-  }
+html, body, #hg {
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+}
 
-  #ues {
-    padding: 3px !important;
-    gap: 4px !important;
-  }
+#hg {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 5px !important;
+  gap: 5px !important;
+}
 
-  .ues-btn,
-  .ues-side {
-    min-height: 30px !important;
-    padding: 3px 6px !important;
-    font-size: 10.5px !important;
-  }
+/* 1. Alle Bereiche oben & unten bekommen feste, gut treffbare Höhen */
+#ues, #ab, #ls, #ub {
+  flex: 0 0 auto !important;
+}
 
-  #ab {
-    padding: 3px !important;
-    gap: 2px !important;
-  }
+.ues-btn, .ues-side {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 8px !important;
+  font-size: 11px !important;
+}
 
-  .ab-row,
-  .topic-row {
-    gap: 2px !important;
-  }
+.topic-btn,
+#dateSelect,
+.ab-select-btn,
+#paletteBtn,
+.theme-icon-btn {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 4px !important;
+  font-size: 9.5px !important;
+}
 
-  .topic-btn,
-  .ab-select-btn,
-  .theme-icon-btn,
-  #dateSelect,
-  #paletteBtn {
-    height: 20px !important;
-    min-height: 20px !important;
-    padding: 0 4px !important;
-    font-size: 8.8px !important;
-  }
+.ls-btn {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 4px !important;
+  font-size: 9.5px !important;
+}
 
-  #ls {
-    padding: 2px 3px !important;
-    gap: 2px !important;
-  }
+.ub-side, .ub-side-btn {
+  height: 68px !important;
+  min-height: 68px !important;
+  font-size: 10.5px !important;
+}
 
-  .ls-btn {
-    height: 22px !important;
-    min-height: 22px !important;
-    font-size: 8.8px !important;
-  }
+#btnShuffle, .ub-shuffle-btn {
+  height: 28px !important;
+  min-height: 28px !important;
+  font-size: 9.5px !important;
+}
 
-  .karte-stage {
-    flex: 1 1 auto !important;
-    min-height: 150px !important;
-  }
+.ub-rate-btn {
+  height: 36px !important;
+  min-height: 36px !important;
+  font-size: 9px !important;
+}
 
-  #ub {
-    padding: 3px 4px !important;
-    gap: 3px !important;
-  }
-
-  .ub-side,
-  .ub-side-btn {
-    min-height: 52px !important;
-    padding: 4px 6px !important;
-    font-size: 9.8px !important;
-  }
-
-  #btnShuffle,
-  .ub-shuffle-btn {
-    min-height: 22px !important;
-    font-size: 9px !important;
-  }
-
-  .ub-rate-btn {
-    min-height: 32px !important;
-    font-size: 8.6px !important;
-  }
-
-  /* Toast sauber über den oberen Rand schieben statt mitten in #ab */
-  #toast,
-  #themeToast {
-    top: 6px !important;
-    font-size: 9.5px !important;
-    padding: 3px 9px !important;
-  }
-
+/* 2. Die Karte nimmt exakt den freien Restplatz – nie zu hoch, nie abgeschnitten */
+.karte-stage {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+    
     /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
     /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
     /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
