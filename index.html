@@ -1,4 +1,4 @@
-html_code = """<!DOCTYPE html>
+html_code = r"""<!DOCTYPE html>
 <html lang="de" data-theme="c14-royal-sapphire" data-device="s20fe">
 <head>
   <!-- =========================================================================
@@ -24,8 +24,8 @@ html_code = """<!DOCTYPE html>
   <style>
     /* =========================================================================
        2. STANDARD-FARBSCHEMA (FALLBACK: C14 Royal Sapphire)
-       Wird automatisch überschrieben, sobald Color Sets (CS) aus Google Sheets
-       geladen und über den 🎨-Button durchgeschaltet werden.
+       Wird automatisch ueberschrieben, sobald Color Sets (CS) aus Google Sheets
+       geladen und ueber den 🎨-Button durchgeschaltet werden.
        ========================================================================= */
     :root,
     [data-theme="c14-royal-sapphire"] {
@@ -54,7 +54,7 @@ html_code = """<!DOCTYPE html>
 
     /* =========================================================================
        3. GLOBALE BASIS & HAUPTCONTAINER (#hg)
-       Verriegelt die App auf exakt 100% Bildschirmhöhe (100dvh) ohne Scrollen.
+       Verriegelt die App auf exakt 100% Bildschirmhoehe (100dvh) ohne Scrollen.
        ========================================================================= */
     * {
       box-sizing: border-box;
@@ -149,7 +149,6 @@ html_code = """<!DOCTYPE html>
       gap: 3px;
     }
 
-    /* Oberste Zeile: Alle Vokabeln | Datums-Dropdown | Farbset-Button (🎨) | Geräte-Profil */
     .ab-top-row {
       display: flex;
       align-items: stretch;
@@ -202,7 +201,6 @@ html_code = """<!DOCTYPE html>
       color: var(--btn-active-text);
     }
 
-    /* Ausklappbares Datums-Menü */
     .dropdown-menu {
       position: absolute;
       top: calc(100% + 2px);
@@ -242,7 +240,6 @@ html_code = """<!DOCTYPE html>
       font-weight: 700;
     }
 
-    /* Themen-Raster */
     .ab-topics-grid {
       display: flex;
       flex-direction: column;
@@ -289,16 +286,17 @@ html_code = """<!DOCTYPE html>
     .topic-badge {
       background-color: transparent;
       color: inherit;
-      border: 1px solid var(--border-col);
+      border: none;
       border-radius: 4px;
-      padding: 0 3px;
+      padding: 0 2px;
       font-weight: 700;
       line-height: 1.15;
       flex-shrink: 0;
+      opacity: 0.9;
     }
 
     /* =========================================================================
-       6. BEREICH #ls: LERNSTAND-LEISTE (UNGELÖST | ÜBEN | KANN ICH | RESET)
+       6. BEREICH #ls: LERNSTAND-LEISTE (UNGELOEST | UEBEN | KANN ICH | RESET)
        ========================================================================= */
     #ls {
       background-color: var(--ls-surface);
@@ -336,9 +334,9 @@ html_code = """<!DOCTYPE html>
     .ls-badge {
       background-color: transparent;
       color: var(--ls-text);
-      border: 1px solid var(--border-col);
+      border: none;
       border-radius: 4px;
-      padding: 0 3px;
+      padding: 0 2px;
       font-weight: 700;
       line-height: 1.15;
     }
@@ -352,7 +350,6 @@ html_code = """<!DOCTYPE html>
 
     /* =========================================================================
        7. BEREICH #karte: LERNKARTE MIT 3D-FLIP & SLIDE-ANIMATION
-       Nimmt mit flex: 1 1 0 exakt den freien Platz zwischen #ls und #ub ein.
        ========================================================================= */
     .karte-stage {
       flex: 1 1 0;
@@ -383,10 +380,6 @@ html_code = """<!DOCTYPE html>
 
     #karte.flip-out { transform: rotateY(90deg) scale(0.97); }
     #karte.flip-in-start { transition: none; transform: rotateY(-90deg) scale(0.97); }
-    #karte.slide-out-next { transform: translateX(-28px) rotateY(-8deg); opacity: 0.15; }
-    #karte.slide-in-next-start { transition: none; transform: translateX(28px) rotateY(8deg); opacity: 0.15; }
-    #karte.slide-out-prev { transform: translateX(28px) rotateY(8deg); opacity: 0.15; }
-    #karte.slide-in-prev-start { transition: none; transform: translateX(-28px) rotateY(-8deg); opacity: 0.15; }
 
     .card-header, .card-footer {
       display: grid;
@@ -417,8 +410,8 @@ html_code = """<!DOCTYPE html>
     }
     .btn-listen { justify-self: end; }
     .btn-flip { justify-self: center; }
-    #card-counter { justify-self: start; }
-    #card-date { justify-self: end; }
+    #card-counter { justify-self: start; white-space: nowrap; }
+    #card-date { justify-self: end; white-space: nowrap; }
 
     .circle-icon {
       width: 14px;
@@ -537,8 +530,7 @@ html_code = """<!DOCTYPE html>
     }
 
     /* =========================================================================
-       10. GERÄTE-PROFIL A: SAMSUNG GALAXY S20 FE
-       Hier werden NUR die Maße für das Samsung S20 FE eingestellt.
+       10. GERAETE-PROFIL A: SAMSUNG GALAXY S20 FE
        ========================================================================= */
     html[data-device="s20fe"] .ues-side { height: 38px; font-size: 11px; }
     html[data-device="s20fe"] .topic-btn,
@@ -553,31 +545,27 @@ html_code = """<!DOCTYPE html>
     html[data-device="s20fe"] .ub-rate-btn { height: 40px; font-size: 9px; }
 
     /* =========================================================================
-       11. GERÄTE-PROFIL B: GOOGLE PIXEL 10 PRO XL
-       Hier werden NUR die Maße für das Pixel 10 Pro XL eingestellt.
+       11. GERAETE-PROFIL B: GOOGLE PIXEL 10 PRO XL
        ========================================================================= */
-    html[data-device="pixel"] .ues-side { height: 34px; font-size: 10.5px; }
+    html[data-device="pixel"] #ab { gap: 2px; padding: 3px; }
+    html[data-device="pixel"] .ab-topics-grid { gap: 2px; }
+    html[data-device="pixel"] .topic-row { gap: 2px; }
+    html[data-device="pixel"] .ues-side { height: 30px; font-size: 10px; }
     html[data-device="pixel"] .topic-btn,
     html[data-device="pixel"] .ab-select-btn,
     html[data-device="pixel"] .theme-icon-btn,
-    html[data-device="pixel"] .device-toggle-btn { height: 26px; font-size: 8.6px; }
-    html[data-device="pixel"] .topic-badge { font-size: 7.8px; }
-    html[data-device="pixel"] .ls-btn { height: 28px; font-size: 8.8px; }
-    html[data-device="pixel"] .ls-badge { font-size: 8px; }
-    html[data-device="pixel"] .ub-side-btn { height: 64px; font-size: 9.8px; }
-    html[data-device="pixel"] .ub-shuffle-btn { height: 26px; font-size: 9px; }
-    html[data-device="pixel"] .ub-rate-btn { height: 34px; font-size: 8.5px; }
+    html[data-device="pixel"] .device-toggle-btn { height: 22px; font-size: 7.9px; padding: 0 3px; }
+    html[data-device="pixel"] .topic-badge { font-size: 7.2px; padding: 0 2px; }
+    html[data-device="pixel"] .ls-btn { height: 24px; font-size: 8.2px; }
+    html[data-device="pixel"] .ls-badge { font-size: 7.4px; }
+    html[data-device="pixel"] .card-footer { font-size: 9.5px; }
+    html[data-device="pixel"] .ub-side-btn { height: 54px; font-size: 9.2px; padding: 0 7px; }
+    html[data-device="pixel"] .ub-shuffle-btn { height: 22px; font-size: 8.5px; }
+    html[data-device="pixel"] .ub-rate-btn { height: 30px; font-size: 8px; }
   </style>
 </head>
 <body>
-  <!-- =========================================================================
-       HAUPTCONTAINER (#hg)
-       ========================================================================= -->
   <div id="hg">
-
-    <!-- -----------------------------------------------------------------------
-         BEREICH 1: KOPFZEILE (#ues) — Dual-Toggle für Sprache & Richtung
-         ----------------------------------------------------------------------- -->
     <header id="ues" class="panel">
       <button id="ues-en" type="button" class="ues-side active">
         <svg class="flag-svg" viewBox="0 0 60 36" aria-hidden="true">
@@ -601,11 +589,7 @@ html_code = """<!DOCTYPE html>
       </button>
     </header>
 
-    <!-- -----------------------------------------------------------------------
-         BEREICH 2: AUSWAHL & FILTER (#ab)
-         ----------------------------------------------------------------------- -->
     <section id="ab" class="panel">
-      <!-- Zeile 1: Alle Vokabeln | Datums-Dropdown | 🎨 Farbset | Geräte-Profil -->
       <div class="ab-top-row">
         <button id="btn-topic-alle" type="button" class="topic-btn active">
           <span class="topic-label">Alle Vokabeln</span>
@@ -624,25 +608,20 @@ html_code = """<!DOCTYPE html>
           <span style="font-size:12px;line-height:1;">🎨</span>
         </button>
 
-        <!-- Manueller Umschalter zwischen S20 FE & Pixel 10 Pro XL -->
-        <button id="device-toggle" type="button" class="device-toggle-btn" title="Geräte-Layout umschalten">
+        <button id="device-toggle" type="button" class="device-toggle-btn" title="Geraete-Layout umschalten">
           <span id="device-label">S20</span>
         </button>
       </div>
 
-      <!-- Zeilen 2–7: Themen-Buttons (werden per JavaScript befüllt) -->
       <div id="topics-grid" class="ab-topics-grid"></div>
     </section>
 
-    <!-- -----------------------------------------------------------------------
-         BEREICH 3: LERNSTAND-LEISTE (#ls)
-         ----------------------------------------------------------------------- -->
     <section id="ls">
       <button id="filter-unsolved" type="button" class="ls-btn active" data-status-filter="unsolved">
-        <span>Ungelöst</span><span id="cnt-unsolved" class="ls-badge">0</span>
+        <span>Ungeloest</span><span id="cnt-unsolved" class="ls-badge">0</span>
       </button>
       <button id="filter-practice" type="button" class="ls-btn" data-status-filter="practice">
-        <span>Üben</span><span id="cnt-practice" class="ls-badge">0</span>
+        <span>Ueben</span><span id="cnt-practice" class="ls-badge">0</span>
       </button>
       <button id="filter-known" type="button" class="ls-btn" data-status-filter="known">
         <span>Kann ich</span><span id="cnt-known" class="ls-badge">0</span>
@@ -650,9 +629,6 @@ html_code = """<!DOCTYPE html>
       <button id="btn-reset" type="button" class="ls-btn">Reset</button>
     </section>
 
-    <!-- -----------------------------------------------------------------------
-         BEREICH 4: LERNKARTE (#karte)
-         ----------------------------------------------------------------------- -->
     <div class="karte-stage">
       <main id="karte" role="button" tabindex="0">
         <div class="card-header">
@@ -660,7 +636,7 @@ html_code = """<!DOCTYPE html>
           <div id="card-side-tag" class="card-side-tag">ENGLISCH</div>
           <button id="btn-listen" type="button" class="btn-listen">
             <span class="circle-icon" aria-hidden="true">🔊</span>
-            <span>Anhören</span>
+            <span>Anhoeren</span>
           </button>
         </div>
         <div class="card-body">
@@ -677,16 +653,13 @@ html_code = """<!DOCTYPE html>
       </main>
     </div>
 
-    <!-- -----------------------------------------------------------------------
-         BEREICH 5: STEUERUNG UNTEN (#ub)
-         ----------------------------------------------------------------------- -->
     <footer id="ub" class="panel">
-      <button id="btn-prev" type="button" class="ub-side-btn">← Zurück</button>
+      <button id="btn-prev" type="button" class="ub-side-btn">← Zurueck</button>
       <button id="btn-shuffle" type="button" class="ub-shuffle-btn">Karten mischen</button>
       <div class="ub-rate-row">
         <button id="btn-again" type="button" class="ub-rate-btn">
           <span class="circle-icon" aria-hidden="true">↻</span>
-          <span>Nochmal<br/>üben</span>
+          <span>Nochmal<br/>ueben</span>
         </button>
         <button id="btn-known" type="button" class="ub-rate-btn">
           <span>✓</span>
@@ -697,39 +670,17 @@ html_code = """<!DOCTYPE html>
     </footer>
   </div>
 
-  <!-- TOAST-EINBLENDUNG (für Start-Sync & Farbset-Namen) -->
   <div id="toast"></div>
 
-  <!-- =========================================================================
-       JAVASCRIPT: AUTO-CACHE-RESET, LOGIK, SYNC, GERÄTE-PROFILE, ANIMATIONEN
-       ========================================================================= -->
   <script>
     /* =========================================================================
-       0. AUTO-CACHE-RESET BEIM START (Darstellung / Color Sets)
-       Bei jedem neuen Design-Upload auf GitHub einfach APP_VERSION erhöhen!
-       Lernfortschritt (jwe_progress_v1, jws_progress_v1) & S20/PX-Wahl bleiben sicher.
+       0. VOLLSTAENDIGER RESET BEIM JEDEM START (Cache, localStorage, sessionStorage)
        ========================================================================= */
-    const APP_VERSION = "2026-12-27-1";
-
-    (async function checkDisplayCache() {
-      const savedVer = localStorage.getItem("vocabu_app_version");
-      if (savedVer === APP_VERSION) return;
-
-      // 1. Nur den Cache für Color Sets / Darstellung leeren
-      localStorage.removeItem("vocabu_cache_cs_v1");
-
-      // 2. Falls der Browser / die PWA einen CacheStorage angelegt hat, ebenfalls leeren
-      if ("caches" in window) {
-        try {
-          const keys = await caches.keys();
-          await Promise.all(keys.map(k => caches.delete(k)));
-        } catch {}
-      }
-
-      // 3. Neue Version merken und einmalig neu laden
-      localStorage.setItem("vocabu_app_version", APP_VERSION);
-      location.replace(location.pathname + "?v=" + encodeURIComponent(APP_VERSION));
-    })();
+    try { localStorage.clear(); } catch {}
+    try { sessionStorage.clear(); } catch {}
+    if ("caches" in window) {
+      caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {});
+    }
 
     /* =========================================================================
        A. KONFIGURATION: GOOGLE SHEETS CSV-QUELLEN (JWS, JWE, CS)
@@ -755,35 +706,26 @@ html_code = """<!DOCTYPE html>
       }
     };
 
-    /* =========================================================================
-       B. THEMEN-ANORDNUNG IN #ab
-       ========================================================================= */
     const TOPIC_ROWS = [
       ["Nomen", "Menschen", "Orte", "Natur"],
       ["Dinge", "Schule", "Verben", "Adjektive"],
-      ["Zahlen & Zeiten", "Satzbausteine", "Sätze & Phrasen"],
+      ["Zahlen & Zeiten", "Satzbausteine", "Saetze & Phrasen"],
       ["Simple Past"]
     ];
 
-    /* =========================================================================
-       C. FALLBACK-DATEN (falls offline & noch kein Cache vorhanden)
-       ========================================================================= */
     const DEFAULT_THEMES = [
       { name: "c14-royal-sapphire", label: "C14 Royal Sapphire", vars: null }
     ];
     const DEFAULT_JWE = [
-      { id: "e1", topic: "Nomen", foreign: "conversation", de: "das Gespräch, die Unterhaltung", date: "09.12.2026" }
+      { id: "e1", topic: "Nomen", foreign: "conversation", de: "das Gespraech, die Unterhaltung", date: "09.12.2026" }
     ];
     const DEFAULT_JWS = [
-      { id: "s1", topic: "Sätze & Phrasen", foreign: "¿Cómo estás?", de: "Wie geht es dir?", date: "01.12.2026" }
+      { id: "s1", topic: "Saetze & Phrasen", foreign: "¿Como estas?", de: "Wie geht es dir?", date: "01.12.2026" }
     ];
 
-    /* =========================================================================
-       D. APP-ZUSTAND (STATE) & CACHE LADEN
-       ========================================================================= */
-    let JWE_DATA = loadCache(SHEET_SOURCES.JWE.cacheKey) || DEFAULT_JWE;
-    let JWS_DATA = loadCache(SHEET_SOURCES.JWS.cacheKey) || DEFAULT_JWS;
-    let THEMES = loadCache(SHEET_SOURCES.CS.cacheKey) || DEFAULT_THEMES;
+    let JWE_DATA = DEFAULT_JWE;
+    let JWS_DATA = DEFAULT_JWS;
+    let THEMES = DEFAULT_THEMES;
 
     let state = {
       lang: "en",
@@ -796,18 +738,12 @@ html_code = """<!DOCTYPE html>
       index: 0,
       flipped: false,
       themeIdx: 0,
-      device: "s20fe",      // "s20fe" oder "pixel"
+      device: "s20fe",
       resetConfirm: false,
       resetTimer: null
     };
 
-    /* =========================================================================
-       E. GERÄTE-PROFIL (SAMSUNG S20 FE / GOOGLE PIXEL 10 PRO XL)
-       Speichert die Wahl im localStorage, damit jedes Handy sein Layout behält.
-       ========================================================================= */
     function detectInitialDevice() {
-      const saved = localStorage.getItem("vocabu_device_profile");
-      if (saved === "s20fe" || saved === "pixel") return saved;
       const ua = (navigator.userAgent || "").toLowerCase();
       if (ua.includes("pixel")) return "pixel";
       return "s20fe";
@@ -816,16 +752,12 @@ html_code = """<!DOCTYPE html>
     function applyDeviceProfile(dev) {
       state.device = dev === "pixel" ? "pixel" : "s20fe";
       document.documentElement.setAttribute("data-device", state.device);
-      localStorage.setItem("vocabu_device_profile", state.device);
       const lbl = document.getElementById("device-label");
       if (lbl) lbl.textContent = state.device === "pixel" ? "PX" : "S20";
     }
 
-    /* =========================================================================
-       F. CSV-PARSER & DATEN-KONVERTER
-       ========================================================================= */
     function parseCSV(text) {
-      const clean = text.replace(/^\\uFEFF/, "");
+      const clean = text.replace(/^\uFEFF/, "");
       const rows = [];
       let row = [];
       let val = "";
@@ -840,8 +772,8 @@ html_code = """<!DOCTYPE html>
         } else {
           if (c === '"') inQuotes = true;
           else if (c === ",") { row.push(val.trim()); val = ""; }
-          else if (c === "\\r" && next === "\\n") { row.push(val.trim()); rows.push(row); row = []; val = ""; i++; }
-          else if (c === "\\n" || c === "\\r") { row.push(val.trim()); rows.push(row); row = []; val = ""; }
+          else if (c === "\r" && next === "\n") { row.push(val.trim()); rows.push(row); row = []; val = ""; i++; }
+          else if (c === "\n" || c === "\r") { row.push(val.trim()); rows.push(row); row = []; val = ""; }
           else val += c;
         }
       }
@@ -865,7 +797,7 @@ html_code = """<!DOCTYPE html>
       const idxId = findCol(["id", "nr"], 0);
       const idxTopic = findCol(["topic", "thema", "kategorie"], 1);
       const idxForeign = findCol(["foreign", "englisch", "spanisch", "word", "wort"], 2);
-      const idxDe = findCol(["de", "deutsch", "übersetzung", "bedeutung"], 3);
+      const idxDe = findCol(["de", "deutsch", "uebersetzung", "bedeutung"], 3);
       const idxDate = findCol(["date", "datum"], 4);
 
       const items = [];
@@ -885,7 +817,6 @@ html_code = """<!DOCTYPE html>
       return items;
     }
 
-    /* Color-Set-Namen explizit aus Spalte B (Index 1) auslesen */
     function rowsToThemes(rows) {
       if (rows.length < 2) return [];
       const themes = [];
@@ -907,20 +838,6 @@ html_code = """<!DOCTYPE html>
       return themes;
     }
 
-    /* =========================================================================
-       G. LOCALSTORAGE & TOAST-HILFSFUNKTIONEN
-       ========================================================================= */
-    function loadCache(key) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : null;
-      } catch { return null; }
-    }
-
-    function saveCache(key, data) {
-      try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
-    }
-
     function showToast(msg, duration = 2600) {
       const t = document.getElementById("toast");
       t.textContent = msg;
@@ -929,30 +846,26 @@ html_code = """<!DOCTYPE html>
       t._timer = setTimeout(() => { t.style.display = "none"; }, duration);
     }
 
-    /* =========================================================================
-       H. GOOGLE SHEETS SYNC (INKL. START-TOAST #1)
-       ========================================================================= */
     async function syncSheets() {
       const results = await Promise.allSettled([
-        fetch(SHEET_SOURCES.JWE.csvUrl).then(r => r.text()),
-        fetch(SHEET_SOURCES.JWS.csvUrl).then(r => r.text()),
-        fetch(SHEET_SOURCES.CS.csvUrl).then(r => r.text())
+        fetch(SHEET_SOURCES.JWE.csvUrl, { cache: "no-store" }).then(r => r.text()),
+        fetch(SHEET_SOURCES.JWS.csvUrl, { cache: "no-store" }).then(r => r.text()),
+        fetch(SHEET_SOURCES.CS.csvUrl, { cache: "no-store" }).then(r => r.text())
       ]);
 
       let updated = false;
       if (results[0].status === "fulfilled") {
         const parsed = rowsToVocab(parseCSV(results[0].value), "e");
-        if (parsed.length > 0) { JWE_DATA = parsed; saveCache(SHEET_SOURCES.JWE.cacheKey, parsed); updated = true; }
+        if (parsed.length > 0) { JWE_DATA = parsed; updated = true; }
       }
       if (results[1].status === "fulfilled") {
         const parsed = rowsToVocab(parseCSV(results[1].value), "s");
-        if (parsed.length > 0) { JWS_DATA = parsed; saveCache(SHEET_SOURCES.JWS.cacheKey, parsed); updated = true; }
+        if (parsed.length > 0) { JWS_DATA = parsed; updated = true; }
       }
       if (results[2].status === "fulfilled") {
         const parsedThemes = rowsToThemes(parseCSV(results[2].value));
         if (parsedThemes.length > 0) {
           THEMES = [DEFAULT_THEMES[0], ...parsedThemes.filter(t => t.label !== DEFAULT_THEMES[0].label)];
-          saveCache(SHEET_SOURCES.CS.cacheKey, THEMES);
           updated = true;
         }
       }
@@ -960,14 +873,10 @@ html_code = """<!DOCTYPE html>
       rebuildDeck();
       renderAll();
 
-      // Toaster 1: Zeigt beim Start die Anzahl der geladenen Vokabeln & Color Sets
-      const prefix = updated ? "✓ Geladen" : "Offline-Cache";
+      const prefix = updated ? "✓ Frisch geladen" : "Offline-Fallback";
       showToast(`${prefix}: EN ${JWE_DATA.length} · ES ${JWS_DATA.length} · CS ${THEMES.length}`, 3200);
     }
 
-    /* =========================================================================
-       I. FORTSCHRITT & FARBSCHEMA
-       ========================================================================= */
     function loadProgress(lang) {
       const key = lang === "en" ? SHEET_SOURCES.JWE.storageKey : SHEET_SOURCES.JWS.storageKey;
       try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; }
@@ -975,7 +884,7 @@ html_code = """<!DOCTYPE html>
 
     function saveProgress(lang, prog) {
       const key = lang === "en" ? SHEET_SOURCES.JWE.storageKey : SHEET_SOURCES.JWS.storageKey;
-      localStorage.setItem(key, JSON.stringify(prog));
+      try { localStorage.setItem(key, JSON.stringify(prog)); } catch {}
     }
 
     function getSourceData() { return state.lang === "en" ? JWE_DATA : JWS_DATA; }
@@ -991,12 +900,8 @@ html_code = """<!DOCTYPE html>
       } else {
         document.documentElement.removeAttribute("style");
       }
-      localStorage.setItem(SHEET_SOURCES.CS.storageKey, String(state.themeIdx));
     }
 
-    /* =========================================================================
-       J. FILTERUNG & DECK-AUFBAU
-       ========================================================================= */
     function getFilteredByDate(data) {
       return state.date === "ALL" ? data : data.filter(item => item.date === state.date);
     }
@@ -1014,9 +919,6 @@ html_code = """<!DOCTYPE html>
       state.flipped = false;
     }
 
-    /* =========================================================================
-       K. OBERFLÄCHE RENDERN (THEMEN, DATUM, LERNSTAND, KARTE)
-       ========================================================================= */
     function renderTopics() {
       const grid = document.getElementById("topics-grid");
       grid.innerHTML = "";
@@ -1128,9 +1030,6 @@ html_code = """<!DOCTYPE html>
       renderCard();
     }
 
-    /* =========================================================================
-       L. AKTIONEN: UMDREHEN, SPRACHAUSGABE, BEWERTEN
-       ========================================================================= */
     function flipCard() {
       if (!state.deck.length) return;
       const el = document.getElementById("karte");
@@ -1164,12 +1063,9 @@ html_code = """<!DOCTYPE html>
       saveProgress(state.lang, prog);
       rebuildDeck();
       renderAll();
-      showToast(status === "known" ? "Als 'Kann ich' gespeichert" : "In 'Üben' verschoben", 1200);
+      showToast(status === "known" ? "Als 'Kann ich' gespeichert" : "In 'Ueben' verschoben", 1200);
     }
 
-    /* =========================================================================
-       M. EVENT-LISTENER (KLICKS & TOUCH)
-       ========================================================================= */
     document.getElementById("ues-en").onclick = () => {
       if (state.lang === "en") state.dirEn = state.dirEn === "F2D" ? "D2F" : "F2D";
       else state.lang = "en";
@@ -1190,20 +1086,15 @@ html_code = """<!DOCTYPE html>
     document.addEventListener("click", () => {
       document.getElementById("date-menu").classList.remove("open");
     });
-
-    // Toaster 2: Zeigt beim Durchsteppen den Namen des Color Sets aus Spalte B
     document.getElementById("theme-icon").onclick = () => {
       applyTheme(state.themeIdx + 1);
       showToast(`🎨 ${THEMES[state.themeIdx].label}`, 1600);
     };
-
-    // Manueller Umschalter zwischen Samsung S20 FE und Google Pixel 10 Pro XL
     document.getElementById("device-toggle").onclick = () => {
       const next = state.device === "s20fe" ? "pixel" : "s20fe";
       applyDeviceProfile(next);
       showToast(`Layout: ${next === "pixel" ? "Pixel 10 Pro XL" : "Samsung S20 FE"}`, 1500);
     };
-
     document.querySelectorAll("[data-status-filter]").forEach(btn => {
       btn.onclick = () => {
         state.statusFilter = btn.dataset.statusFilter;
@@ -1212,7 +1103,6 @@ html_code = """<!DOCTYPE html>
         renderAll();
       };
     });
-
     document.getElementById("btn-reset").onclick = () => {
       const btn = document.getElementById("btn-reset");
       if (!state.resetConfirm) {
@@ -1232,14 +1122,12 @@ html_code = """<!DOCTYPE html>
         saveProgress(state.lang, {});
         rebuildDeck();
         renderAll();
-        showToast("Lernstand zurückgesetzt", 1800);
+        showToast("Lernstand zurueckgesetzt", 1800);
       }
     };
-
     document.getElementById("karte").onclick = flipCard;
     document.getElementById("btn-flip").onclick = (e) => { e.stopPropagation(); flipCard(); };
     document.getElementById("btn-listen").onclick = speakCard;
-
     document.getElementById("btn-prev").onclick = () => {
       if (!state.deck.length) return;
       state.index = (state.index - 1 + state.deck.length) % state.deck.length;
@@ -1263,12 +1151,7 @@ html_code = """<!DOCTYPE html>
     document.getElementById("btn-again").onclick = () => rateCard("practice");
     document.getElementById("btn-known").onclick = () => rateCard("known");
 
-    /* =========================================================================
-       N. APP-START (INITIALISIERUNG)
-       ========================================================================= */
     applyDeviceProfile(detectInitialDevice());
-    const savedTheme = parseInt(localStorage.getItem(SHEET_SOURCES.CS.storageKey) || "0", 10);
-    if (!Number.isNaN(savedTheme) && savedTheme < THEMES.length) applyTheme(savedTheme);
     rebuildDeck();
     renderAll();
     syncSheets();
@@ -1280,4 +1163,4 @@ html_code = """<!DOCTYPE html>
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(html_code)
 
-print("Generated index.html successfully, bytes:", len(html_code.encode("utf-8")))
+print("Wrote index.html with full purge on every start, bytes:", len(html_code.encode("utf-8")))
