@@ -1,51 +1,47 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="c14-royal-sapphire" data-device="s20fe">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0D2C8E" />
-  <title>VOCABU — Englisch &amp; Spanisch</title>
-
+  <meta name="theme-color" content="#0D2C8E" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VOCABU" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <title>VOCABU</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* Minimaler Fallback: C14 Royal Sapphire */
-    :root,
-    [data-theme="c14-royal-sapphire"] {
+    :root {
       --hg-bg: #0D2C8E;
-      --bhg: #1746A2;
       --panel-bg: #1746A2;
       --btn-bg: #3B82F6;
       --btn-active-bg: #7DB2FF;
-      --btn-active-text: #0D2C8E;
       --border-col: #7DB2FF;
+      --card-bg: #E6F0FF;
+      --bhg: #DCEBFF;
       --bti: #3B82F6;
-      --bti-text: #E6F0FF;
+      --bti-text: #FFFFFF;
       --bta: #7DB2FF;
       --bta-text: #0D2C8E;
-      --text-light: #E6F0FF;
-      --card-bg: #E6F0FF;
+      --text-light: #FFFFFF;
+      --btn-active-text: #0D2C8E;
       --card-text: #0D2C8E;
-      --card-muted: #1746A2;
-      --card-line: #93C5FD;
-      --ub-dark: #0D2C8E;
-      --ub-mid: #1E40AF;
-      --ub-soft: #7DB2FF;
-      --icon-badge-bg: #E6F0FF;
-      --icon-badge-fg: #0D2C8E;
+      --card-muted: #2B4FA8;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Comfortaa", sans-serif;
       -webkit-tap-highlight-color: transparent;
+      font-family: 'Comfortaa', system-ui, -apple-system, sans-serif;
     }
 
     html, body {
@@ -62,11 +58,11 @@
       max-width: 720px;
       margin: 0 auto;
       padding: 5px;
-      background-color: var(--hg-bg);
       display: flex;
       flex-direction: column;
       gap: 4px;
       overflow: hidden;
+      background-color: var(--hg-bg);
     }
 
     .panel {
@@ -77,10 +73,33 @@
       flex-shrink: 0;
     }
 
-    /* SA / Üs */
+    #toast {
+      position: fixed;
+      top: 42px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background-color: var(--panel-bg);
+      color: var(--text-light);
+      border: 1px solid var(--border-col);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 9.5px;
+      font-weight: 700;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     #ues {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 5px;
       padding: 4px;
     }
@@ -91,19 +110,17 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      font-size: 11px;
       font-weight: 700;
-      color: var(--text-light);
-      background-color: var(--btn-bg);
-      cursor: pointer;
-      user-select: none;
       padding: 4px 8px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      cursor: pointer;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      transition: background-color 0.14s ease, color 0.14s ease;
     }
-
     .ues-side.active {
       background-color: var(--btn-active-bg);
       color: var(--btn-active-text);
@@ -115,228 +132,222 @@
       width: 20px;
       height: 13px;
       border-radius: 2px;
-      display: block;
       flex-shrink: 0;
-      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+      display: block;
     }
 
-    /* TA / Ab (kein Farbset-Dropdown; nur 🎨-Button) */
     #ab {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      position: relative;
+    }
+
+    .ab-top-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.35fr) 32px;
+      gap: 3px;
+      width: 100%;
+      align-items: stretch;
+    }
+
+    #topic-rows-container {
       display: flex;
       flex-direction: column;
       gap: 3px;
     }
 
-    .ab-top-row {
-      display: flex;
-      align-items: stretch;
-      justify-content: space-between;
+    .topic-row {
+      display: grid;
       gap: 3px;
       width: 100%;
     }
+    .topic-row.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .topic-row.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-    .ab-top-row > .topic-btn { flex: 1.05 1 0; min-width: 0; }
-    .dropdown-wrap { position: relative; display: inline-flex; flex: 1.15 1 0; min-width: 0; }
-
-    .ab-select-btn {
-      width: 100%;
+    .topic-btn,
+    .ab-select-btn,
+    .theme-icon-btn {
+      height: 20px;
+      min-height: 20px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
-      font-weight: 600;
-      padding: 0 6px;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      text-align: center;
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
+      padding: 0 4px;
+      gap: 3px;
+      font-size: 7.5px;
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.2px;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
     }
 
-    .ab-select-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .topic-btn.active,
+    .ab-select-btn.active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--text-light);
+      font-weight: 700;
+    }
 
-    .theme-icon-btn,
-    .device-toggle-btn {
-      flex: 0 0 auto;
-      border-radius: 4px;
-      border: 1px solid var(--border-col);
-      background-color: var(--btn-bg);
-      color: var(--text-light);
-      padding: 0 7px;
-      display: inline-flex;
+    .topic-btn.placeholder {
+      cursor: default;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .topic-label {
+      overflow: visible;
+      text-overflow: clip;
+      white-space: nowrap;
+      line-height: 1.05;
+    }
+
+    .topic-badge {
+      border: none;
+      background-color: transparent;
+      padding: 0;
+      font-variant-numeric: tabular-nums;
+      color: #D1D5DB;
+      font-size: 7px;
+      font-weight: 700;
+      line-height: 1.05;
+      flex-shrink: 0;
+    }
+    .topic-btn.active .topic-badge { color: #4B5563; }
+
+    .ab-select-wrap {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: stretch;
+    }
+    .ab-select-btn {
+      width: 100%;
+      min-width: 0;
+      display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      font-weight: 700;
+      padding: 0 5px;
+    }
+    #date-filter-label {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
+      line-height: 1.05;
     }
 
     .dropdown-menu {
+      display: none;
       position: absolute;
       top: calc(100% + 2px);
       left: 0;
-      min-width: 170px;
+      right: 0;
+      min-width: 150px;
       max-height: 220px;
       overflow-y: auto;
       background-color: var(--panel-bg);
       border: 1px solid var(--border-col);
       border-radius: 4px;
       padding: 2px;
-      z-index: 80;
-      display: none;
       flex-direction: column;
       gap: 2px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+      z-index: 80;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
     .dropdown-menu.open { display: flex; }
 
     .dropdown-item {
       width: 100%;
-      text-align: center;
-      background: transparent;
       border: 1px solid transparent;
       border-radius: 4px;
-      color: var(--text-light);
-      font-size: 9.5px;
-      font-weight: 600;
-      padding: 5px 6px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .dropdown-item:hover,
-    .dropdown-item.selected {
-      background-color: var(--btn-active-bg);
-      color: var(--btn-active-text);
-      font-weight: 700;
-    }
-
-    .ab-topics-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      width: 100%;
-    }
-
-    .topic-row {
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: stretch;
-      justify-content: space-between;
-      gap: 3px;
-      width: 100%;
-    }
-
-    .topic-btn {
-      flex: 1 1 0;
-      min-width: 0;
-      border-radius: 4px;
-      border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
+      font-size: 9px;
       font-weight: 600;
-      padding: 0 4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
+      padding: 4px 6px;
+      text-align: left;
       cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
     }
-
-    .topic-btn.empty-slot {
-      cursor: default;
-      pointer-events: none;
-    }
-
-    .topic-btn.active {
+    .dropdown-item.active {
       background-color: var(--btn-active-bg);
       color: var(--btn-active-text);
       border-color: var(--text-light);
       font-weight: 700;
     }
 
-    .topic-label { overflow: hidden; text-overflow: clip; white-space: nowrap; }
+    .theme-icon-btn { width: 100%; padding: 0; font-size: 12px; }
 
-    .topic-badge {
-      background: transparent;
-      color: #D1D5DB;
-      border: none;
-      padding: 0 2px;
-      font-weight: 700;
-      line-height: 1.15;
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-    .topic-btn.active .topic-badge { color: #374151; }
-
-    /* LS / LSH = BHG */
     #ls {
-      background-color: var(--bhg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 1fr) auto;
+      gap: 3px;
+      padding: 3px 4px;
       border: 1px solid var(--border-col);
       border-radius: 5px;
-      padding: 3px 4px;
-      display: flex;
-      align-items: center;
-      gap: 3px;
+      background-color: var(--bhg);
       flex-shrink: 0;
     }
 
     .ls-btn {
-      flex: 1 1 auto;
       border-radius: 4px;
       border: 1px solid var(--border-col);
       background-color: var(--bti);
       color: var(--bti-text);
+      font-size: 9px;
       font-weight: 700;
-      padding: 0 4px;
+      padding: 3px 5px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       cursor: pointer;
       white-space: nowrap;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     }
-
     .ls-btn.active {
       background-color: var(--bta);
       color: var(--bta-text);
-      border-color: var(--text-light);
-      box-shadow: inset 0 0 0 1px var(--bta-text);
+      border: 1.5px solid var(--hg-bg);
     }
 
     .ls-badge {
-      background: transparent;
-      color: inherit;
       border: none;
-      padding: 0 2px;
-      font-weight: 700;
-      line-height: 1.15;
+      background-color: transparent;
+      padding: 0;
       font-variant-numeric: tabular-nums;
+      font-size: 8.5px;
+      font-weight: 700;
+      line-height: 1.1;
     }
 
-    #btn-reset { flex: 0 0 auto; padding: 0 8px; }
-    #btn-reset.confirm-reset {
+    #btn-reset { padding: 3px 8px; }
+    #btn-reset.confirm {
       background-color: #DC2626;
-      color: #FFFFFF;
       border-color: #991B1B;
+      color: #FFFFFF;
     }
 
-    /* Karte */
     .karte-stage {
-      flex: 1 1 0;
+      perspective: 1100px;
+      flex: 1 1 auto;
       min-height: 0;
       display: flex;
-      perspective: 1100px;
-      overflow: hidden;
     }
 
     #karte {
-      flex: 1 1 auto;
       width: 100%;
-      min-height: 0;
+      height: 100%;
       background-color: var(--card-bg);
       color: var(--card-text);
       border: 1px solid var(--border-col);
@@ -345,30 +356,45 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      cursor: pointer;
-      user-select: none;
       transform-style: preserve-3d;
-      will-change: transform, opacity;
-      transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.2s ease;
+      transition: transform 0.22s ease, opacity 0.18s ease;
     }
+    #karte.flipping { transform: rotateY(90deg) scale(0.97); }
+    #karte.slide-next { transform: translateX(-28px) rotateY(-8deg); opacity: 0.35; }
+    #karte.slide-prev { transform: translateX(28px) rotateY(8deg); opacity: 0.35; }
 
-    #karte.flip-out { transform: rotateY(90deg) scale(0.97); }
-    #karte.flip-in-start { transition: none; transform: rotateY(-90deg) scale(0.97); }
-
-    .card-header, .card-footer {
+    .card-header {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-col);
     }
-    .card-header { padding-bottom: 6px; border-bottom: 1px solid var(--card-line); }
-    .card-footer { padding-top: 6px; border-top: 1px solid var(--card-line); font-size: 10.5px; font-weight: 600; }
 
-    .card-topic-label { justify-self: start; font-size: 11px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
-    .card-side-tag { justify-self: center; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--card-muted); }
+    .card-topic-label {
+      justify-self: start;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--card-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-    .btn-listen, .btn-flip {
+    .card-side-tag {
+      justify-self: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--card-muted);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-listen {
+      justify-self: end;
       border-radius: 4px;
       border: 1px solid var(--border-col);
       background-color: transparent;
@@ -382,46 +408,84 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .btn-listen { justify-self: end; }
-    .btn-flip { justify-self: center; }
-    #card-counter { justify-self: start; white-space: nowrap; }
-    #card-date { justify-self: end; white-space: nowrap; }
+    .btn-listen:active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+    }
 
     .circle-icon {
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background-color: var(--icon-badge-bg);
-      color: var(--icon-badge-fg);
-      border: 1px solid var(--border-col);
+      border: 1px solid currentColor;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 8.5px;
-      font-weight: 700;
-      flex-shrink: 0;
+      line-height: 1;
     }
 
     .card-body {
       flex: 1 1 auto;
-      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 8px 6px;
+      cursor: pointer;
       overflow-y: auto;
     }
-    .card-main-word { font-size: 24px; font-weight: 600; line-height: 1.3; word-break: break-word; }
 
-    /* UB */
+    .card-main-word {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--card-text);
+      word-break: break-word;
+    }
+
+    .card-footer {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-col);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--card-muted);
+    }
+
+    #card-counter { justify-self: start; white-space: nowrap; }
+
+    .btn-flip {
+      justify-self: center;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: transparent;
+      color: var(--card-text);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-flip:active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+    }
+
+    #card-date { justify-self: end; white-space: nowrap; }
+
     #ub {
       display: grid;
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       grid-template-rows: auto auto;
       gap: 4px 5px;
       padding: 4px 5px;
-      flex-shrink: 0;
       align-items: stretch;
     }
 
@@ -431,13 +495,16 @@
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
+      font-size: 10px;
       font-weight: 600;
-      padding: 0 11px;
-      cursor: pointer;
-      white-space: nowrap;
+      padding: 6px 11px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
     }
     #btn-prev { grid-column: 1; }
     #btn-next { grid-column: 3; }
@@ -449,777 +516,793 @@
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
+      font-size: 9.2px;
       font-weight: 600;
-      padding: 0 6px;
+      padding: 3.5px 6px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      white-space: nowrap;
     }
 
     .ub-rate-row {
       grid-column: 2;
       grid-row: 2;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 4px;
     }
 
     .ub-rate-btn {
       border-radius: 4px;
       border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      font-size: 8.8px;
       font-weight: 700;
       line-height: 1.15;
-      padding: 2px 4px;
+      padding: 3px 4px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
       gap: 4px;
       cursor: pointer;
     }
-    #btn-again { background-color: var(--ub-mid); color: var(--text-light); }
-    #btn-known { background-color: var(--ub-soft); color: var(--card-text); border-color: var(--text-light); }
-
-    #toast {
-      position: fixed;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: var(--ub-dark);
-      color: var(--text-light);
-      border: 1px solid var(--border-col);
-      border-radius: 5px;
-      padding: 5px 12px;
-      font-size: 10px;
-      font-weight: 700;
-      z-index: 95;
-      display: none;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    .ub-rate-btn.active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--text-light);
     }
 
-    /* Geräte-Profil A: Samsung Galaxy S20 FE */
-    html[data-device="s20fe"] .ues-side { height: 38px; font-size: 11px; }
-    html[data-device="s20fe"] .topic-btn,
-    html[data-device="s20fe"] .ab-select-btn,
-    html[data-device="s20fe"] .theme-icon-btn,
-    html[data-device="s20fe"] .device-toggle-btn { height: 22px; font-size: 8.4px; }
-    html[data-device="s20fe"] .topic-badge { font-size: 7.8px; }
-    html[data-device="s20fe"] .ls-btn { height: 30px; font-size: 9.5px; }
-    html[data-device="s20fe"] .ls-badge { font-size: 8.5px; }
-    html[data-device="s20fe"] .ub-side-btn { height: 74px; font-size: 10.5px; }
-    html[data-device="s20fe"] .ub-shuffle-btn { height: 30px; font-size: 9.5px; }
-    html[data-device="s20fe"] .ub-rate-btn { height: 40px; font-size: 9px; }
-
-    /* Geräte-Profil B: Google Pixel 10 Pro XL */
-    html[data-device="pixel"] #ab { gap: 2px; padding: 3px; }
-    html[data-device="pixel"] .ab-topics-grid { gap: 2px; }
-    html[data-device="pixel"] .topic-row { gap: 2px; }
-    html[data-device="pixel"] .ues-side { height: 30px; font-size: 10px; }
-    html[data-device="pixel"] .topic-btn,
-    html[data-device="pixel"] .ab-select-btn,
-    html[data-device="pixel"] .theme-icon-btn,
-    html[data-device="pixel"] .device-toggle-btn { height: 20px; font-size: 7.6px; padding: 0 3px; }
-    html[data-device="pixel"] .topic-badge { font-size: 7px; padding: 0 1.5px; }
-    html[data-device="pixel"] .ls-btn { height: 24px; font-size: 8.2px; }
-    html[data-device="pixel"] .ls-badge { font-size: 7.4px; }
-    html[data-device="pixel"] .card-footer { font-size: 9.5px; }
-    html[data-device="pixel"] .ub-side-btn { height: 54px; font-size: 9.2px; padding: 0 7px; }
-    html[data-device="pixel"] .ub-shuffle-btn { height: 22px; font-size: 8.5px; }
-    html[data-device="pixel"] .ub-rate-btn { height: 30px; font-size: 8px; }
+    .ub-side-btn:active,
+    .ub-shuffle-btn:active,
+    .ub-rate-btn:active,
+    .topic-btn:active,
+    .theme-icon-btn:active { filter: brightness(1.1); }
   </style>
 </head>
 <body>
+  <div id="toast" role="status" aria-live="polite"></div>
+
   <div id="hg">
     <header id="ues" class="panel">
-      <button id="ues-en" type="button" class="ues-side active">
+      <button id="btn-lang-en" class="ues-side active" type="button">
         <svg class="flag-svg" viewBox="0 0 60 36" aria-hidden="true">
           <rect width="60" height="36" fill="#012169" />
-          <path d="M0,0 L60,36 M60,0 L0,36" stroke="#FFFFFF" stroke-width="7" />
-          <path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="4" />
-          <path d="M30,0 V36 M0,18 H60" stroke="#FFFFFF" stroke-width="11" />
-          <path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6.5" />
+          <path d="M0,0 L60,36 M60,0 L0,36" stroke="#FFFFFF" stroke-width="6.5" />
+          <path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="3.5" />
+          <path d="M30,0 V36 M0,18 H60" stroke="#FFFFFF" stroke-width="10.5" />
+          <path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6" />
         </svg>
-        <span id="ues-en-text">Let's Go / E&gt;D</span>
+        <span id="label-en">Let's Go / E&gt;D</span>
       </button>
 
-      <button id="ues-es" type="button" class="ues-side">
-        <span id="ues-es-text">¡Vamos! / S&gt;D</span>
+      <button id="btn-lang-es" class="ues-side" type="button">
+        <span id="label-es">¡Vamos! / S&gt;D</span>
         <svg class="flag-svg" viewBox="0 0 60 36" aria-hidden="true">
-          <rect width="60" height="9" y="0" fill="#AA151B" />
-          <rect width="60" height="18" y="9" fill="#F1BF00" />
-          <rect width="60" height="9" y="27" fill="#AA151B" />
-          <rect x="14" y="14" width="5" height="8" rx="1" fill="#AA151B" />
+          <rect width="60" height="36" fill="#AA151B" />
+          <rect y="9" width="60" height="18" fill="#F1BF00" />
+          <g transform="translate(13.5, 11.2)">
+            <rect x="0.2" y="3.8" width="1.3" height="7.6" fill="#D5D8DC" stroke="#7A1C1C" stroke-width="0.2" />
+            <rect x="9.5" y="3.8" width="1.3" height="7.6" fill="#D5D8DC" stroke="#7A1C1C" stroke-width="0.2" />
+            <rect x="-0.1" y="3.3" width="1.9" height="0.7" fill="#D4AF37" />
+            <rect x="9.2" y="3.3" width="1.9" height="0.7" fill="#D4AF37" />
+            <path d="M2.8,3.2 C2.8,1.2 4.1,0.5 5.5,0.5 C6.9,0.5 8.2,1.2 8.2,3.2 Z" fill="#C60B1E" stroke="#D4AF37" stroke-width="0.45" />
+            <rect x="2.6" y="3.1" width="5.8" height="0.9" rx="0.2" fill="#D4AF37" />
+            <path d="M2.5,4.1 H8.5 V8.9 C8.5,10.8 7.1,11.9 5.5,12.1 C3.9,11.9 2.5,10.8 2.5,8.9 Z" fill="#FFFFFF" stroke="#D4AF37" stroke-width="0.4" />
+            <rect x="2.65" y="4.25" width="2.85" height="3.2" fill="#C60B1E" />
+            <rect x="5.5" y="4.25" width="2.85" height="3.2" fill="#F8F9FA" />
+            <rect x="2.65" y="7.45" width="2.85" height="3.0" fill="#F1BF00" />
+            <rect x="5.5" y="7.45" width="2.85" height="3.0" fill="#C60B1E" />
+            <ellipse cx="5.5" cy="7.45" rx="0.95" ry="1.2" fill="#0052A5" stroke="#D4AF37" stroke-width="0.28" />
+          </g>
         </svg>
       </button>
     </header>
 
-    <section id="ab" class="panel">
+    <section id="ab" class="panel" aria-label="Themenauswahl">
       <div class="ab-top-row">
-        <button id="btn-topic-alle" type="button" class="topic-btn active">
-          <span class="topic-label">Alle</span>
-          <span id="cnt-topic-alle" class="topic-badge">0</span>
+        <button id="btn-all-topics" class="topic-btn active" type="button">
+          <span class="topic-label">Alle Vokabeln</span>
+          <span class="topic-badge" id="badge-all">0</span>
         </button>
 
-        <div class="dropdown-wrap">
-          <button id="date-btn" type="button" class="ab-select-btn" aria-haspopup="listbox" aria-expanded="false">
-            <span id="date-label" class="ab-select-text">Alle Daten (0)</span>
-            <span>▾</span>
+        <div class="ab-select-wrap">
+          <button id="btn-date-filter" class="ab-select-btn" type="button">
+            <span id="date-filter-label">Alle Daten (0)</span>
           </button>
-          <div id="date-menu" class="dropdown-menu" role="listbox"></div>
+          <div id="date-dropdown" class="dropdown-menu"></div>
         </div>
 
-        <button id="theme-icon" type="button" class="theme-icon-btn" title="Farbset durchsteppen">
-          <span style="font-size:12px;line-height:1;">🎨</span>
-        </button>
-
-        <button id="device-toggle" type="button" class="device-toggle-btn" title="Geräte-Layout umschalten">
-          <span id="device-label">S20</span>
-        </button>
+        <button id="btn-theme-cycle" class="theme-icon-btn" type="button" title="Farbset wechseln" aria-label="Farbset wechseln">🎨</button>
       </div>
 
-      <div id="topics-grid" class="ab-topics-grid"></div>
+      <div id="topic-rows-container"></div>
     </section>
 
-    <section id="ls">
-      <button id="filter-unsolved" type="button" class="ls-btn active" data-status-filter="unsolved">
-        <span>Ungelöst</span><span id="cnt-unsolved" class="ls-badge">0</span>
+    <section id="ls" aria-label="Lernstand">
+      <button id="btn-ls-new" class="ls-btn active" type="button">
+        <span>Ungelöst</span>
+        <span class="ls-badge" id="badge-new">0</span>
       </button>
-      <button id="filter-practice" type="button" class="ls-btn" data-status-filter="practice">
-        <span>Üben</span><span id="cnt-practice" class="ls-badge">0</span>
+      <button id="btn-ls-practice" class="ls-btn" type="button">
+        <span>Üben</span>
+        <span class="ls-badge" id="badge-practice">0</span>
       </button>
-      <button id="filter-known" type="button" class="ls-btn" data-status-filter="known">
-        <span>Kann ich</span><span id="cnt-known" class="ls-badge">0</span>
+      <button id="btn-ls-known" class="ls-btn" type="button">
+        <span>Kann ich</span>
+        <span class="ls-badge" id="badge-known">0</span>
       </button>
-      <button id="btn-reset" type="button" class="ls-btn">Reset</button>
+      <button id="btn-reset" class="ls-btn" type="button">Reset</button>
     </section>
 
-    <div class="karte-stage">
-      <main id="karte" role="button" tabindex="0">
+    <main class="karte-stage">
+      <article id="karte">
         <div class="card-header">
-          <span id="card-topic" class="card-topic-label">VOCABU</span>
-          <div id="card-side-tag" class="card-side-tag">ENGLISCH</div>
-          <button id="btn-listen" type="button" class="btn-listen">
+          <div class="card-topic-label" id="card-topic">Nomen</div>
+          <div class="card-side-tag" id="card-side-tag">ENGLISCH</div>
+          <button id="btn-listen" class="btn-listen" type="button">
             <span class="circle-icon" aria-hidden="true">🔊</span>
             <span>Anhören</span>
           </button>
         </div>
-        <div class="card-body">
-          <div id="card-word" class="card-main-word">Lade Vokabeln…</div>
+
+        <div class="card-body" id="card-body" title="Tippen zum Umdrehen">
+          <div class="card-main-word" id="card-word">conversation</div>
         </div>
+
         <div class="card-footer">
-          <span id="card-counter">Karte 0 von 0</span>
-          <button id="btn-flip" type="button" class="btn-flip">
-            <span class="circle-icon" aria-hidden="true">↻</span>
+          <div id="card-counter">Karte 1 von 1</div>
+          <button id="btn-flip" class="btn-flip" type="button">
+            <span aria-hidden="true">↻</span>
             <span>Umdrehen</span>
           </button>
-          <span id="card-date"></span>
+          <div id="card-date">09.12.2026</div>
         </div>
-      </main>
-    </div>
+      </article>
+    </main>
 
     <footer id="ub" class="panel">
-      <button id="btn-prev" type="button" class="ub-side-btn">← Zurück</button>
-      <button id="btn-shuffle" type="button" class="ub-shuffle-btn">Karten mischen</button>
+      <button id="btn-prev" class="ub-side-btn" type="button">← Zurück</button>
+      <button id="btn-shuffle" class="ub-shuffle-btn" type="button">Karten mischen</button>
       <div class="ub-rate-row">
-        <button id="btn-again" type="button" class="ub-rate-btn">
-          <span class="circle-icon" aria-hidden="true">↻</span>
-          <span>Nochmal<br/>üben</span>
+        <button id="btn-practice" class="ub-rate-btn" type="button">
+          <span aria-hidden="true">↻</span>
+          <span>Nochmal üben</span>
         </button>
-        <button id="btn-known" type="button" class="ub-rate-btn">
-          <span>✓</span>
-          <span>Kann ich<br/>schon</span>
+        <button id="btn-known" class="ub-rate-btn" type="button">
+          <span aria-hidden="true">✓</span>
+          <span>Kann ich schon</span>
         </button>
       </div>
-      <button id="btn-next" type="button" class="ub-side-btn">Weiter →</button>
+      <button id="btn-next" class="ub-side-btn" type="button">Weiter →</button>
     </footer>
   </div>
 
-  <div id="toast"></div>
-
   <script>
-    const APP_VERSION = "2026-12-27-6";
-    const CS_RANGE = "A5:G20";
-    const TOPIC_GRID_ROWS = 6;
-    const TOPIC_GRID_COLS = 2;
+    const FALLBACK_EN = [
+      { id: 'e1', topic: 'Nomen', foreign: 'conversation', de: 'das Gespräch, die Unterhaltung', date: '09.12.2026' }
+    ];
+    const FALLBACK_ES = [
+      { id: 's1', topic: 'Nomen', foreign: 'la fiesta', de: 'die Feier, die Party', date: '01.12.2026' }
+    ];
 
-    (async function checkDisplayCache() {
-      const savedVer = localStorage.getItem("vocabu_app_version");
-      if (savedVer === APP_VERSION) return;
-      localStorage.removeItem("vocabu_cache_cs_v1");
-      localStorage.removeItem("vocabu_cache_th_v1");
-      if ("caches" in window) {
-        try {
-          const keys = await caches.keys();
-          await Promise.all(keys.map(k => caches.delete(k)));
-        } catch {}
-      }
-      localStorage.setItem("vocabu_app_version", APP_VERSION);
-      location.replace(location.pathname + "?v=" + encodeURIComponent(APP_VERSION));
-    })();
+    const CS_RANGE = 'A5:G20';
 
     const SHEET_SOURCES = {
       JWS: {
-        label: "JWS",
-        storageKey: "jws_progress_v1",
-        cacheKey: "vocabu_cache_jws_v1",
-        csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQc9sy1oqTKfuDXaMRaZpwmt5OrwheJTJN7otvW8Z1tDY18L-8GdEydIwzN6LQwML1gwcMplrAmodpM/pub?gid=0&single=true&output=csv"
+        label: 'JWS',
+        storageKey: 'jws_progress_v1',
+        cacheKey: 'vocabu_cache_jws_v1',
+        csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQc9sy1oqTKfuDXaMRaZpwmt5OrwheJTJN7otvW8Z1tDY18L-8GdEydIwzN6LQwML1gwcMplrAmodpM/pub?gid=0&single=true&output=csv'
       },
       JWE: {
-        label: "JWE",
-        storageKey: "jwe_progress_v1",
-        cacheKey: "vocabu_cache_jwe_v1",
-        csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTFbI_DLh9XXTlqIzy8sN7IApfBIkoG3nBHaYL5jkVISXC2NE4rIMuz7yO8Fo03Cz6sHSUOxZyccFbF/pub?gid=0&single=true&output=csv"
+        label: 'JWE',
+        storageKey: 'jwe_progress_v1',
+        cacheKey: 'vocabu_cache_jwe_v1',
+        csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTFbI_DLh9XXTlqIzy8sN7IApfBIkoG3nBHaYL5jkVISXC2NE4rIMuz7yO8Fo03Cz6sHSUOxZyccFbF/pub?gid=0&single=true&output=csv'
       },
       CS: {
-        label: "CS",
-        storageKey: "vamos_6d_theme",
-        cacheKey: "vocabu_cache_cs_v1",
-        csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3RVcnG1rkvpBK2fpaStdsGt54WIAXjStiT8e0KxDfV_amfxyHODxgP-rsrJcV3RpiLowdHmAIQj_/pub?gid=0&single=true&output=csv"
-      },
-      TH: {
-        label: "Themen",
-        cacheKey: "vocabu_cache_th_v1",
-        csvUrl: ""
+        label: 'CS',
+        range: CS_RANGE,
+        storageKey: 'vamos_6d_theme',
+        cacheKey: 'vocabu_cache_cs_v1',
+        csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3RVcnG1rkvpBK2fpaStdsGt54WIAXjStiT8e0KxDfV_amfxyHODxgP-rsrJcV3RpiLowdHmAIQj_/pub?gid=0&single=true&output=csv'
       }
     };
 
-    const DEFAULT_THEMES = [
+    const FALLBACK_THEMES = [
       {
-        name: "c14-royal-sapphire",
-        label: "C14 – Royal Sapphire",
-        vars: {
-          "--hg-bg": "#0D2C8E",
-          "--bhg": "#1746A2",
-          "--panel-bg": "#1746A2",
-          "--btn-bg": "#3B82F6",
-          "--btn-active-bg": "#7DB2FF",
-          "--btn-active-text": "#0D2C8E",
-          "--border-col": "#7DB2FF",
-          "--bti": "#3B82F6",
-          "--bti-text": "#E6F0FF",
-          "--bta": "#7DB2FF",
-          "--bta-text": "#0D2C8E",
-          "--card-bg": "#E6F0FF"
-        }
+        number: 'C14',
+        name: 'Royal Sapphire',
+        label: 'C14 – Royal Sapphire',
+        hgBg: '#0D2C8E',
+        panelBg: '#1746A2',
+        btnBg: '#3B82F6',
+        btnActiveBg: '#7DB2FF',
+        borderCol: '#7DB2FF',
+        cardBg: '#E6F0FF',
+        bhg: '#DCEBFF',
+        bti: '#3B82F6',
+        bta: '#7DB2FF'
       }
     ];
-    const DEFAULT_JWE = [
-      { id: "e1", topic: "", foreign: "conversation", de: "das Gespräch, die Unterhaltung", date: "09.12.2026" }
+
+    const TOPIC_ROWS = [
+      { cols: 4, items: ['Nomen', 'Menschen', 'Orte', 'Natur'] },
+      { cols: 4, items: ['Dinge', 'Schule', 'Verben', 'Adjektive'] },
+      { cols: 3, items: ['Zahlen & Zeiten', 'Satzbausteine', 'Sätze & Phrasen'] },
+      { cols: 3, items: ['Simple Past', null, null], enOnlyFirst: true },
+      { cols: 3, items: [null, null, null] }
     ];
-    const DEFAULT_JWS = [
-      { id: "s1", topic: "", foreign: "¿Cómo estás?", de: "Wie geht es dir?", date: "01.12.2026" }
-    ];
 
-    let JWE_DATA = loadCache(SHEET_SOURCES.JWE.cacheKey) || DEFAULT_JWE;
-    let JWS_DATA = loadCache(SHEET_SOURCES.JWS.cacheKey) || DEFAULT_JWS;
-    let THEMES = loadCache(SHEET_SOURCES.CS.cacheKey) || DEFAULT_THEMES;
-    let TOPIC_SLOTS = loadCache(SHEET_SOURCES.TH.cacheKey) || [];
+    let dataEN = [...FALLBACK_EN];
+    let dataES = [...FALLBACK_ES];
+    let themes = [...FALLBACK_THEMES];
+    let themeIndex = 0;
 
-    let state = {
-      lang: "en",
-      dirEn: "F2D",
-      dirEs: "F2D",
-      topic: "Alle",
-      date: "ALL",
-      statusFilter: "unsolved",
-      deck: [],
-      index: 0,
-      flipped: false,
-      themeIdx: 0,
-      device: "s20fe",
-      resetConfirm: false,
-      resetTimer: null
-    };
+    let currentLang = 'en';
+    let directionEN = 'foreign';
+    let directionES = 'foreign';
 
-    function detectInitialDevice() {
-      const saved = localStorage.getItem("vocabu_device_profile");
-      if (saved === "s20fe" || saved === "pixel") return saved;
-      return (navigator.userAgent || "").toLowerCase().includes("pixel") ? "pixel" : "s20fe";
+    let selectedTopic = 'ALL';
+    let selectedDate = 'ALL';
+    let selectedStatus = 'new';
+
+    let deck = [];
+    let currentIndex = 0;
+    let isFlipped = false;
+    let resetConfirmTimer = null;
+    let toastTimer = null;
+
+    function showToast(msg, duration = 2600) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), duration);
     }
 
-    function applyDeviceProfile(dev) {
-      state.device = dev === "pixel" ? "pixel" : "s20fe";
-      document.documentElement.setAttribute("data-device", state.device);
-      localStorage.setItem("vocabu_device_profile", state.device);
-      const lbl = document.getElementById("device-label");
-      if (lbl) lbl.textContent = state.device === "pixel" ? "PX" : "S20";
+    function parseGermanDate(dateStr) {
+      const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec((dateStr || '').trim());
+      if (!m) return 0;
+      return Number(m[3]) * 10000 + Number(m[2]) * 100 + Number(m[1]);
     }
 
     function parseCSV(text) {
-      const clean = text.replace(/^\uFEFF/, "");
       const rows = [];
-      let row = [], val = "", inQuotes = false;
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+      const clean = String(text || '').replace(/^\uFEFF/, '');
+
       for (let i = 0; i < clean.length; i++) {
-        const c = clean[i], next = clean[i + 1];
+        const c = clean[i];
+        const next = clean[i + 1];
         if (inQuotes) {
-          if (c === '"' && next === '"') { val += '"'; i++; }
+          if (c === '"' && next === '"') { field += '"'; i++; }
           else if (c === '"') inQuotes = false;
-          else val += c;
+          else field += c;
         } else {
           if (c === '"') inQuotes = true;
-          else if (c === ",") { row.push(val.trim()); val = ""; }
-          else if (c === "\r" && next === "\n") { row.push(val.trim()); rows.push(row); row = []; val = ""; i++; }
-          else if (c === "\n" || c === "\r") { row.push(val.trim()); rows.push(row); row = []; val = ""; }
-          else val += c;
+          else if (c === ',') { row.push(field.trim()); field = ''; }
+          else if (c === '\r' && next === '\n') {
+            row.push(field.trim());
+            if (row.some(Boolean)) rows.push(row);
+            row = []; field = ''; i++;
+          } else if (c === '\n' || c === '\r') {
+            row.push(field.trim());
+            if (row.some(Boolean)) rows.push(row);
+            row = []; field = '';
+          } else field += c;
         }
       }
-      if (val !== "" || row.length > 0) { row.push(val.trim()); rows.push(row); }
+      row.push(field.trim());
+      if (row.some(Boolean)) rows.push(row);
       return rows;
     }
 
-    function rowsToVocab(rows, prefix) {
-      const nonEmpty = rows.filter(r => r.some(cell => cell !== ""));
-      if (nonEmpty.length < 2) return [];
-      const header = nonEmpty[0].map(h => h.toLowerCase());
-      const findCol = (names, fallback) => {
-        const idx = header.findIndex(h => names.some(n => h.includes(n)));
-        return idx >= 0 ? idx : fallback;
+    function parseVocabRows(rows, prefix) {
+      if (!Array.isArray(rows) || !rows.length) return [];
+      const header = rows[0].map(h => h.toLowerCase().trim());
+      const hasHeader = header.some(h => ['id', 'thema', 'topic', 'deutsch', 'de', 'spanisch', 'englisch', 'foreign'].includes(h));
+      const startIdx = hasHeader ? 1 : 0;
+
+      const idxOf = (names, fallback) => {
+        const i = header.findIndex(h => names.includes(h));
+        return i >= 0 ? i : fallback;
       };
-      const idxId = findCol(["id", "nr"], 0);
-      const idxTopic = findCol(["topic", "thema", "kategorie"], 1);
-      const idxForeign = findCol(["foreign", "englisch", "spanisch", "word", "wort"], 2);
-      const idxDe = findCol(["de", "deutsch", "uebersetzung", "übersetzung", "bedeutung"], 3);
-      const idxDate = findCol(["date", "datum"], 4);
 
-      const items = [];
-      for (let i = 1; i < nonEmpty.length; i++) {
-        const r = nonEmpty[i];
-        const foreign = (r[idxForeign] || "").trim();
-        const de = (r[idxDe] || "").trim();
+      const iId = hasHeader ? idxOf(['id', 'nr', 'nr.'], 0) : 0;
+      const iTopic = hasHeader ? idxOf(['topic', 'thema', 'kategorie'], 1) : 1;
+      const iForeign = hasHeader ? idxOf(['foreign', 'englisch', 'spanisch', 'english', 'spanish', 'wort'], 2) : 2;
+      const iDe = hasHeader ? idxOf(['de', 'deutsch', 'german', 'übersetzung'], 3) : 3;
+      const iDate = hasHeader ? idxOf(['date', 'datum'], 4) : 4;
+
+      const list = [];
+      for (let r = startIdx; r < rows.length; r++) {
+        const cols = rows[r];
+        const rawTopic = (cols[iTopic] || '').trim();
+        const foreign = (cols[iForeign] || '').trim();
+        const de = (cols[iDe] || '').trim();
         if (!foreign && !de) continue;
-        items.push({
-          id: (r[idxId] || `${prefix}${i}`).trim(),
-          topic: (r[idxTopic] || "").trim(),
-          foreign,
-          de,
-          date: (r[idxDate] || "").trim()
-        });
+
+        let topic = rawTopic || 'Nomen';
+        if (topic === 'Farben & Adjektive' || topic === 'Adjektive & Farben') topic = 'Adjektive';
+        const id = (cols[iId] || `${prefix}_${r}`).trim();
+        const date = (cols[iDate] || '').trim();
+        list.push({ id, topic, foreign, de, date });
       }
-      return items;
+      return list;
     }
 
-    function rowsToTopicSlots(rows) {
-      const nonEmpty = rows.filter(r => r.some(cell => (cell || "").trim() !== ""));
-      if (nonEmpty.length < 2) return [];
-      const firstCell = (nonEmpty[0][0] || "").trim().toLowerCase();
-      const dataRows = (firstCell === "thema" || firstCell === "topic") ? nonEmpty.slice(1) : nonEmpty;
-      return dataRows.map(r => (r[0] || "").trim()).filter(Boolean);
+    function hexLuminance(hex) {
+      const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec((hex || '').trim());
+      if (!m) return 0.5;
+      const [r, g, b] = [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)];
+      return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
     }
 
-    function isHexColor(v) {
-      return /^#[0-9a-fA-F]{6}$/.test((v || "").trim());
-    }
-
-    function contrastColor(hex) {
-      const clean = hex.replace("#", "");
-      const r = parseInt(clean.slice(0, 2), 16);
-      const g = parseInt(clean.slice(2, 4), 16);
-      const b = parseInt(clean.slice(4, 6), 16);
-      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-      return lum > 0.58 ? "#0D2C8E" : "#E6F0FF";
+    function isHex(val) {
+      return /^#[0-9a-f]{6}$/i.test((val || '').trim());
     }
 
     function parseThemeRowsFromRangeA5G20(rows) {
-      const sliceRows = rows.slice(4, 20).map(r => (r || []).slice(0, 7));
-      const themes = [];
+      if (!Array.isArray(rows) || !rows.length) return [];
+      const rangeRows = rows.slice(4, 20);
+      const parsed = [];
 
-      sliceRows.forEach((r, idx) => {
-        const num = (r[0] || "").trim();
-        const name = (r[1] || "").trim();
-        const sh = (r[2] || "").trim();
-        const bhg = (r[3] || "").trim();
-        const bti = (r[4] || "").trim();
-        const bta = (r[5] || "").trim();
-        const hgk = (r[6] || "").trim();
+      for (let i = 0; i < rangeRows.length; i++) {
+        const cols = (rangeRows[i] || []).slice(0, 7);
+        const number = (cols[0] || '').trim();
+        const name = (cols[1] || '').trim();
+        const sh = (cols[2] || '').trim();
+        const bhg = (cols[3] || '').trim();
+        const bti = (cols[4] || '').trim();
+        const bta = (cols[5] || '').trim();
+        const hgk = (cols[6] || '').trim();
 
-        if (!num && !name) return;
-        if (![sh, bhg, bti, bta, hgk].some(isHexColor)) return;
+        if (!isHex(sh) || !isHex(bhg) || !isHex(bti) || !isHex(bta) || !isHex(hgk)) continue;
 
-        const vars = {};
-        if (isHexColor(sh)) { vars["--hg-bg"] = sh; vars["--ub-dark"] = sh; }
-        if (isHexColor(bhg)) { vars["--bhg"] = bhg; vars["--panel-bg"] = bhg; }
-        if (isHexColor(bti)) {
-          vars["--bti"] = bti;
-          vars["--btn-bg"] = bti;
-          vars["--bti-text"] = contrastColor(bti);
-          vars["--ub-mid"] = bti;
-        }
-        if (isHexColor(bta)) {
-          vars["--bta"] = bta;
-          vars["--btn-active-bg"] = bta;
-          vars["--bta-text"] = contrastColor(bta);
-          vars["--btn-active-text"] = contrastColor(bta);
-          vars["--border-col"] = bta;
-          vars["--ub-soft"] = bta;
-        }
-        if (isHexColor(hgk)) {
-          vars["--card-bg"] = hgk;
-          vars["--icon-badge-bg"] = hgk;
-        }
-
-        const label = [num, name].filter(Boolean).join(" – ");
-        themes.push({
-          name: `${(num || name).toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${idx}`,
-          label,
-          vars
+        const label = [number, name].filter(Boolean).join(' – ') || `Set ${i + 5}`;
+        parsed.push({
+          number, name, label,
+          hgBg: sh, panelBg: bhg, btnBg: bti, btnActiveBg: bta, borderCol: bta, cardBg: hgk,
+          bhg, bti, bta
         });
-      });
-      return themes;
+      }
+      return parsed;
     }
 
-    function loadCache(key) {
+    function applyTheme(t) {
+      if (!t) return;
+      const root = document.documentElement.style;
+      const bhg = t.bhg || '#DCEBFF';
+      const bti = t.bti || t.btnBg;
+      const bta = t.bta || t.btnActiveBg;
+
+      root.setProperty('--hg-bg', t.hgBg);
+      root.setProperty('--panel-bg', t.panelBg);
+      root.setProperty('--btn-bg', t.btnBg);
+      root.setProperty('--btn-active-bg', t.btnActiveBg);
+      root.setProperty('--border-col', t.borderCol);
+      root.setProperty('--card-bg', t.cardBg);
+      root.setProperty('--bhg', bhg);
+      root.setProperty('--bti', bti);
+      root.setProperty('--bta', bta);
+
+      const dark = hexLuminance(t.hgBg) < 0.55;
+      root.setProperty('--text-light', dark ? '#FFFFFF' : '#111827');
+      root.setProperty('--btn-active-text', hexLuminance(t.btnActiveBg) > 0.55 ? '#0D2C8E' : '#FFFFFF');
+      root.setProperty('--bti-text', hexLuminance(bti) > 0.55 ? '#0D2C8E' : '#FFFFFF');
+      root.setProperty('--bta-text', hexLuminance(bta) > 0.55 ? '#0D2C8E' : '#FFFFFF');
+      root.setProperty('--card-text', hexLuminance(t.cardBg) > 0.55 ? t.hgBg : '#FFFFFF');
+      root.setProperty('--card-muted', hexLuminance(t.cardBg) > 0.55 ? t.panelBg : '#E5E7EB');
+
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', t.hgBg);
+    }
+
+    function getProgressKey() {
+      return currentLang === 'en' ? SHEET_SOURCES.JWE.storageKey : SHEET_SOURCES.JWS.storageKey;
+    }
+    function loadProgress() {
+      try { return JSON.parse(localStorage.getItem(getProgressKey()) || '{}'); } catch { return {}; }
+    }
+    function saveProgress(map) {
+      try { localStorage.setItem(getProgressKey(), JSON.stringify(map)); } catch {}
+    }
+    function getActiveData() { return currentLang === 'en' ? dataEN : dataES; }
+    function getDirection() { return currentLang === 'en' ? directionEN : directionES; }
+
+    function loadCaches() {
       try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : null;
-      } catch { return null; }
-    }
-
-    function saveCache(key, data) {
-      try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
-    }
-
-    function showToast(msg, duration = 2600) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => { t.style.display = "none"; }, duration);
-    }
-
-    function countTopics() {
-      return new Set(TOPIC_SLOTS.filter(Boolean)).size;
+        const cEn = JSON.parse(localStorage.getItem(SHEET_SOURCES.JWE.cacheKey) || 'null');
+        if (Array.isArray(cEn) && cEn.length) dataEN = cEn;
+      } catch {}
+      try {
+        const cEs = JSON.parse(localStorage.getItem(SHEET_SOURCES.JWS.cacheKey) || 'null');
+        if (Array.isArray(cEs) && cEs.length) dataES = cEs;
+      } catch {}
+      try {
+        const cCs = JSON.parse(localStorage.getItem(SHEET_SOURCES.CS.cacheKey) || 'null');
+        if (Array.isArray(cCs) && cCs.length) themes = cCs;
+      } catch {}
+      try {
+        const savedLabel = localStorage.getItem(SHEET_SOURCES.CS.storageKey);
+        if (savedLabel) {
+          const idx = themes.findIndex(t => t.label === savedLabel || t.name === savedLabel);
+          if (idx >= 0) themeIndex = idx;
+        }
+      } catch {}
+      applyTheme(themes[themeIndex] || FALLBACK_THEMES[0]);
     }
 
     async function syncSheets() {
-      const fetches = [
-        fetch(SHEET_SOURCES.JWE.csvUrl, { cache: "no-store" }).then(r => r.text()),
-        fetch(SHEET_SOURCES.JWS.csvUrl, { cache: "no-store" }).then(r => r.text()),
-        fetch(SHEET_SOURCES.CS.csvUrl, { cache: "no-store" }).then(r => r.text()),
-        SHEET_SOURCES.TH.csvUrl
-          ? fetch(SHEET_SOURCES.TH.csvUrl, { cache: "no-store" }).then(r => r.text())
-          : Promise.reject(new Error("no TH url"))
-      ];
-      const results = await Promise.allSettled(fetches);
+      const [resJwe, resJws, resCs] = await Promise.allSettled([
+        SHEET_SOURCES.JWE.csvUrl
+          ? fetch(SHEET_SOURCES.JWE.csvUrl).then(r => { if (!r.ok) throw new Error('JWE'); return r.text(); })
+          : Promise.reject(new Error('EMPTY')),
+        SHEET_SOURCES.JWS.csvUrl
+          ? fetch(SHEET_SOURCES.JWS.csvUrl).then(r => { if (!r.ok) throw new Error('JWS'); return r.text(); })
+          : Promise.reject(new Error('EMPTY')),
+        SHEET_SOURCES.CS.csvUrl
+          ? fetch(SHEET_SOURCES.CS.csvUrl).then(r => { if (!r.ok) throw new Error('CS'); return r.text(); })
+          : Promise.reject(new Error('EMPTY'))
+      ]);
 
-      if (results[0].status === "fulfilled") {
-        const parsed = rowsToVocab(parseCSV(results[0].value), "e");
-        if (parsed.length > 0) { JWE_DATA = parsed; saveCache(SHEET_SOURCES.JWE.cacheKey, parsed); }
+      if (resJwe.status === 'fulfilled') {
+        try {
+          const parsed = parseVocabRows(parseCSV(resJwe.value), 'e');
+          if (parsed.length) {
+            dataEN = parsed;
+            localStorage.setItem(SHEET_SOURCES.JWE.cacheKey, JSON.stringify(dataEN));
+          }
+        } catch {}
       }
-      if (results[1].status === "fulfilled") {
-        const parsed = rowsToVocab(parseCSV(results[1].value), "s");
-        if (parsed.length > 0) { JWS_DATA = parsed; saveCache(SHEET_SOURCES.JWS.cacheKey, parsed); }
+      if (resJws.status === 'fulfilled') {
+        try {
+          const parsed = parseVocabRows(parseCSV(resJws.value), 's');
+          if (parsed.length) {
+            dataES = parsed;
+            localStorage.setItem(SHEET_SOURCES.JWS.cacheKey, JSON.stringify(dataES));
+          }
+        } catch {}
       }
-      if (results[2].status === "fulfilled") {
-        const parsedThemes = parseThemeRowsFromRangeA5G20(parseCSV(results[2].value));
-        if (parsedThemes.length > 0) {
-          THEMES = parsedThemes;
-          saveCache(SHEET_SOURCES.CS.cacheKey, THEMES);
-          applyTheme(state.themeIdx);
-        }
-      }
-      if (results[3].status === "fulfilled") {
-        const parsedSlots = rowsToTopicSlots(parseCSV(results[3].value));
-        if (parsedSlots.length > 0) {
-          TOPIC_SLOTS = parsedSlots;
-          saveCache(SHEET_SOURCES.TH.cacheKey, TOPIC_SLOTS);
-        }
+      if (resCs.status === 'fulfilled') {
+        try {
+          const parsed = parseThemeRowsFromRangeA5G20(parseCSV(resCs.value));
+          if (parsed.length) {
+            themes = parsed;
+            localStorage.setItem(SHEET_SOURCES.CS.cacheKey, JSON.stringify(themes));
+            const savedLabel = localStorage.getItem(SHEET_SOURCES.CS.storageKey);
+            const idx = themes.findIndex(t => t.label === savedLabel || t.name === savedLabel);
+            themeIndex = idx >= 0 ? idx : 0;
+            applyTheme(themes[themeIndex]);
+          }
+        } catch {}
       }
 
-      rebuildDeck();
+      rebuildDeck(false);
       renderAll();
-      showToast(`En ${JWE_DATA.length}, Es ${JWS_DATA.length}, CS ${THEMES.length}, TH:${countTopics()}`, 3200);
+      showToast(`En ${dataEN.length}, Es ${dataES.length}, CS ${themes.length}`, 3600);
     }
 
-    function loadProgress(lang) {
-      const key = lang === "en" ? SHEET_SOURCES.JWE.storageKey : SHEET_SOURCES.JWS.storageKey;
-      try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; }
+    function getFilteredByDateAndTopic(ignoreTopic = false) {
+      return getActiveData().filter(item => {
+        const okDate = selectedDate === 'ALL' || item.date === selectedDate;
+        const okTopic = ignoreTopic || selectedTopic === 'ALL' || item.topic === selectedTopic;
+        return okDate && okTopic;
+      });
     }
 
-    function saveProgress(lang, prog) {
-      const key = lang === "en" ? SHEET_SOURCES.JWE.storageKey : SHEET_SOURCES.JWS.storageKey;
-      localStorage.setItem(key, JSON.stringify(prog));
+    function rebuildDeck(resetIdx = true) {
+      const progress = loadProgress();
+      const base = getFilteredByDateAndTopic(false);
+      deck = base.filter(item => (progress[item.id] || 'new') === selectedStatus);
+      if (resetIdx) currentIndex = 0;
+      if (currentIndex >= deck.length) currentIndex = Math.max(0, deck.length - 1);
+      isFlipped = false;
     }
 
-    function getSourceData() { return state.lang === "en" ? JWE_DATA : JWS_DATA; }
-    function getDirection() { return state.lang === "en" ? state.dirEn : state.dirEs; }
+    function renderTopicRows() {
+      const container = document.getElementById('topic-rows-container');
+      container.innerHTML = '';
+      const dateFiltered = getActiveData().filter(i => selectedDate === 'ALL' || i.date === selectedDate);
+      const countByTopic = {};
+      dateFiltered.forEach(i => { countByTopic[i.topic] = (countByTopic[i.topic] || 0) + 1; });
 
-    function applyTheme(idx) {
-      if (!THEMES.length) return;
-      state.themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
-      const th = THEMES[state.themeIdx];
-      document.documentElement.setAttribute("data-theme", th.name || "c14-royal-sapphire");
-      document.documentElement.removeAttribute("style");
-      if (th.vars) {
-        Object.entries(th.vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
-      }
-      localStorage.setItem(SHEET_SOURCES.CS.storageKey, String(state.themeIdx));
-    }
+      document.getElementById('badge-all').textContent = dateFiltered.length;
+      document.getElementById('btn-all-topics').classList.toggle('active', selectedTopic === 'ALL');
 
-    function getFilteredByDate(data) {
-      return state.date === "ALL" ? data : data.filter(item => item.date === state.date);
-    }
+      TOPIC_ROWS.forEach(rowDef => {
+        const rowEl = document.createElement('div');
+        rowEl.className = `topic-row cols-${rowDef.cols}`;
 
-    function getFilteredByDateAndTopic(data) {
-      const d = getFilteredByDate(data);
-      return state.topic === "Alle" ? d : d.filter(item => item.topic === state.topic);
-    }
+        rowDef.items.forEach((topicName, idx) => {
+          const isHiddenEnOnly = rowDef.enOnlyFirst && idx === 0 && currentLang !== 'en';
+          const btn = document.createElement('button');
+          btn.type = 'button';
 
-    function rebuildDeck() {
-      const base = getFilteredByDateAndTopic(getSourceData());
-      const prog = loadProgress(state.lang);
-      state.deck = base.filter(item => (prog[item.id] || "unsolved") === state.statusFilter);
-      if (state.index >= state.deck.length) state.index = 0;
-      state.flipped = false;
-    }
-
-    function renderTopics() {
-      const grid = document.getElementById("topics-grid");
-      grid.innerHTML = "";
-      const byDate = getFilteredByDate(getSourceData());
-      const counts = {};
-      byDate.forEach(item => { if (item.topic) counts[item.topic] = (counts[item.topic] || 0) + 1; });
-
-      document.getElementById("cnt-topic-alle").textContent = byDate.length;
-      document.getElementById("btn-topic-alle").classList.toggle("active", state.topic === "Alle");
-
-      const totalSlots = Math.max(TOPIC_GRID_ROWS * TOPIC_GRID_COLS, TOPIC_SLOTS.length);
-      for (let r = 0; r < TOPIC_GRID_ROWS; r++) {
-        const rowEl = document.createElement("div");
-        rowEl.className = "topic-row";
-        for (let c = 0; c < TOPIC_GRID_COLS; c++) {
-          const i = r * TOPIC_GRID_COLS + c;
-          const t = i < totalSlots ? (TOPIC_SLOTS[i] || "") : "";
-          const btn = document.createElement("button");
-          btn.type = "button";
-          if (!t) {
-            btn.className = "topic-btn empty-slot";
+          if (!topicName || isHiddenEnOnly) {
+            btn.className = 'topic-btn placeholder';
             btn.disabled = true;
-            btn.setAttribute("aria-hidden", "true");
-            btn.innerHTML = "&nbsp;";
+            btn.setAttribute('aria-hidden', 'true');
           } else {
-            btn.className = "topic-btn" + (state.topic === t ? " active" : "");
-            btn.innerHTML = `<span class="topic-label">${t}</span><span class="topic-badge">${counts[t] || 0}</span>`;
-            btn.onclick = () => { state.topic = t; state.index = 0; rebuildDeck(); renderAll(); };
+            const cnt = countByTopic[topicName] || 0;
+            btn.className = 'topic-btn' + (selectedTopic === topicName ? ' active' : '');
+            btn.innerHTML = `<span class="topic-label">${topicName}</span><span class="topic-badge">${cnt}</span>`;
+            btn.addEventListener('click', () => {
+              selectedTopic = topicName;
+              rebuildDeck(true);
+              renderAll();
+            });
           }
           rowEl.appendChild(btn);
-        }
-        grid.appendChild(rowEl);
-      }
-    }
-
-    function renderDates() {
-      const data = getSourceData();
-      const counts = {};
-      data.forEach(item => { if (item.date) counts[item.date] = (counts[item.date] || 0) + 1; });
-      const dates = Object.keys(counts).sort().reverse();
-      const menu = document.getElementById("date-menu");
-      menu.innerHTML = "";
-
-      const addItem = (val, label) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "dropdown-item" + (state.date === val ? " selected" : "");
-        b.textContent = label;
-        b.onclick = () => {
-          state.date = val; state.index = 0; menu.classList.remove("open");
-          rebuildDeck(); renderAll();
-        };
-        menu.appendChild(b);
-      };
-
-      addItem("ALL", `Alle Daten (${data.length})`);
-      dates.forEach(d => addItem(d, `${d} (${counts[d]})`));
-      document.getElementById("date-label").textContent =
-        state.date === "ALL" ? `Alle Daten (${data.length})` : `${state.date} (${counts[state.date] || 0})`;
-    }
-
-    function renderStatus() {
-      const base = getFilteredByDateAndTopic(getSourceData());
-      const prog = loadProgress(state.lang);
-      let u = 0, p = 0, k = 0;
-      base.forEach(item => {
-        const st = prog[item.id] || "unsolved";
-        if (st === "practice") p++;
-        else if (st === "known") k++;
-        else u++;
+        });
+        container.appendChild(rowEl);
       });
-      document.getElementById("cnt-unsolved").textContent = u;
-      document.getElementById("cnt-practice").textContent = p;
-      document.getElementById("cnt-known").textContent = k;
-      document.getElementById("filter-unsolved").classList.toggle("active", state.statusFilter === "unsolved");
-      document.getElementById("filter-practice").classList.toggle("active", state.statusFilter === "practice");
-      document.getElementById("filter-known").classList.toggle("active", state.statusFilter === "known");
+    }
+
+    function renderDateDropdown() {
+      const all = getActiveData();
+      const counts = {};
+      all.forEach(i => { if (i.date) counts[i.date] = (counts[i.date] || 0) + 1; });
+      const dates = Object.keys(counts).sort((a, b) => parseGermanDate(b) - parseGermanDate(a) || b.localeCompare(a));
+
+      const labelEl = document.getElementById('date-filter-label');
+      labelEl.textContent = selectedDate === 'ALL'
+        ? `Alle Daten (${all.length})`
+        : `${selectedDate} (${counts[selectedDate] || 0})`;
+
+      const menu = document.getElementById('date-dropdown');
+      menu.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'dropdown-item' + (selectedDate === 'ALL' ? ' active' : '');
+      allBtn.textContent = `Alle Daten (${all.length})`;
+      allBtn.addEventListener('click', () => {
+        selectedDate = 'ALL';
+        menu.classList.remove('open');
+        rebuildDeck(true);
+        renderAll();
+      });
+      menu.appendChild(allBtn);
+
+      dates.forEach(d => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dropdown-item' + (selectedDate === d ? ' active' : '');
+        b.textContent = `${d} (${counts[d]})`;
+        b.addEventListener('click', () => {
+          selectedDate = d;
+          menu.classList.remove('open');
+          rebuildDeck(true);
+          renderAll();
+        });
+        menu.appendChild(b);
+      });
+    }
+
+    function renderLS() {
+      const progress = loadProgress();
+      const base = getFilteredByDateAndTopic(false);
+      let cNew = 0, cPractice = 0, cKnown = 0;
+      base.forEach(item => {
+        const st = progress[item.id] || 'new';
+        if (st === 'practice') cPractice++;
+        else if (st === 'known') cKnown++;
+        else cNew++;
+      });
+
+      document.getElementById('badge-new').textContent = cNew;
+      document.getElementById('badge-practice').textContent = cPractice;
+      document.getElementById('badge-known').textContent = cKnown;
+
+      document.getElementById('btn-ls-new').classList.toggle('active', selectedStatus === 'new');
+      document.getElementById('btn-ls-practice').classList.toggle('active', selectedStatus === 'practice');
+      document.getElementById('btn-ls-known').classList.toggle('active', selectedStatus === 'known');
     }
 
     function renderCard() {
-      const topicEl = document.getElementById("card-topic");
-      const tagEl = document.getElementById("card-side-tag");
-      const wordEl = document.getElementById("card-word");
-      const cntEl = document.getElementById("card-counter");
-      const dateEl = document.getElementById("card-date");
+      const topicEl = document.getElementById('card-topic');
+      const tagEl = document.getElementById('card-side-tag');
+      const wordEl = document.getElementById('card-word');
+      const counterEl = document.getElementById('card-counter');
+      const dateEl = document.getElementById('card-date');
+      const btnPractice = document.getElementById('btn-practice');
+      const btnKnown = document.getElementById('btn-known');
 
-      if (!state.deck.length) {
-        topicEl.textContent = state.topic;
-        tagEl.textContent = "FERTIG";
-        wordEl.textContent = "Keine Karten in dieser Auswahl";
-        cntEl.textContent = "Karte 0 von 0";
-        dateEl.textContent = "";
+      if (!deck.length) {
+        topicEl.textContent = selectedTopic === 'ALL' ? 'Fertig' : selectedTopic;
+        tagEl.textContent = currentLang === 'en' ? 'ENGLISCH' : 'SPANISCH';
+        wordEl.textContent = 'Keine Karten in dieser Auswahl';
+        counterEl.textContent = 'Karte 0 von 0';
+        dateEl.textContent = '—';
+        btnPractice.classList.remove('active');
+        btnKnown.classList.remove('active');
         return;
       }
 
-      const card = state.deck[state.index];
-      const isF2D = getDirection() === "F2D";
-      const showForeign = isF2D ? !state.flipped : state.flipped;
-      topicEl.textContent = card.topic || state.topic;
-      tagEl.textContent = showForeign ? (state.lang === "en" ? "ENGLISCH" : "SPANISCH") : "DEUTSCH";
+      const card = deck[currentIndex];
+      const dir = getDirection();
+      const showForeign = dir === 'foreign' ? !isFlipped : isFlipped;
+
+      topicEl.textContent = card.topic;
+      tagEl.textContent = showForeign
+        ? (currentLang === 'en' ? 'ENGLISCH' : 'SPANISCH')
+        : 'DEUTSCH';
       wordEl.textContent = showForeign ? card.foreign : card.de;
-      cntEl.textContent = `Karte ${state.index + 1} von ${state.deck.length}`;
-      dateEl.textContent = card.date || "";
+      counterEl.textContent = `Karte ${currentIndex + 1} von ${deck.length}`;
+      dateEl.textContent = card.date || '';
+
+      const progress = loadProgress();
+      const st = progress[card.id] || 'new';
+      btnPractice.classList.toggle('active', st === 'practice');
+      btnKnown.classList.toggle('active', st === 'known');
+    }
+
+    function renderHeader() {
+      document.getElementById('btn-lang-en').classList.toggle('active', currentLang === 'en');
+      document.getElementById('btn-lang-es').classList.toggle('active', currentLang === 'es');
+      document.getElementById('label-en').textContent = directionEN === 'foreign' ? "Let's Go / E>D" : "Let's Go / D>E";
+      document.getElementById('label-es').textContent = directionES === 'foreign' ? '¡Vamos! / S>D' : '¡Vamos! / D>S';
     }
 
     function renderAll() {
-      document.getElementById("ues-en").classList.toggle("active", state.lang === "en");
-      document.getElementById("ues-es").classList.toggle("active", state.lang === "es");
-      document.getElementById("ues-en-text").textContent = state.dirEn === "F2D" ? "Let's Go / E>D" : "Let's Go / D>E";
-      document.getElementById("ues-es-text").textContent = state.dirEs === "F2D" ? "¡Vamos! / S>D" : "¡Vamos! / D>S";
-      renderDates();
-      renderTopics();
-      renderStatus();
+      renderHeader();
+      renderDateDropdown();
+      renderTopicRows();
+      renderLS();
       renderCard();
     }
 
-    function flipCard() {
-      if (!state.deck.length) return;
-      const el = document.getElementById("karte");
-      el.classList.add("flip-out");
+    function animateFlip() {
+      if (!deck.length) return;
+      const el = document.getElementById('karte');
+      el.classList.add('flipping');
       setTimeout(() => {
-        state.flipped = !state.flipped;
+        isFlipped = !isFlipped;
         renderCard();
-        el.classList.remove("flip-out");
-        el.classList.add("flip-in-start");
-        requestAnimationFrame(() => el.classList.remove("flip-in-start"));
-      }, 150);
+        el.classList.remove('flipping');
+      }, 110);
     }
 
-    function speakCard(e) {
-      e.stopPropagation();
-      if (!state.deck.length || !("speechSynthesis" in window)) return;
-      const card = state.deck[state.index];
-      const isF2D = getDirection() === "F2D";
-      const showForeign = isF2D ? !state.flipped : state.flipped;
-      const utter = new SpeechSynthesisUtterance(showForeign ? card.foreign : card.de);
-      utter.lang = showForeign ? (state.lang === "en" ? "en-GB" : "es-ES") : "de-DE";
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(utter);
+    function navigate(delta) {
+      if (!deck.length) return;
+      const el = document.getElementById('karte');
+      const cls = delta > 0 ? 'slide-next' : 'slide-prev';
+      el.classList.add(cls);
+      setTimeout(() => {
+        currentIndex = (currentIndex + delta + deck.length) % deck.length;
+        isFlipped = false;
+        renderCard();
+        el.classList.remove(cls);
+      }, 100);
     }
 
-    function rateCard(status) {
-      if (!state.deck.length) return;
-      const card = state.deck[state.index];
-      const prog = loadProgress(state.lang);
-      prog[card.id] = status;
-      saveProgress(state.lang, prog);
-      rebuildDeck();
-      renderAll();
-      showToast(status === "known" ? "Als 'Kann ich' gespeichert" : "In 'Üben' verschoben", 1200);
-    }
-
-    document.getElementById("ues-en").onclick = () => {
-      if (state.lang === "en") state.dirEn = state.dirEn === "F2D" ? "D2F" : "F2D";
-      else state.lang = "en";
-      state.topic = "Alle"; state.index = 0; rebuildDeck(); renderAll();
-    };
-    document.getElementById("ues-es").onclick = () => {
-      if (state.lang === "es") state.dirEs = state.dirEs === "F2D" ? "D2F" : "F2D";
-      else state.lang = "es";
-      state.topic = "Alle"; state.index = 0; rebuildDeck(); renderAll();
-    };
-    document.getElementById("btn-topic-alle").onclick = () => {
-      state.topic = "Alle"; state.index = 0; rebuildDeck(); renderAll();
-    };
-    document.getElementById("date-btn").onclick = (e) => {
-      e.stopPropagation();
-      document.getElementById("date-menu").classList.toggle("open");
-    };
-    document.addEventListener("click", () => {
-      document.getElementById("date-menu").classList.remove("open");
-    });
-    document.getElementById("theme-icon").onclick = () => {
-      if (THEMES.length <= 1) {
-        showToast(`🎨 ${THEMES[0].label} (Fallback)`, 1600);
+    function speakCurrent() {
+      if (!deck.length) return;
+      if (!('speechSynthesis' in window)) {
+        showToast('Sprachausgabe nicht verfügbar', 2000);
         return;
       }
-      applyTheme(state.themeIdx + 1);
-      showToast(`🎨 ${THEMES[state.themeIdx].label}`, 1600);
-    };
-    document.getElementById("device-toggle").onclick = () => {
-      const next = state.device === "s20fe" ? "pixel" : "s20fe";
-      applyDeviceProfile(next);
-      showToast(`Layout: ${next === "pixel" ? "Pixel 10 Pro XL" : "Samsung S20 FE"}`, 1500);
-    };
-    document.querySelectorAll("[data-status-filter]").forEach(btn => {
-      btn.onclick = () => {
-        state.statusFilter = btn.dataset.statusFilter;
-        state.index = 0;
-        rebuildDeck();
-        renderAll();
-      };
-    });
-    document.getElementById("btn-reset").onclick = () => {
-      const btn = document.getElementById("btn-reset");
-      if (!state.resetConfirm) {
-        state.resetConfirm = true;
-        btn.textContent = "Sicher?";
-        btn.classList.add("confirm-reset");
-        state.resetTimer = setTimeout(() => {
-          state.resetConfirm = false;
-          btn.textContent = "Reset";
-          btn.classList.remove("confirm-reset");
-        }, 3000);
-      } else {
-        clearTimeout(state.resetTimer);
-        state.resetConfirm = false;
-        btn.textContent = "Reset";
-        btn.classList.remove("confirm-reset");
-        saveProgress(state.lang, {});
-        rebuildDeck();
-        renderAll();
-        showToast("Lernstand zurückgesetzt", 1800);
+      try {
+        window.speechSynthesis.cancel();
+        const card = deck[currentIndex];
+        const dir = getDirection();
+        const showForeign = dir === 'foreign' ? !isFlipped : isFlipped;
+        const text = showForeign ? card.foreign : card.de;
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = showForeign ? (currentLang === 'en' ? 'en-GB' : 'es-ES') : 'de-DE';
+        utter.rate = 0.92;
+        utter.onerror = () => showToast('Keine Stimme installiert', 2000);
+        window.speechSynthesis.speak(utter);
+      } catch {
+        showToast('Sprachausgabe fehlgeschlagen', 2000);
       }
-    };
-    document.getElementById("karte").onclick = flipCard;
-    document.getElementById("btn-flip").onclick = (e) => { e.stopPropagation(); flipCard(); };
-    document.getElementById("btn-listen").onclick = speakCard;
-    document.getElementById("btn-prev").onclick = () => {
-      if (!state.deck.length) return;
-      state.index = (state.index - 1 + state.deck.length) % state.deck.length;
-      state.flipped = false;
-      renderCard();
-    };
-    document.getElementById("btn-next").onclick = () => {
-      if (!state.deck.length) return;
-      state.index = (state.index + 1) % state.deck.length;
-      state.flipped = false;
-      renderCard();
-    };
-    document.getElementById("btn-shuffle").onclick = () => {
-      for (let i = state.deck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [state.deck[i], state.deck[j]] = [state.deck[j], state.deck[i]];
-      }
-      state.index = 0; state.flipped = false; renderCard();
-      showToast("Karten gemischt", 1200);
-    };
-    document.getElementById("btn-again").onclick = () => rateCard("practice");
-    document.getElementById("btn-known").onclick = () => rateCard("known");
+    }
 
-    applyDeviceProfile(detectInitialDevice());
-    const savedTheme = parseInt(localStorage.getItem(SHEET_SOURCES.CS.storageKey) || "0", 10);
-    applyTheme(Number.isNaN(savedTheme) ? 0 : savedTheme);
-    rebuildDeck();
+    function setCardStatus(newStatus) {
+      if (!deck.length) return;
+      const card = deck[currentIndex];
+      const progress = loadProgress();
+      progress[card.id] = newStatus;
+      saveProgress(progress);
+      rebuildDeck(false);
+      renderLS();
+      renderCard();
+    }
+
+    document.getElementById('btn-lang-en').addEventListener('click', () => {
+      if (currentLang === 'en') directionEN = directionEN === 'foreign' ? 'de' : 'foreign';
+      else { currentLang = 'en'; selectedTopic = 'ALL'; selectedDate = 'ALL'; }
+      rebuildDeck(true);
+      renderAll();
+    });
+
+    document.getElementById('btn-lang-es').addEventListener('click', () => {
+      if (currentLang === 'es') directionES = directionES === 'foreign' ? 'de' : 'foreign';
+      else { currentLang = 'es'; selectedTopic = 'ALL'; selectedDate = 'ALL'; }
+      rebuildDeck(true);
+      renderAll();
+    });
+
+    document.getElementById('btn-all-topics').addEventListener('click', () => {
+      selectedTopic = 'ALL';
+      rebuildDeck(true);
+      renderAll();
+    });
+
+    document.getElementById('btn-date-filter').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('date-dropdown').classList.toggle('open');
+    });
+
+    document.addEventListener('click', () => {
+      document.getElementById('date-dropdown').classList.remove('open');
+    });
+
+    document.getElementById('btn-theme-cycle').addEventListener('click', () => {
+      themeIndex = (themeIndex + 1) % themes.length;
+      const t = themes[themeIndex];
+      applyTheme(t);
+      try { localStorage.setItem(SHEET_SOURCES.CS.storageKey, t.label); } catch {}
+      showToast(`🎨 ${t.label}`, 2200);
+    });
+
+    document.getElementById('btn-ls-new').addEventListener('click', () => { selectedStatus = 'new'; rebuildDeck(true); renderAll(); });
+    document.getElementById('btn-ls-practice').addEventListener('click', () => { selectedStatus = 'practice'; rebuildDeck(true); renderAll(); });
+    document.getElementById('btn-ls-known').addEventListener('click', () => { selectedStatus = 'known'; rebuildDeck(true); renderAll(); });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      const btn = document.getElementById('btn-reset');
+      if (btn.classList.contains('confirm')) {
+        clearTimeout(resetConfirmTimer);
+        btn.classList.remove('confirm');
+        btn.textContent = 'Reset';
+        try { localStorage.removeItem(getProgressKey()); } catch {}
+        selectedStatus = 'new';
+        rebuildDeck(true);
+        renderAll();
+        showToast('✓ Lernstand zurückgesetzt');
+      } else {
+        btn.classList.add('confirm');
+        btn.textContent = 'Sicher?';
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+          btn.classList.remove('confirm');
+          btn.textContent = 'Reset';
+        }, 3000);
+      }
+    });
+
+    document.getElementById('btn-flip').addEventListener('click', animateFlip);
+    document.getElementById('card-body').addEventListener('click', animateFlip);
+    document.getElementById('btn-listen').addEventListener('click', speakCurrent);
+
+    document.getElementById('btn-prev').addEventListener('click', () => navigate(-1));
+    document.getElementById('btn-next').addEventListener('click', () => navigate(1));
+
+    document.getElementById('btn-shuffle').addEventListener('click', () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      currentIndex = 0;
+      isFlipped = false;
+      renderCard();
+      showToast('🔀 Karten gemischt');
+    });
+
+    document.getElementById('btn-practice').addEventListener('click', () => setCardStatus('practice'));
+    document.getElementById('btn-known').addEventListener('click', () => setCardStatus('known'));
+
+    loadCaches();
+    rebuildDeck(true);
     renderAll();
     syncSheets();
   </script>
 </body>
 </html>
+```[cite: 11]
