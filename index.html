@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="c14-royal-sapphire" data-device="px">
+<html lang="de" data-theme="modern-anthrazit" data-device="px">
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0D2C8E" id="meta-theme-color" />
+  <meta name="theme-color" content="#111827" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="VOCABU" />
@@ -20,30 +20,30 @@
 
   <style>
     :root,
-    [data-theme="c14-royal-sapphire"] {
-      --hg-bg: #0D2C8E;
-      --panel-bg: #1746A2;
-      --btn-bg: #3B82F6;
-      --btn-active-bg: #7DB2FF;
-      --btn-active-text: #333333;
-      --border-col: #7DB2FF;
-      --bhg: #1746A2;
+    [data-theme="modern-anthrazit"] {
+      --hg-bg: #111827;
+      --panel-bg: #374151;
+      --btn-bg: #6B7280;
+      --btn-active-bg: #D1D5DB;
+      --btn-active-text: #111827;
+      --border-col: #D1D5DB;
+      --bhg: #374151;
       --ls-surface: var(--panel-bg);
       --ls-btn-bg: var(--btn-bg);
       --ls-btn-active: var(--btn-active-bg);
       --ls-text: #FFFFFF;
       --ls-active-text: var(--btn-active-text);
       --text-light: #FFFFFF;
-      --counter-gray: #CBD5E1;
-      --card-bg: #E6F0FF;
-      --card-text: #333333;
-      --card-muted: #333333;
-      --card-line: #93C5FD;
-      --ub-dark: #0D2C8E;
+      --counter-gray: #E5E7EB;
+      --card-bg: #E5E7EB;
+      --card-text: #111827;
+      --card-muted: #374151;
+      --card-line: #9CA3AF;
+      --ub-dark: #111827;
       --ub-mid: var(--btn-bg);
       --ub-soft: var(--btn-active-bg);
-      --icon-badge-bg: #E6F0FF;
-      --icon-badge-fg: #333333;
+      --icon-badge-bg: #E5E7EB;
+      --icon-badge-fg: #111827;
     }
 
     * {
@@ -699,7 +699,7 @@
     const EMPTY_MARKERS = new Set(["[leer]", "leer", "-", "—"]);
 
     const DEFAULT_THEMES = [
-      { name: "c14-royal-sapphire", label: "C14 Royal Sapphire", vars: null }
+      { name: "modern-anthrazit", label: "Modern Anthrazit", vars: null }
     ];
     const DEFAULT_JWE = [
       { id: "e1", topic: "Nomen", foreign: "conversation", de: "das Gespräch, die Unterhaltung", date: "09.12.2026" }
@@ -907,16 +907,16 @@
       state.themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
       const th = THEMES[state.themeIdx];
       document.documentElement.removeAttribute("style");
-      document.documentElement.setAttribute("data-theme", th.name || "c14-royal-sapphire");
+      document.documentElement.setAttribute("data-theme", th.name || "modern-anthrazit");
       if (th.vars) {
         Object.entries(th.vars).forEach(([k, v]) => {
           document.documentElement.style.setProperty(k, v);
         });
       }
-      document.documentElement.style.setProperty("--btn-active-text", "#333333");
-      document.documentElement.style.setProperty("--card-text", "#333333");
-      document.documentElement.style.setProperty("--card-muted", "#333333");
-      document.documentElement.style.setProperty("--icon-badge-fg", "#333333");
+      document.documentElement.style.setProperty("--btn-active-text", "#111827");
+      document.documentElement.style.setProperty("--card-text", "#111827");
+      document.documentElement.style.setProperty("--card-muted", "#374151");
+      document.documentElement.style.setProperty("--icon-badge-fg", "#111827");
       const metaTheme = document.getElementById("meta-theme-color");
       const hgBg = (th.vars && th.vars["--hg-bg"]) || getComputedStyle(document.documentElement).getPropertyValue("--hg-bg").trim();
       if (metaTheme && hgBg) metaTheme.setAttribute("content", hgBg);
@@ -1271,3 +1271,4 @@
   </script>
 </body>
 </html>
+```[cite: 19]
