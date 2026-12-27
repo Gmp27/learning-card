@@ -561,88 +561,75 @@
     /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 /* =========================================================================
-   BEIDE GERÄTE: Kartenhöhe bleibt exakt gleich, Buttons füllen den Rest
+   S20 FE bleibt zu 100% unberührt (wie vor dem Pixel-Fix).
+   Der folgende Block greift NUR auf höheren Displays wie Pixel 10 Pro XL.
    ========================================================================= */
+@media (min-height: 820px) {
+  #hg {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
 
-/* Karte: Höhe bleibt unverändert wie im S20 FE Screenshot */
-.karte-stage {
-  flex: 0 0 auto !important;
-  height: clamp(230px, 42dvh, 380px) !important;
-  max-height: 46dvh !important;
+  .karte-stage {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: 44dvh !important;
+  }
+
+  #ues .ues-btn,
+  #ues .ues-side {
+    min-height: 32px !important;
+    padding: 4px 8px !important;
+  }
+
+  #ab {
+    flex: 0 0 auto !important;
+    gap: 2.5px !important;
+  }
+
+  #ab .topic-btn,
+  #ab #dateSelect,
+  #ab .ab-select-btn,
+  #ab #paletteBtn,
+  #ab .theme-icon-btn {
+    min-height: 22px !important;
+    padding: 2px 4px !important;
+    font-size: 9px !important;
+  }
+
+  #ls {
+    flex: 0 0 auto !important;
+  }
+
+  #ls .ls-btn {
+    min-height: 24px !important;
+    padding: 2px 4px !important;
+    font-size: 9px !important;
+  }
+
+  #ub {
+    flex: 0 0 auto !important;
+  }
+
+  #ub .ub-side-btn,
+  #ub .ub-side {
+    min-height: 54px !important;
+    padding: 5px 8px !important;
+    font-size: 10px !important;
+  }
+
+  #ub .ub-shuffle-btn,
+  #ub #btnShuffle {
+    min-height: 24px !important;
+    font-size: 9.2px !important;
+  }
+
+  #ub .ub-rate-btn {
+    min-height: 32px !important;
+    font-size: 8.8px !important;
+  }
 }
-
-/* #hg verteilt übrigen Platz sauber auf die Panels statt Leerraum unten */
-#hg {
-  justify-content: space-between !important;
-}
-
-/* Schriftgrößen kompakt & fest (kein Überlauf mehr auf Pixel 10 Pro XL) */
-#ues .ues-btn,
-#ues .ues-side {
-  min-height: clamp(38px, 5.2dvh, 46px) !important;
-  font-size: clamp(10.5px, 1.5dvh, 12px) !important;
-  padding: 6px 8px !important;
-}
-
-#ab {
-  flex: 1 1 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-evenly !important;
-}
-
-#ab .ab-row,
-#ab .topic-row {
-  flex: 1 1 0 !important;
-}
-
-#ab .topic-btn,
-#ab #dateSelect,
-#ab .ab-select-btn,
-#ab #paletteBtn,
-#ab .theme-icon-btn {
-  min-height: clamp(28px, 3.8dvh, 34px) !important;
-  font-size: clamp(8.5px, 1.25dvh, 10px) !important;
-  padding: 3px 4px !important;
-}
-
-#ab .topic-badge {
-  font-size: clamp(7.5px, 1.05dvh, 9px) !important;
-}
-
-#ls {
-  flex: 0 0 auto !important;
-}
-
-#ls .ls-btn {
-  min-height: clamp(32px, 4.4dvh, 40px) !important;
-  font-size: clamp(8.5px, 1.25dvh, 10px) !important;
-  padding: 4px 4px !important;
-}
-
-#ub {
-  flex: 0 0 auto !important;
-}
-
-#ub .ub-side,
-#ub .ub-side-btn {
-  min-height: clamp(72px, 10.5dvh, 90px) !important;
-  font-size: clamp(9.5px, 1.35dvh, 11px) !important;
-  padding: 8px 6px !important;
-}
-
-#ub #btnShuffle,
-#ub .ub-shuffle-btn {
-  min-height: clamp(30px, 4.2dvh, 38px) !important;
-  font-size: clamp(9px, 1.25dvh, 10.5px) !important;
-}
-
-#ub .ub-rate-btn {
-  min-height: clamp(40px, 5.8dvh, 52px) !important;
-  font-size: clamp(8.5px, 1.2dvh, 10px) !important;
-  padding: 4px 4px !important;
-}
-
     /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
     /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
     /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
