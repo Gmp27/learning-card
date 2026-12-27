@@ -67,7 +67,7 @@
       height: 100dvh;
       max-width: 720px;
       margin: 0 auto;
-      padding: 5px;
+      padding: calc(5px + env(safe-area-inset-top, 0px)) 5px calc(5px + env(safe-area-inset-bottom, 0px)) 5px;
       background-color: var(--hg-bg);
       display: flex;
       flex-direction: column;
@@ -917,6 +917,9 @@
       document.documentElement.style.setProperty("--card-text", "#333333");
       document.documentElement.style.setProperty("--card-muted", "#333333");
       document.documentElement.style.setProperty("--icon-badge-fg", "#333333");
+      const metaTheme = document.getElementById("meta-theme-color");
+      const hgBg = (th.vars && th.vars["--hg-bg"]) || getComputedStyle(document.documentElement).getPropertyValue("--hg-bg").trim();
+      if (metaTheme && hgBg) metaTheme.setAttribute("content", hgBg);
       localStorage.setItem(SHEET_SOURCES.CS.storageKey, String(state.themeIdx));
     }
 
