@@ -436,7 +436,7 @@
 
     .ub-side-btn {
       grid-row: 1 / 3;
-      height: 66px;
+      height: 74px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
@@ -488,45 +488,50 @@
     }
 
     .ub-rate-btn {
-      height: 36px;
+      height: 44px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
-      font-size: 7.2px;
-      font-weight: 700;
-      line-height: 1.15;
-      padding: 2px 4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      min-width: 0;
-    }
-
-    #btn-again {
       background-color: var(--btn-bg);
       color: var(--text-light);
-      flex-direction: row;
-      gap: 4px;
-      padding: 2px 5px;
+      font-size: 7px;
+      font-weight: 700;
+      line-height: 1.12;
+      padding: 3px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      min-width: 0;
+      text-align: center;
     }
 
-    #btn-again .btn-again-icon {
+    .ub-rate-icon {
       background: transparent;
       border: none;
-      color: var(--text-light);
+      color: inherit;
       font-size: 13px;
       line-height: 1;
       font-weight: 700;
       flex-shrink: 0;
     }
 
-    #btn-again .btn-again-text {
-      white-space: nowrap;
-      font-size: 7px;
+    .ub-rate-text {
+      width: 100%;
+      text-align: center;
+      white-space: normal;
+      overflow-wrap: break-word;
+      font-size: 6.8px;
       line-height: 1.1;
     }
-    #btn-known { background-color: var(--btn-active-bg); color: var(--btn-active-text); border-color: var(--text-light); }
+
+    #btn-again,
+    #btn-known {
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      border-color: var(--border-col);
+    }
 
     /* Geräte-Umschalter S20 */
     html[data-device="s20"] #ues .ues-side { height: 38px; }
@@ -645,12 +650,12 @@
       <button id="btn-shuffle" type="button" class="ub-shuffle-btn">Karten mischen</button>
       <div class="ub-rate-row">
         <button id="btn-again" type="button" class="ub-rate-btn">
-          <span class="btn-again-icon" aria-hidden="true">↻</span>
-          <span class="btn-again-text">Nochmal üben</span>
+          <span class="ub-rate-icon" aria-hidden="true">↻</span>
+          <span class="ub-rate-text">Nochmal<br/>üben</span>
         </button>
         <button id="btn-known" type="button" class="ub-rate-btn">
-          <span>✓</span>
-          <span>Kann ich<br/>schon</span>
+          <span class="ub-rate-icon" aria-hidden="true">✓</span>
+          <span class="ub-rate-text">Kann ich<br/>schon</span>
         </button>
       </div>
       <button id="btn-next" type="button" class="ub-side-btn">
@@ -861,7 +866,6 @@
           }
         }
 
-        // Fallback: wenn die Header-Zeile keine --Variablen-Namen enthält, aber Hex-Werte vorliegen
         if (Object.keys(vars).length === 0) {
           const hexCols = r.map(x => String(x || "").trim()).filter(x => hexRe.test(x));
           if (hexCols.length >= 2) {
