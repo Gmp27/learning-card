@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="de" data-theme="c14-royal-sapphire" data-device="s20fe">
 <head>
-  <!-- =========================================================================
-       1. KOPFBEREICH (META-DATEN, CACHE-SCHUTZ, PWA, SCHRIFTART COMFORTAA)
-       ========================================================================= -->
   <meta charset="UTF-8" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
@@ -16,32 +13,31 @@
   <link rel="apple-touch-icon" href="icon-512.png" />
   <title>VOCABU — Englisch &amp; Spanisch</title>
 
-  <!-- Google Font: Comfortaa -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* =========================================================================
-       2. STANDARD-FARBSCHEMA (FALLBACK: C14 Royal Sapphire)
-       Wird automatisch ueberschrieben, sobald Color Sets (CS) aus Google Sheets
-       geladen und ueber den 🎨-Button durchgeschaltet werden.
-       ========================================================================= */
     :root,
     [data-theme="c14-royal-sapphire"] {
-      --hg-bg: #0D2C8E;
-      --panel-bg: #1746A2;
-      --btn-bg: #3B82F6;
-      --btn-active-bg: #7DB2FF;
+      --sh: #0D2C8E;
+      --bhg: #1746A2;
+      --bti: #3B82F6;
+      --bta: #7DB2FF;
+      --hgk: #E6F0FF;
+
+      --hg-bg: var(--sh);
+      --panel-bg: var(--bhg);
+      --btn-bg: var(--bti);
+      --btn-active-bg: var(--bta);
       --btn-active-text: #0D2C8E;
-      --border-col: #7DB2FF;
-      --ls-surface: #DCEBFF;
-      --ls-btn-bg: #DCEBFF;
-      --ls-btn-active: #7DB2FF;
-      --ls-text: #0D2C8E;
-      --ls-badge-bg: #E6F0FF;
+      --border-col: var(--bta);
+      --ls-surface: var(--bhg);
+      --ls-btn-bg: var(--bti);
+      --ls-btn-active: var(--bta);
+      --ls-text: #E6F0FF;
       --text-light: #E6F0FF;
-      --card-bg: #E6F0FF;
+      --card-bg: var(--hgk);
       --card-text: #0D2C8E;
       --card-muted: #1746A2;
       --card-line: #93C5FD;
@@ -52,10 +48,6 @@
       --icon-badge-fg: #0D2C8E;
     }
 
-    /* =========================================================================
-       3. GLOBALE BASIS & HAUPTCONTAINER (#hg)
-       Verriegelt die App auf exakt 100% Bildschirmhoehe (100dvh) ohne Scrollen.
-       ========================================================================= */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -93,9 +85,6 @@
       flex-shrink: 0;
     }
 
-    /* =========================================================================
-       4. BEREICH #ues: KOPFZEILE (ENGLISCH / SPANISCH TOGGLE)
-       ========================================================================= */
     #ues {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -140,9 +129,6 @@
       box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
     }
 
-    /* =========================================================================
-       5. BEREICH #ab: AUSWAHL- & FILTERBEREICH (TOP-ZEILE + THEMENZEILEN)
-       ========================================================================= */
     #ab {
       display: flex;
       flex-direction: column;
@@ -193,12 +179,6 @@
       cursor: pointer;
       font-weight: 700;
       white-space: nowrap;
-    }
-
-    .theme-icon-btn:active,
-    .device-toggle-btn:active {
-      background-color: var(--btn-active-bg);
-      color: var(--btn-active-text);
     }
 
     .dropdown-menu {
@@ -274,6 +254,11 @@
       overflow: hidden;
     }
 
+    .topic-btn.placeholder-btn {
+      opacity: 0.55;
+      cursor: default;
+    }
+
     .topic-btn.active {
       background-color: var(--btn-active-bg);
       color: var(--btn-active-text);
@@ -285,21 +270,18 @@
 
     .topic-badge {
       background-color: transparent;
-      color: inherit;
+      color: #D1D5DB;
       border: none;
       border-radius: 4px;
       padding: 0 2px;
       font-weight: 700;
       line-height: 1.15;
       flex-shrink: 0;
-      opacity: 0.9;
     }
+    .topic-btn.active .topic-badge { color: inherit; }
 
-    /* =========================================================================
-       6. BEREICH #ls: LERNSTAND-LEISTE (UNGELOEST | UEBEN | KANN ICH | RESET)
-       ========================================================================= */
     #ls {
-      background-color: var(--ls-surface);
+      background-color: var(--bhg, var(--panel-bg));
       border: 1px solid var(--border-col);
       border-radius: 5px;
       padding: 3px 4px;
@@ -327,13 +309,14 @@
 
     .ls-btn.active {
       background-color: var(--ls-btn-active);
-      border-color: var(--ls-text);
-      box-shadow: inset 0 0 0 1px var(--ls-text);
+      color: var(--btn-active-text);
+      border-color: var(--text-light);
+      box-shadow: inset 0 0 0 1px var(--btn-active-text);
     }
 
     .ls-badge {
       background-color: transparent;
-      color: var(--ls-text);
+      color: inherit;
       border: none;
       border-radius: 4px;
       padding: 0 2px;
@@ -348,9 +331,6 @@
       border-color: #991B1B;
     }
 
-    /* =========================================================================
-       7. BEREICH #karte: LERNKARTE MIT 3D-FLIP & SLIDE-ANIMATION
-       ========================================================================= */
     .karte-stage {
       flex: 1 1 0;
       min-height: 0;
@@ -440,9 +420,6 @@
     }
     .card-main-word { font-size: 24px; font-weight: 600; line-height: 1.3; word-break: break-word; }
 
-    /* =========================================================================
-       8. BEREICH #ub: UNTERE STEUERUNGSLEISTE (3-SPALTEN-RASTER)
-       ========================================================================= */
     #ub {
       display: grid;
       grid-template-columns: auto 1fr auto;
@@ -508,9 +485,6 @@
     #btn-again { background-color: var(--ub-mid); color: var(--text-light); }
     #btn-known { background-color: var(--ub-soft); color: var(--card-text); border-color: var(--text-light); }
 
-    /* =========================================================================
-       9. TOASTER (1. START-SYNC-TOAST & 2. FARBSET-TOAST)
-       ========================================================================= */
     #toast {
       position: fixed;
       top: 8px;
@@ -529,24 +503,18 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
 
-    /* =========================================================================
-       10. GERAETE-PROFIL A: SAMSUNG GALAXY S20 FE
-       ========================================================================= */
     html[data-device="s20fe"] .ues-side { height: 38px; font-size: 11px; }
     html[data-device="s20fe"] .topic-btn,
     html[data-device="s20fe"] .ab-select-btn,
     html[data-device="s20fe"] .theme-icon-btn,
-    html[data-device="s20fe"] .device-toggle-btn { height: 30px; font-size: 9.5px; }
-    html[data-device="s20fe"] .topic-badge { font-size: 8.5px; }
-    html[data-device="s20fe"] .ls-btn { height: 32px; font-size: 9.5px; }
+    html[data-device="s20fe"] .device-toggle-btn { height: 28px; font-size: 9px; }
+    html[data-device="s20fe"] .topic-badge { font-size: 8px; }
+    html[data-device="s20fe"] .ls-btn { height: 30px; font-size: 9.5px; }
     html[data-device="s20fe"] .ls-badge { font-size: 8.5px; }
     html[data-device="s20fe"] .ub-side-btn { height: 74px; font-size: 10.5px; }
     html[data-device="s20fe"] .ub-shuffle-btn { height: 30px; font-size: 9.5px; }
     html[data-device="s20fe"] .ub-rate-btn { height: 40px; font-size: 9px; }
 
-    /* =========================================================================
-       11. GERAETE-PROFIL B: GOOGLE PIXEL 10 PRO XL
-       ========================================================================= */
     html[data-device="pixel"] #ab { gap: 2px; padding: 3px; }
     html[data-device="pixel"] .ab-topics-grid { gap: 2px; }
     html[data-device="pixel"] .topic-row { gap: 2px; }
@@ -554,8 +522,8 @@
     html[data-device="pixel"] .topic-btn,
     html[data-device="pixel"] .ab-select-btn,
     html[data-device="pixel"] .theme-icon-btn,
-    html[data-device="pixel"] .device-toggle-btn { height: 22px; font-size: 7.9px; padding: 0 3px; }
-    html[data-device="pixel"] .topic-badge { font-size: 7.2px; padding: 0 2px; }
+    html[data-device="pixel"] .device-toggle-btn { height: 22px; font-size: 7.8px; padding: 0 3px; }
+    html[data-device="pixel"] .topic-badge { font-size: 7px; padding: 0 2px; }
     html[data-device="pixel"] .ls-btn { height: 24px; font-size: 8.2px; }
     html[data-device="pixel"] .ls-badge { font-size: 7.4px; }
     html[data-device="pixel"] .card-footer { font-size: 9.5px; }
@@ -608,7 +576,7 @@
           <span style="font-size:12px;line-height:1;">🎨</span>
         </button>
 
-        <button id="device-toggle" type="button" class="device-toggle-btn" title="Geraete-Layout umschalten">
+        <button id="device-toggle" type="button" class="device-toggle-btn" title="Geräte-Layout umschalten">
           <span id="device-label">S20</span>
         </button>
       </div>
@@ -618,10 +586,10 @@
 
     <section id="ls">
       <button id="filter-unsolved" type="button" class="ls-btn active" data-status-filter="unsolved">
-        <span>Ungeloest</span><span id="cnt-unsolved" class="ls-badge">0</span>
+        <span>Ungelöst</span><span id="cnt-unsolved" class="ls-badge">0</span>
       </button>
       <button id="filter-practice" type="button" class="ls-btn" data-status-filter="practice">
-        <span>Ueben</span><span id="cnt-practice" class="ls-badge">0</span>
+        <span>Üben</span><span id="cnt-practice" class="ls-badge">0</span>
       </button>
       <button id="filter-known" type="button" class="ls-btn" data-status-filter="known">
         <span>Kann ich</span><span id="cnt-known" class="ls-badge">0</span>
@@ -636,7 +604,7 @@
           <div id="card-side-tag" class="card-side-tag">ENGLISCH</div>
           <button id="btn-listen" type="button" class="btn-listen">
             <span class="circle-icon" aria-hidden="true">🔊</span>
-            <span>Anhoeren</span>
+            <span>Anhören</span>
           </button>
         </div>
         <div class="card-body">
@@ -654,12 +622,12 @@
     </div>
 
     <footer id="ub" class="panel">
-      <button id="btn-prev" type="button" class="ub-side-btn">← Zurueck</button>
+      <button id="btn-prev" type="button" class="ub-side-btn">← Zurück</button>
       <button id="btn-shuffle" type="button" class="ub-shuffle-btn">Karten mischen</button>
       <div class="ub-rate-row">
         <button id="btn-again" type="button" class="ub-rate-btn">
           <span class="circle-icon" aria-hidden="true">↻</span>
-          <span>Nochmal<br/>ueben</span>
+          <span>Nochmal<br/>üben</span>
         </button>
         <button id="btn-known" type="button" class="ub-rate-btn">
           <span>✓</span>
@@ -673,35 +641,34 @@
   <div id="toast"></div>
 
   <script>
-    /* =========================================================================
-       0. VOLLSTAENDIGER RESET BEIM JEDEM START (Cache, localStorage, sessionStorage)
-       ========================================================================= */
-    try { localStorage.clear(); } catch {}
-    try { sessionStorage.clear(); } catch {}
-    if ("caches" in window) {
-      caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {});
-    }
+    const APP_VERSION = "2026-12-27-2";
+    (async function checkDisplayCache() {
+      const savedVer = localStorage.getItem("vocabu_app_version");
+      if (savedVer === APP_VERSION) return;
+      localStorage.removeItem("vocabu_cache_cs_v1");
+      if ("caches" in window) {
+        try {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        } catch {}
+      }
+      localStorage.setItem("vocabu_app_version", APP_VERSION);
+    })();
 
-    /* =========================================================================
-       A. KONFIGURATION: GOOGLE SHEETS CSV-QUELLEN (JWS, JWE, CS)
-       ========================================================================= */
     const SHEET_SOURCES = {
       JWS: {
         label: "JWS",
         storageKey: "jws_progress_v1",
-        cacheKey: "vocabu_cache_jws_v1",
         csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQc9sy1oqTKfuDXaMRaZpwmt5OrwheJTJN7otvW8Z1tDY18L-8GdEydIwzN6LQwML1gwcMplrAmodpM/pub?gid=0&single=true&output=csv"
       },
       JWE: {
         label: "JWE",
         storageKey: "jwe_progress_v1",
-        cacheKey: "vocabu_cache_jwe_v1",
         csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTFbI_DLh9XXTlqIzy8sN7IApfBIkoG3nBHaYL5jkVISXC2NE4rIMuz7yO8Fo03Cz6sHSUOxZyccFbF/pub?gid=0&single=true&output=csv"
       },
       CS: {
         label: "CS",
         storageKey: "vamos_6d_theme",
-        cacheKey: "vocabu_cache_cs_v1",
         csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3RVcnG1rkvpBK2fpaStdsGt54WIAXjStiT8e0KxDfV_amfxyHODxgP-rsrJcV3RpiLowdHmAIQj_/pub?gid=0&single=true&output=csv"
       }
     };
@@ -709,23 +676,34 @@
     const TOPIC_ROWS = [
       ["Nomen", "Menschen", "Orte", "Natur"],
       ["Dinge", "Schule", "Verben", "Adjektive"],
-      ["Zahlen & Zeiten", "Satzbausteine", "Saetze & Phrasen"],
-      ["Simple Past"]
+      ["Zahlen & Zeiten", "Satzbausteine", "Sätze & Phrasen"],
+      ["Simple Past", null, null],
+      [null, null, null]
     ];
 
-    const DEFAULT_THEMES = [
-      { name: "c14-royal-sapphire", label: "C14 Royal Sapphire", vars: null }
-    ];
-    const DEFAULT_JWE = [
-      { id: "e1", topic: "Nomen", foreign: "conversation", de: "das Gespraech, die Unterhaltung", date: "09.12.2026" }
-    ];
-    const DEFAULT_JWS = [
-      { id: "s1", topic: "Saetze & Phrasen", foreign: "¿Como estas?", de: "Wie geht es dir?", date: "01.12.2026" }
+    const FALLBACK_CS_13 = [
+      { name: "c14-royal-sapphire", label: "C14 Royal Sapphire", sh: "#0D2C8E", bhg: "#1746A2", bti: "#3B82F6", bta: "#7DB2FF", hgk: "#E6F0FF" },
+      { name: "c1-ambar", label: "C1 Ambar", sh: "#542300", bhg: "#914000", bti: "#D16A08", bta: "#FFB13B", hgk: "#FFE7AE" },
+      { name: "c9-amber-sunset", label: "C9 Amber Sunset", sh: "#7C2D12", bhg: "#EA580C", bti: "#F59E0B", bta: "#FCD34D", hgk: "#FEF3C7" },
+      { name: "c13-ocean", label: "C13 Ocean", sh: "#0D3E7C", bhg: "#1579E6", bti: "#5BAFF9", bta: "#B9DEFF", hgk: "#EAF6FF" },
+      { name: "c19-midnight-emerald", label: "C19 Midnight Emerald", sh: "#0E3B2E", bhg: "#174D38", bti: "#2E7D5B", bta: "#5EBE97", hgk: "#D6F7E8" },
+      { name: "c21-aqua", label: "C21 Aqua", sh: "#004D4D", bhg: "#007E7A", bti: "#00B3A6", bta: "#A6F4EA", hgk: "#E8FFFB" },
+      { name: "c24-emerald-green", label: "C24 Emerald Green", sh: "#064E3B", bhg: "#10B981", bti: "#34D399", bta: "#A7F3D0", hgk: "#F0FDF4" },
+      { name: "c28-toxic-fallout", label: "C28 Toxic Fallout", sh: "#263D20", bhg: "#4B681F", bti: "#83A82D", bta: "#C5E66B", hgk: "#F1FFD5" },
+      { name: "c31-cyber-lime", label: "C31 Cyber Lime", sh: "#1F3D0D", bhg: "#4A7C0E", bti: "#8FD728", bta: "#C7F45B", hgk: "#EAFED6" },
+      { name: "c32-salve", label: "C32 Salve", sh: "#3F4A35", bhg: "#6B7F5A", bti: "#A3B18A", bta: "#C8754F", hgk: "#E8D5C4" },
+      { name: "c33-lavender", label: "C33 Lavender", sh: "#6C44D9", bhg: "#9671F6", bti: "#BCA6FF", bta: "#DDD0FF", hgk: "#F5F2FF" },
+      { name: "c34-ruby-red", label: "C34 Ruby Red", sh: "#8F0417", bhg: "#E11D3A", bti: "#FF4757", bta: "#FFA3AE", hgk: "#FFE8EB" },
+      { name: "c35-modern-anthrazit", label: "C35 Modern Anthrazit", sh: "#111827", bhg: "#374151", bti: "#6B7280", bta: "#D1D5DB", hgk: "#F9FAFB" }
     ];
 
-    let JWE_DATA = DEFAULT_JWE;
-    let JWS_DATA = DEFAULT_JWS;
-    let THEMES = DEFAULT_THEMES;
+    let JWE_DATA = [
+      { id: "e1", topic: "Nomen", foreign: "conversation", de: "das Gespräch, die Unterhaltung", date: "09.12.2026" }
+    ];
+    let JWS_DATA = [
+      { id: "s1", topic: "Sätze & Phrasen", foreign: "¿Cómo estás?", de: "Wie geht es dir?", date: "01.12.2026" }
+    ];
+    let THEMES = FALLBACK_CS_13.slice();
 
     let state = {
       lang: "en",
@@ -745,8 +723,7 @@
 
     function detectInitialDevice() {
       const ua = (navigator.userAgent || "").toLowerCase();
-      if (ua.includes("pixel")) return "pixel";
-      return "s20fe";
+      return ua.includes("pixel") ? "pixel" : "s20fe";
     }
 
     function applyDeviceProfile(dev) {
@@ -757,14 +734,11 @@
     }
 
     function parseCSV(text) {
-      const clean = text.replace(/^\uFEFF/, "");
+      const clean = (text || "").replace(/^\uFEFF/, "");
       const rows = [];
-      let row = [];
-      let val = "";
-      let inQuotes = false;
+      let row = [], val = "", inQuotes = false;
       for (let i = 0; i < clean.length; i++) {
-        const c = clean[i];
-        const next = clean[i + 1];
+        const c = clean[i], next = clean[i + 1];
         if (inQuotes) {
           if (c === '"' && next === '"') { val += '"'; i++; }
           else if (c === '"') inQuotes = false;
@@ -784,6 +758,7 @@
     function normalizeTopic(t) {
       const low = (t || "").toLowerCase();
       if (low.includes("adjektiv") || low.includes("farbe")) return "Adjektive";
+      if (low.includes("sätze") || low.includes("saetze") || low.includes("phrasen")) return "Sätze & Phrasen";
       return (t || "Nomen").trim();
     }
 
@@ -797,7 +772,7 @@
       const idxId = findCol(["id", "nr"], 0);
       const idxTopic = findCol(["topic", "thema", "kategorie"], 1);
       const idxForeign = findCol(["foreign", "englisch", "spanisch", "word", "wort"], 2);
-      const idxDe = findCol(["de", "deutsch", "uebersetzung", "bedeutung"], 3);
+      const idxDe = findCol(["de", "deutsch", "übersetzung", "uebersetzung", "bedeutung"], 3);
       const idxDate = findCol(["date", "datum"], 4);
 
       const items = [];
@@ -817,22 +792,55 @@
       return items;
     }
 
+    function extractHexList(row) {
+      return row.map(cell => (cell || "").trim()).filter(v => /^#[0-9A-Fa-f]{3,8}$/.test(v));
+    }
+
     function rowsToThemes(rows) {
-      if (rows.length < 2) return [];
+      if (!rows.length) return [];
+      const header = rows[0].map(h => (h || "").trim().toLowerCase());
+      const hasCssVars = header.some(h => h.startsWith("--"));
       const themes = [];
-      const header = rows[0];
-      for (let i = 1; i < rows.length; i++) {
+
+      for (let i = 0; i < rows.length; i++) {
         const r = rows[i];
-        const label = (r[1] || r[0] || "").trim();
-        if (!label) continue;
-        const vars = {};
-        for (let c = 0; c < header.length; c++) {
-          const key = (header[c] || "").trim();
-          const v = (r[c] || "").trim();
-          if (key.startsWith("--") && v) vars[key] = v;
+        const colA = (r[0] || "").trim();
+        const colB = (r[1] || "").trim();
+        const label = colB || colA;
+        if (!label || /^(nummer|nr|name|sh|bhg|f1)$/i.test(label)) continue;
+
+        if (hasCssVars) {
+          const vars = {};
+          for (let c = 0; c < rows[0].length; c++) {
+            const key = (rows[0][c] || "").trim();
+            const v = (r[c] || "").trim();
+            if (key.startsWith("--") && v) vars[key] = v;
+          }
+          if (Object.keys(vars).length) {
+            themes.push({
+              name: label.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+              label: colB || label,
+              sh: vars["--sh"] || vars["--hg-bg"] || "#0D2C8E",
+              bhg: vars["--bhg"] || vars["--panel-bg"] || "#1746A2",
+              bti: vars["--bti"] || vars["--btn-bg"] || "#3B82F6",
+              bta: vars["--bta"] || vars["--btn-active-bg"] || "#7DB2FF",
+              hgk: vars["--hgk"] || vars["--card-bg"] || "#E6F0FF"
+            });
+          }
+          continue;
         }
-        if (Object.keys(vars).length > 0) {
-          themes.push({ name: label.toLowerCase().replace(/[^a-z0-9]+/g, "-"), label, vars });
+
+        const hexes = extractHexList(r.slice(2));
+        if (hexes.length >= 4) {
+          themes.push({
+            name: (colA || label).toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+            label: colB || label,
+            sh: hexes[0],
+            bhg: hexes[1],
+            bti: hexes[2],
+            bta: hexes[3],
+            hgk: hexes[hexes.length - 1]
+          });
         }
       }
       return themes;
@@ -846,11 +854,33 @@
       t._timer = setTimeout(() => { t.style.display = "none"; }, duration);
     }
 
+    function applyTheme(idx) {
+      if (!THEMES.length) return;
+      state.themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
+      const th = THEMES[state.themeIdx];
+      const root = document.documentElement;
+      root.setAttribute("data-theme", th.name || "c14-royal-sapphire");
+      root.style.setProperty("--sh", th.sh);
+      root.style.setProperty("--bhg", th.bhg);
+      root.style.setProperty("--bti", th.bti);
+      root.style.setProperty("--bta", th.bta);
+      root.style.setProperty("--hgk", th.hgk);
+      root.style.setProperty("--hg-bg", th.sh);
+      root.style.setProperty("--panel-bg", th.bhg);
+      root.style.setProperty("--ls-surface", th.bhg);
+      root.style.setProperty("--btn-bg", th.bti);
+      root.style.setProperty("--ls-btn-bg", th.bti);
+      root.style.setProperty("--btn-active-bg", th.bta);
+      root.style.setProperty("--ls-btn-active", th.bta);
+      root.style.setProperty("--border-col", th.bta);
+      root.style.setProperty("--card-bg", th.hgk);
+    }
+
     async function syncSheets() {
       const results = await Promise.allSettled([
-        fetch(SHEET_SOURCES.JWE.csvUrl, { cache: "no-store" }).then(r => r.text()),
-        fetch(SHEET_SOURCES.JWS.csvUrl, { cache: "no-store" }).then(r => r.text()),
-        fetch(SHEET_SOURCES.CS.csvUrl, { cache: "no-store" }).then(r => r.text())
+        fetch(SHEET_SOURCES.JWE.csvUrl, { cache: "no-store" }).then(r => r.ok ? r.text() : Promise.reject(r.status)),
+        fetch(SHEET_SOURCES.JWS.csvUrl, { cache: "no-store" }).then(r => r.ok ? r.text() : Promise.reject(r.status)),
+        fetch(SHEET_SOURCES.CS.csvUrl, { cache: "no-store" }).then(r => r.ok ? r.text() : Promise.reject(r.status))
       ]);
 
       let updated = false;
@@ -865,15 +895,15 @@
       if (results[2].status === "fulfilled") {
         const parsedThemes = rowsToThemes(parseCSV(results[2].value));
         if (parsedThemes.length > 0) {
-          THEMES = [DEFAULT_THEMES[0], ...parsedThemes.filter(t => t.label !== DEFAULT_THEMES[0].label)];
+          THEMES = parsedThemes;
+          applyTheme(0);
           updated = true;
         }
       }
 
       rebuildDeck();
       renderAll();
-
-      const prefix = updated ? "✓ Frisch geladen" : "Offline-Fallback";
+      const prefix = updated ? "Geladen" : "Fallback aktiv";
       showToast(`${prefix}: EN ${JWE_DATA.length} · ES ${JWS_DATA.length} · CS ${THEMES.length}`, 3200);
     }
 
@@ -889,23 +919,7 @@
 
     function getSourceData() { return state.lang === "en" ? JWE_DATA : JWS_DATA; }
     function getDirection() { return state.lang === "en" ? state.dirEn : state.dirEs; }
-
-    function applyTheme(idx) {
-      if (!THEMES.length) return;
-      state.themeIdx = idx % THEMES.length;
-      const th = THEMES[state.themeIdx];
-      document.documentElement.setAttribute("data-theme", th.name || "c14-royal-sapphire");
-      if (th.vars) {
-        Object.entries(th.vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
-      } else {
-        document.documentElement.removeAttribute("style");
-      }
-    }
-
-    function getFilteredByDate(data) {
-      return state.date === "ALL" ? data : data.filter(item => item.date === state.date);
-    }
-
+    function getFilteredByDate(data) { return state.date === "ALL" ? data : data.filter(item => item.date === state.date); }
     function getFilteredByDateAndTopic(data) {
       const d = getFilteredByDate(data);
       return state.topic === "Alle" ? d : d.filter(item => item.topic === state.topic);
@@ -930,16 +944,20 @@
       document.getElementById("btn-topic-alle").classList.toggle("active", state.topic === "Alle");
 
       TOPIC_ROWS.forEach(row => {
-        const visible = row.filter(t => !(state.lang === "es" && t === "Simple Past"));
-        if (!visible.length) return;
         const rowEl = document.createElement("div");
         rowEl.className = "topic-row";
-        visible.forEach(t => {
+        row.forEach(t => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "topic-btn" + (state.topic === t ? " active" : "");
-          btn.innerHTML = `<span class="topic-label">${t}</span><span class="topic-badge">${counts[t] || 0}</span>`;
-          btn.onclick = () => { state.topic = t; state.index = 0; rebuildDeck(); renderAll(); };
+          if (!t || (t === "Simple Past" && state.lang === "es")) {
+            btn.className = "topic-btn placeholder-btn";
+            btn.disabled = true;
+            btn.innerHTML = "&nbsp;";
+          } else {
+            btn.className = "topic-btn" + (state.topic === t ? " active" : "");
+            btn.innerHTML = `<span class="topic-label">${t}</span><span class="topic-badge">${counts[t] || 0}</span>`;
+            btn.onclick = () => { state.topic = t; state.index = 0; rebuildDeck(); renderAll(); };
+          }
           rowEl.appendChild(btn);
         });
         grid.appendChild(rowEl);
@@ -960,11 +978,9 @@
         b.className = "dropdown-item" + (state.date === val ? " selected" : "");
         b.textContent = label;
         b.onclick = () => {
-          state.date = val;
-          state.index = 0;
+          state.date = val; state.index = 0;
           menu.classList.remove("open");
-          rebuildDeck();
-          renderAll();
+          rebuildDeck(); renderAll();
         };
         menu.appendChild(b);
       };
@@ -1063,7 +1079,7 @@
       saveProgress(state.lang, prog);
       rebuildDeck();
       renderAll();
-      showToast(status === "known" ? "Als 'Kann ich' gespeichert" : "In 'Ueben' verschoben", 1200);
+      showToast(status === "known" ? "Als 'Kann ich' gespeichert" : "In 'Üben' verschoben", 1200);
     }
 
     document.getElementById("ues-en").onclick = () => {
@@ -1088,7 +1104,7 @@
     });
     document.getElementById("theme-icon").onclick = () => {
       applyTheme(state.themeIdx + 1);
-      showToast(`🎨 ${THEMES[state.themeIdx].label}`, 1600);
+      showToast(THEMES[state.themeIdx].label, 1600);
     };
     document.getElementById("device-toggle").onclick = () => {
       const next = state.device === "s20fe" ? "pixel" : "s20fe";
@@ -1098,9 +1114,7 @@
     document.querySelectorAll("[data-status-filter]").forEach(btn => {
       btn.onclick = () => {
         state.statusFilter = btn.dataset.statusFilter;
-        state.index = 0;
-        rebuildDeck();
-        renderAll();
+        state.index = 0; rebuildDeck(); renderAll();
       };
     });
     document.getElementById("btn-reset").onclick = () => {
@@ -1120,9 +1134,8 @@
         btn.textContent = "Reset";
         btn.classList.remove("confirm-reset");
         saveProgress(state.lang, {});
-        rebuildDeck();
-        renderAll();
-        showToast("Lernstand zurueckgesetzt", 1800);
+        rebuildDeck(); renderAll();
+        showToast("Lernstand zurückgesetzt", 1800);
       }
     };
     document.getElementById("karte").onclick = flipCard;
@@ -1131,14 +1144,12 @@
     document.getElementById("btn-prev").onclick = () => {
       if (!state.deck.length) return;
       state.index = (state.index - 1 + state.deck.length) % state.deck.length;
-      state.flipped = false;
-      renderCard();
+      state.flipped = false; renderCard();
     };
     document.getElementById("btn-next").onclick = () => {
       if (!state.deck.length) return;
       state.index = (state.index + 1) % state.deck.length;
-      state.flipped = false;
-      renderCard();
+      state.flipped = false; renderCard();
     };
     document.getElementById("btn-shuffle").onclick = () => {
       for (let i = state.deck.length - 1; i > 0; i--) {
@@ -1152,15 +1163,10 @@
     document.getElementById("btn-known").onclick = () => rateCard("known");
 
     applyDeviceProfile(detectInitialDevice());
+    applyTheme(0);
     rebuildDeck();
     renderAll();
     syncSheets();
   </script>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_code)
-
-print("Wrote index.html with full purge on every start, bytes:", len(html_code.encode("utf-8")))
