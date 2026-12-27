@@ -971,10 +971,11 @@
           btn.className = "topic-btn";
           btn.dataset.slot = `${rowOffset + 2}-${colIdx + 1}`;
 
-          if (topicName) {
+          const topicCount = topicName ? (counts[topicName] || 0) : 0;
+          if (topicName && topicCount > 0) {
             btn.dataset.topic = topicName;
             btn.classList.toggle("active", state.topic === topicName);
-            btn.innerHTML = `<span class="topic-label">${topicName}</span><span class="topic-badge">${counts[topicName] || 0}</span>`;
+            btn.innerHTML = `<span class="topic-label">${topicName}</span><span class="topic-badge">${topicCount}</span>`;
             btn.onclick = () => {
               state.topic = topicName;
               state.index = 0;
@@ -1271,4 +1272,4 @@
   </script>
 </body>
 </html>
-```[cite: 19]
+```[cite: 14, 16]
