@@ -2,9 +2,12 @@ html_code = """<!DOCTYPE html>
 <html lang="de" data-theme="c14-royal-sapphire" data-device="s20fe">
 <head>
   <!-- =========================================================================
-       1. KOPFBEREICH (META-DATEN, PWA, SCHRIFTART COMFORTAA)
+       1. KOPFBEREICH (META-DATEN, CACHE-SCHUTZ, PWA, SCHRIFTART COMFORTAA)
        ========================================================================= -->
   <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0D2C8E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -138,7 +141,7 @@ html_code = """<!DOCTYPE html>
     }
 
     /* =========================================================================
-       5. BEREICH #ab: AUSWAHL- & FILTERBEREICH (TOP-ZEILE + 6 THEMENZEILEN)
+       5. BEREICH #ab: AUSWAHL- & FILTERBEREICH (TOP-ZEILE + THEMENZEILEN)
        ========================================================================= */
     #ab {
       display: flex;
@@ -536,8 +539,6 @@ html_code = """<!DOCTYPE html>
     /* =========================================================================
        10. GERÄTE-PROFIL A: SAMSUNG GALAXY S20 FE
        Hier werden NUR die Maße für das Samsung S20 FE eingestellt.
-       - Kräftige, gut antippbare Button-Höhen
-       - Karte bekommt den Restplatz (nicht zu hoch)
        ========================================================================= */
     html[data-device="s20fe"] .ues-side { height: 38px; font-size: 11px; }
     html[data-device="s20fe"] .topic-btn,
@@ -554,8 +555,6 @@ html_code = """<!DOCTYPE html>
     /* =========================================================================
        11. GERÄTE-PROFIL B: GOOGLE PIXEL 10 PRO XL
        Hier werden NUR die Maße für das Pixel 10 Pro XL eingestellt.
-       - Kompaktere Schriften, damit kein Button-Text abgeschnitten wird
-       - Ausgewogene Höhen, damit #ub unten niemals abgeschnitten wird
        ========================================================================= */
     html[data-device="pixel"] .ues-side { height: 34px; font-size: 10.5px; }
     html[data-device="pixel"] .topic-btn,
@@ -702,9 +701,36 @@ html_code = """<!DOCTYPE html>
   <div id="toast"></div>
 
   <!-- =========================================================================
-       JAVASCRIPT: LOGIK, SYNC, GERÄTE-PROFILE, ANIMATIONEN
+       JAVASCRIPT: AUTO-CACHE-RESET, LOGIK, SYNC, GERÄTE-PROFILE, ANIMATIONEN
        ========================================================================= -->
   <script>
+    /* =========================================================================
+       0. AUTO-CACHE-RESET BEIM START (Darstellung / Color Sets)
+       Bei jedem neuen Design-Upload auf GitHub einfach APP_VERSION erhöhen!
+       Lernfortschritt (jwe_progress_v1, jws_progress_v1) & S20/PX-Wahl bleiben sicher.
+       ========================================================================= */
+    const APP_VERSION = "2026-12-27-1";
+
+    (async function checkDisplayCache() {
+      const savedVer = localStorage.getItem("vocabu_app_version");
+      if (savedVer === APP_VERSION) return;
+
+      // 1. Nur den Cache für Color Sets / Darstellung leeren
+      localStorage.removeItem("vocabu_cache_cs_v1");
+
+      // 2. Falls der Browser / die PWA einen CacheStorage angelegt hat, ebenfalls leeren
+      if ("caches" in window) {
+        try {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        } catch {}
+      }
+
+      // 3. Neue Version merken und einmalig neu laden
+      localStorage.setItem("vocabu_app_version", APP_VERSION);
+      location.replace(location.pathname + "?v=" + encodeURIComponent(APP_VERSION));
+    })();
+
     /* =========================================================================
        A. KONFIGURATION: GOOGLE SHEETS CSV-QUELLEN (JWS, JWE, CS)
        ========================================================================= */
@@ -799,7 +825,7 @@ html_code = """<!DOCTYPE html>
        F. CSV-PARSER & DATEN-KONVERTER
        ========================================================================= */
     function parseCSV(text) {
-      const clean = text.replace(/^\uFEFF/, "");
+      const clean = text.replace(/^\\uFEFF/, "");
       const rows = [];
       let row = [];
       let val = "";
@@ -814,8 +840,8 @@ html_code = """<!DOCTYPE html>
         } else {
           if (c === '"') inQuotes = true;
           else if (c === ",") { row.push(val.trim()); val = ""; }
-          else if (c === "\r" && next === "\n") { row.push(val.trim()); rows.push(row); row = []; val = ""; i++; }
-          else if (c === "\n" || c === "\r") { row.push(val.trim()); rows.push(row); row = []; val = ""; }
+          else if (c === "\\r" && next === "\\n") { row.push(val.trim()); rows.push(row); row = []; val = ""; i++; }
+          else if (c === "\\n" || c === "\\r") { row.push(val.trim()); rows.push(row); row = []; val = ""; }
           else val += c;
         }
       }
