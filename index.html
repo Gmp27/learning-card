@@ -18,26 +18,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
+    /* Fallback-Farbset: C14 Royal Sapphire (weitere Sets kommen aus Sheets CS) */
     :root,
     [data-theme="c14-royal-sapphire"] {
-      --sh: #0D2C8E;
-      --bhg: #1746A2;
-      --bti: #3B82F6;
-      --bta: #7DB2FF;
-      --hgk: #E6F0FF;
-
-      --hg-bg: var(--sh);
-      --panel-bg: var(--bhg);
-      --btn-bg: var(--bti);
-      --btn-active-bg: var(--bta);
+      --hg-bg: #0D2C8E;
+      --panel-bg: #1746A2;
+      --btn-bg: #3B82F6;
+      --btn-active-bg: #7DB2FF;
       --btn-active-text: #0D2C8E;
-      --border-col: var(--bta);
-      --ls-surface: var(--bhg);
-      --ls-btn-bg: var(--bti);
-      --ls-btn-active: var(--bta);
-      --ls-text: #E6F0FF;
+      --border-col: #7DB2FF;
+      --ls-surface: #DCEBFF;
+      --bti: #DCEBFF;
+      --bti-text: #0D2C8E;
+      --bta: #7DB2FF;
+      --bta-text: #0D2C8E;
+      --ls-badge-bg: #E6F0FF;
       --text-light: #E6F0FF;
-      --card-bg: var(--hgk);
+      --card-bg: #E6F0FF;
       --card-text: #0D2C8E;
       --card-muted: #1746A2;
       --card-line: #93C5FD;
@@ -85,6 +82,7 @@
       flex-shrink: 0;
     }
 
+    /* Üs */
     #ues {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -129,6 +127,7 @@
       box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
     }
 
+    /* Ab (ohne Farbset-Dropdown; nur 🎨-Button) */
     #ab {
       display: flex;
       flex-direction: column;
@@ -179,6 +178,12 @@
       cursor: pointer;
       font-weight: 700;
       white-space: nowrap;
+    }
+
+    .theme-icon-btn:active,
+    .device-toggle-btn:active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
     }
 
     .dropdown-menu {
@@ -254,11 +259,6 @@
       overflow: hidden;
     }
 
-    .topic-btn.placeholder-btn {
-      opacity: 0.55;
-      cursor: default;
-    }
-
     .topic-btn.active {
       background-color: var(--btn-active-bg);
       color: var(--btn-active-text);
@@ -270,18 +270,19 @@
 
     .topic-badge {
       background-color: transparent;
-      color: #D1D5DB;
+      color: inherit;
       border: none;
       border-radius: 4px;
       padding: 0 2px;
       font-weight: 700;
       line-height: 1.15;
       flex-shrink: 0;
+      opacity: 0.9;
     }
-    .topic-btn.active .topic-badge { color: inherit; }
 
+    /* LS */
     #ls {
-      background-color: var(--bhg, var(--panel-bg));
+      background-color: var(--ls-surface);
       border: 1px solid var(--border-col);
       border-radius: 5px;
       padding: 3px 4px;
@@ -295,8 +296,8 @@
       flex: 1 1 auto;
       border-radius: 4px;
       border: 1px solid var(--border-col);
-      background-color: var(--ls-btn-bg);
-      color: var(--ls-text);
+      background-color: var(--bti);
+      color: var(--bti-text);
       font-weight: 700;
       padding: 0 4px;
       display: inline-flex;
@@ -308,10 +309,10 @@
     }
 
     .ls-btn.active {
-      background-color: var(--ls-btn-active);
-      color: var(--btn-active-text);
-      border-color: var(--text-light);
-      box-shadow: inset 0 0 0 1px var(--btn-active-text);
+      background-color: var(--bta);
+      color: var(--bta-text);
+      border-color: var(--bta-text);
+      box-shadow: inset 0 0 0 1px var(--bta-text);
     }
 
     .ls-badge {
@@ -331,6 +332,7 @@
       border-color: #991B1B;
     }
 
+    /* Karte */
     .karte-stage {
       flex: 1 1 0;
       min-height: 0;
@@ -420,6 +422,7 @@
     }
     .card-main-word { font-size: 24px; font-weight: 600; line-height: 1.3; word-break: break-word; }
 
+    /* Ub */
     #ub {
       display: grid;
       grid-template-columns: auto 1fr auto;
@@ -503,18 +506,20 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
 
+    /* Geräte-Profil A: Samsung Galaxy S20 FE */
     html[data-device="s20fe"] .ues-side { height: 38px; font-size: 11px; }
     html[data-device="s20fe"] .topic-btn,
     html[data-device="s20fe"] .ab-select-btn,
     html[data-device="s20fe"] .theme-icon-btn,
-    html[data-device="s20fe"] .device-toggle-btn { height: 28px; font-size: 9px; }
-    html[data-device="s20fe"] .topic-badge { font-size: 8px; }
-    html[data-device="s20fe"] .ls-btn { height: 30px; font-size: 9.5px; }
+    html[data-device="s20fe"] .device-toggle-btn { height: 30px; font-size: 9.5px; }
+    html[data-device="s20fe"] .topic-badge { font-size: 8.5px; }
+    html[data-device="s20fe"] .ls-btn { height: 32px; font-size: 9.5px; }
     html[data-device="s20fe"] .ls-badge { font-size: 8.5px; }
     html[data-device="s20fe"] .ub-side-btn { height: 74px; font-size: 10.5px; }
     html[data-device="s20fe"] .ub-shuffle-btn { height: 30px; font-size: 9.5px; }
     html[data-device="s20fe"] .ub-rate-btn { height: 40px; font-size: 9px; }
 
+    /* Geräte-Profil B: Google Pixel 10 Pro XL */
     html[data-device="pixel"] #ab { gap: 2px; padding: 3px; }
     html[data-device="pixel"] .ab-topics-grid { gap: 2px; }
     html[data-device="pixel"] .topic-row { gap: 2px; }
@@ -522,8 +527,8 @@
     html[data-device="pixel"] .topic-btn,
     html[data-device="pixel"] .ab-select-btn,
     html[data-device="pixel"] .theme-icon-btn,
-    html[data-device="pixel"] .device-toggle-btn { height: 22px; font-size: 7.8px; padding: 0 3px; }
-    html[data-device="pixel"] .topic-badge { font-size: 7px; padding: 0 2px; }
+    html[data-device="pixel"] .device-toggle-btn { height: 22px; font-size: 7.9px; padding: 0 3px; }
+    html[data-device="pixel"] .topic-badge { font-size: 7.2px; padding: 0 2px; }
     html[data-device="pixel"] .ls-btn { height: 24px; font-size: 8.2px; }
     html[data-device="pixel"] .ls-badge { font-size: 7.4px; }
     html[data-device="pixel"] .card-footer { font-size: 9.5px; }
@@ -572,7 +577,7 @@
           <div id="date-menu" class="dropdown-menu" role="listbox"></div>
         </div>
 
-        <button id="theme-icon" type="button" class="theme-icon-btn" title="Farbset wechseln">
+        <button id="theme-icon" type="button" class="theme-icon-btn" title="Farbset durchsteppen">
           <span style="font-size:12px;line-height:1;">🎨</span>
         </button>
 
@@ -641,10 +646,13 @@
   <div id="toast"></div>
 
   <script>
-    const APP_VERSION = "2026-12-27-2";
+    const APP_VERSION = "2026-12-27-3";
+    const CS_RANGE = "A5:G20";
+
     (async function checkDisplayCache() {
       const savedVer = localStorage.getItem("vocabu_app_version");
       if (savedVer === APP_VERSION) return;
+
       localStorage.removeItem("vocabu_cache_cs_v1");
       if ("caches" in window) {
         try {
@@ -653,22 +661,26 @@
         } catch {}
       }
       localStorage.setItem("vocabu_app_version", APP_VERSION);
+      location.replace(location.pathname + "?v=" + encodeURIComponent(APP_VERSION));
     })();
 
     const SHEET_SOURCES = {
       JWS: {
         label: "JWS",
         storageKey: "jws_progress_v1",
+        cacheKey: "vocabu_cache_jws_v1",
         csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQc9sy1oqTKfuDXaMRaZpwmt5OrwheJTJN7otvW8Z1tDY18L-8GdEydIwzN6LQwML1gwcMplrAmodpM/pub?gid=0&single=true&output=csv"
       },
       JWE: {
         label: "JWE",
         storageKey: "jwe_progress_v1",
+        cacheKey: "vocabu_cache_jwe_v1",
         csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTFbI_DLh9XXTlqIzy8sN7IApfBIkoG3nBHaYL5jkVISXC2NE4rIMuz7yO8Fo03Cz6sHSUOxZyccFbF/pub?gid=0&single=true&output=csv"
       },
       CS: {
         label: "CS",
         storageKey: "vamos_6d_theme",
+        cacheKey: "vocabu_cache_cs_v1",
         csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3RVcnG1rkvpBK2fpaStdsGt54WIAXjStiT8e0KxDfV_amfxyHODxgP-rsrJcV3RpiLowdHmAIQj_/pub?gid=0&single=true&output=csv"
       }
     };
@@ -677,33 +689,23 @@
       ["Nomen", "Menschen", "Orte", "Natur"],
       ["Dinge", "Schule", "Verben", "Adjektive"],
       ["Zahlen & Zeiten", "Satzbausteine", "Sätze & Phrasen"],
-      ["Simple Past", null, null],
-      [null, null, null]
+      ["Simple Past"]
     ];
 
-    const FALLBACK_CS_13 = [
-      { name: "c14-royal-sapphire", label: "C14 Royal Sapphire", sh: "#0D2C8E", bhg: "#1746A2", bti: "#3B82F6", bta: "#7DB2FF", hgk: "#E6F0FF" },
-      { name: "c1-ambar", label: "C1 Ambar", sh: "#542300", bhg: "#914000", bti: "#D16A08", bta: "#FFB13B", hgk: "#FFE7AE" },
-      { name: "c9-amber-sunset", label: "C9 Amber Sunset", sh: "#7C2D12", bhg: "#EA580C", bti: "#F59E0B", bta: "#FCD34D", hgk: "#FEF3C7" },
-      { name: "c13-ocean", label: "C13 Ocean", sh: "#0D3E7C", bhg: "#1579E6", bti: "#5BAFF9", bta: "#B9DEFF", hgk: "#EAF6FF" },
-      { name: "c19-midnight-emerald", label: "C19 Midnight Emerald", sh: "#0E3B2E", bhg: "#174D38", bti: "#2E7D5B", bta: "#5EBE97", hgk: "#D6F7E8" },
-      { name: "c21-aqua", label: "C21 Aqua", sh: "#004D4D", bhg: "#007E7A", bti: "#00B3A6", bta: "#A6F4EA", hgk: "#E8FFFB" },
-      { name: "c24-emerald-green", label: "C24 Emerald Green", sh: "#064E3B", bhg: "#10B981", bti: "#34D399", bta: "#A7F3D0", hgk: "#F0FDF4" },
-      { name: "c28-toxic-fallout", label: "C28 Toxic Fallout", sh: "#263D20", bhg: "#4B681F", bti: "#83A82D", bta: "#C5E66B", hgk: "#F1FFD5" },
-      { name: "c31-cyber-lime", label: "C31 Cyber Lime", sh: "#1F3D0D", bhg: "#4A7C0E", bti: "#8FD728", bta: "#C7F45B", hgk: "#EAFED6" },
-      { name: "c32-salve", label: "C32 Salve", sh: "#3F4A35", bhg: "#6B7F5A", bti: "#A3B18A", bta: "#C8754F", hgk: "#E8D5C4" },
-      { name: "c33-lavender", label: "C33 Lavender", sh: "#6C44D9", bhg: "#9671F6", bti: "#BCA6FF", bta: "#DDD0FF", hgk: "#F5F2FF" },
-      { name: "c34-ruby-red", label: "C34 Ruby Red", sh: "#8F0417", bhg: "#E11D3A", bti: "#FF4757", bta: "#FFA3AE", hgk: "#FFE8EB" },
-      { name: "c35-modern-anthrazit", label: "C35 Modern Anthrazit", sh: "#111827", bhg: "#374151", bti: "#6B7280", bta: "#D1D5DB", hgk: "#F9FAFB" }
+    /* Minimaler Fallback: 1 Theme + je 1 Vokabel */
+    const DEFAULT_THEMES = [
+      { name: "c14-royal-sapphire", label: "C14 Royal Sapphire", vars: null }
     ];
-
-    let JWE_DATA = [
+    const DEFAULT_JWE = [
       { id: "e1", topic: "Nomen", foreign: "conversation", de: "das Gespräch, die Unterhaltung", date: "09.12.2026" }
     ];
-    let JWS_DATA = [
+    const DEFAULT_JWS = [
       { id: "s1", topic: "Sätze & Phrasen", foreign: "¿Cómo estás?", de: "Wie geht es dir?", date: "01.12.2026" }
     ];
-    let THEMES = FALLBACK_CS_13.slice();
+
+    let JWE_DATA = loadCache(SHEET_SOURCES.JWE.cacheKey) || DEFAULT_JWE;
+    let JWS_DATA = loadCache(SHEET_SOURCES.JWS.cacheKey) || DEFAULT_JWS;
+    let THEMES = loadCache(SHEET_SOURCES.CS.cacheKey) || DEFAULT_THEMES;
 
     let state = {
       lang: "en",
@@ -722,19 +724,21 @@
     };
 
     function detectInitialDevice() {
-      const ua = (navigator.userAgent || "").toLowerCase();
-      return ua.includes("pixel") ? "pixel" : "s20fe";
+      const saved = localStorage.getItem("vocabu_device_profile");
+      if (saved === "s20fe" || saved === "pixel") return saved;
+      return (navigator.userAgent || "").toLowerCase().includes("pixel") ? "pixel" : "s20fe";
     }
 
     function applyDeviceProfile(dev) {
       state.device = dev === "pixel" ? "pixel" : "s20fe";
       document.documentElement.setAttribute("data-device", state.device);
+      localStorage.setItem("vocabu_device_profile", state.device);
       const lbl = document.getElementById("device-label");
       if (lbl) lbl.textContent = state.device === "pixel" ? "PX" : "S20";
     }
 
     function parseCSV(text) {
-      const clean = (text || "").replace(/^\uFEFF/, "");
+      const clean = text.replace(/^\uFEFF/, "");
       const rows = [];
       let row = [], val = "", inQuotes = false;
       for (let i = 0; i < clean.length; i++) {
@@ -752,19 +756,20 @@
         }
       }
       if (val !== "" || row.length > 0) { row.push(val.trim()); rows.push(row); }
-      return rows.filter(r => r.some(cell => cell !== ""));
+      return rows;
     }
 
     function normalizeTopic(t) {
       const low = (t || "").toLowerCase();
       if (low.includes("adjektiv") || low.includes("farbe")) return "Adjektive";
-      if (low.includes("sätze") || low.includes("saetze") || low.includes("phrasen")) return "Sätze & Phrasen";
+      if (low.includes("saetze")) return "Sätze & Phrasen";
       return (t || "Nomen").trim();
     }
 
     function rowsToVocab(rows, prefix) {
-      if (rows.length < 2) return [];
-      const header = rows[0].map(h => h.toLowerCase());
+      const nonEmpty = rows.filter(r => r.some(cell => cell !== ""));
+      if (nonEmpty.length < 2) return [];
+      const header = nonEmpty[0].map(h => h.toLowerCase());
       const findCol = (names, fallback) => {
         const idx = header.findIndex(h => names.some(n => h.includes(n)));
         return idx >= 0 ? idx : fallback;
@@ -772,12 +777,12 @@
       const idxId = findCol(["id", "nr"], 0);
       const idxTopic = findCol(["topic", "thema", "kategorie"], 1);
       const idxForeign = findCol(["foreign", "englisch", "spanisch", "word", "wort"], 2);
-      const idxDe = findCol(["de", "deutsch", "übersetzung", "uebersetzung", "bedeutung"], 3);
+      const idxDe = findCol(["de", "deutsch", "uebersetzung", "übersetzung", "bedeutung"], 3);
       const idxDate = findCol(["date", "datum"], 4);
 
       const items = [];
-      for (let i = 1; i < rows.length; i++) {
-        const r = rows[i];
+      for (let i = 1; i < nonEmpty.length; i++) {
+        const r = nonEmpty[i];
         const foreign = (r[idxForeign] || "").trim();
         const de = (r[idxDe] || "").trim();
         if (!foreign && !de) continue;
@@ -792,58 +797,45 @@
       return items;
     }
 
-    function extractHexList(row) {
-      return row.map(cell => (cell || "").trim()).filter(v => /^#[0-9A-Fa-f]{3,8}$/.test(v));
-    }
-
-    function rowsToThemes(rows) {
-      if (!rows.length) return [];
-      const header = rows[0].map(h => (h || "").trim().toLowerCase());
-      const hasCssVars = header.some(h => h.startsWith("--"));
+    /* Prüft beim Start gezielt den Bereich A5:G20 (Zeilen 5-20, Spalten A-G) */
+    function parseThemeRowsFromRangeA5G20(rows) {
+      const header = (rows[0] || []).map(h => (h || "").trim());
+      const sliceRows = rows.slice(4, 20).map(r => (r || []).slice(0, 7));
       const themes = [];
 
-      for (let i = 0; i < rows.length; i++) {
-        const r = rows[i];
-        const colA = (r[0] || "").trim();
-        const colB = (r[1] || "").trim();
-        const label = colB || colA;
-        if (!label || /^(nummer|nr|name|sh|bhg|f1)$/i.test(label)) continue;
-
-        if (hasCssVars) {
-          const vars = {};
-          for (let c = 0; c < rows[0].length; c++) {
-            const key = (rows[0][c] || "").trim();
-            const v = (r[c] || "").trim();
-            if (key.startsWith("--") && v) vars[key] = v;
-          }
-          if (Object.keys(vars).length) {
-            themes.push({
-              name: label.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-              label: colB || label,
-              sh: vars["--sh"] || vars["--hg-bg"] || "#0D2C8E",
-              bhg: vars["--bhg"] || vars["--panel-bg"] || "#1746A2",
-              bti: vars["--bti"] || vars["--btn-bg"] || "#3B82F6",
-              bta: vars["--bta"] || vars["--btn-active-bg"] || "#7DB2FF",
-              hgk: vars["--hgk"] || vars["--card-bg"] || "#E6F0FF"
-            });
-          }
-          continue;
+      sliceRows.forEach((r, idx) => {
+        const label = (r[1] || r[0] || "").trim();
+        if (!label) return;
+        const vars = {};
+        for (let c = 0; c < r.length; c++) {
+          const key = (header[c] || "").toUpperCase();
+          const val = (r[c] || "").trim();
+          if (!val) continue;
+          if (key === "BHG" || key === "BGH") vars["--ls-surface"] = val;
+          else if (key === "BTI") vars["--bti"] = val;
+          else if (key === "BTA") vars["--bta"] = val;
+          else if (header[c] && header[c].startsWith("--")) vars[header[c]] = val;
         }
-
-        const hexes = extractHexList(r.slice(2));
-        if (hexes.length >= 4) {
+        if (Object.keys(vars).length > 0) {
           themes.push({
-            name: (colA || label).toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-            label: colB || label,
-            sh: hexes[0],
-            bhg: hexes[1],
-            bti: hexes[2],
-            bta: hexes[3],
-            hgk: hexes[hexes.length - 1]
+            name: `${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${idx}`,
+            label,
+            vars
           });
         }
-      }
+      });
       return themes;
+    }
+
+    function loadCache(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+
+    function saveCache(key, data) {
+      try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
     }
 
     function showToast(msg, duration = 2600) {
@@ -854,57 +846,36 @@
       t._timer = setTimeout(() => { t.style.display = "none"; }, duration);
     }
 
-    function applyTheme(idx) {
-      if (!THEMES.length) return;
-      state.themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
-      const th = THEMES[state.themeIdx];
-      const root = document.documentElement;
-      root.setAttribute("data-theme", th.name || "c14-royal-sapphire");
-      root.style.setProperty("--sh", th.sh);
-      root.style.setProperty("--bhg", th.bhg);
-      root.style.setProperty("--bti", th.bti);
-      root.style.setProperty("--bta", th.bta);
-      root.style.setProperty("--hgk", th.hgk);
-      root.style.setProperty("--hg-bg", th.sh);
-      root.style.setProperty("--panel-bg", th.bhg);
-      root.style.setProperty("--ls-surface", th.bhg);
-      root.style.setProperty("--btn-bg", th.bti);
-      root.style.setProperty("--ls-btn-bg", th.bti);
-      root.style.setProperty("--btn-active-bg", th.bta);
-      root.style.setProperty("--ls-btn-active", th.bta);
-      root.style.setProperty("--border-col", th.bta);
-      root.style.setProperty("--card-bg", th.hgk);
-    }
-
     async function syncSheets() {
       const results = await Promise.allSettled([
-        fetch(SHEET_SOURCES.JWE.csvUrl, { cache: "no-store" }).then(r => r.ok ? r.text() : Promise.reject(r.status)),
-        fetch(SHEET_SOURCES.JWS.csvUrl, { cache: "no-store" }).then(r => r.ok ? r.text() : Promise.reject(r.status)),
-        fetch(SHEET_SOURCES.CS.csvUrl, { cache: "no-store" }).then(r => r.ok ? r.text() : Promise.reject(r.status))
+        fetch(SHEET_SOURCES.JWE.csvUrl).then(r => r.text()),
+        fetch(SHEET_SOURCES.JWS.csvUrl).then(r => r.text()),
+        fetch(SHEET_SOURCES.CS.csvUrl).then(r => r.text())
       ]);
 
       let updated = false;
       if (results[0].status === "fulfilled") {
         const parsed = rowsToVocab(parseCSV(results[0].value), "e");
-        if (parsed.length > 0) { JWE_DATA = parsed; updated = true; }
+        if (parsed.length > 0) { JWE_DATA = parsed; saveCache(SHEET_SOURCES.JWE.cacheKey, parsed); updated = true; }
       }
       if (results[1].status === "fulfilled") {
         const parsed = rowsToVocab(parseCSV(results[1].value), "s");
-        if (parsed.length > 0) { JWS_DATA = parsed; updated = true; }
+        if (parsed.length > 0) { JWS_DATA = parsed; saveCache(SHEET_SOURCES.JWS.cacheKey, parsed); updated = true; }
       }
       if (results[2].status === "fulfilled") {
-        const parsedThemes = rowsToThemes(parseCSV(results[2].value));
+        const parsedThemes = parseThemeRowsFromRangeA5G20(parseCSV(results[2].value));
         if (parsedThemes.length > 0) {
-          THEMES = parsedThemes;
-          applyTheme(0);
+          THEMES = [DEFAULT_THEMES[0], ...parsedThemes.filter(t => t.label !== DEFAULT_THEMES[0].label)];
+          saveCache(SHEET_SOURCES.CS.cacheKey, THEMES);
           updated = true;
         }
       }
 
       rebuildDeck();
       renderAll();
-      const prefix = updated ? "Geladen" : "Fallback aktiv";
-      showToast(`${prefix}: EN ${JWE_DATA.length} · ES ${JWS_DATA.length} · CS ${THEMES.length}`, 3200);
+
+      const prefix = updated ? "✓ Geladen" : "Fallback/Cache";
+      showToast(`${prefix} (${CS_RANGE}): EN ${JWE_DATA.length} · ES ${JWS_DATA.length} · CS ${THEMES.length}`, 3200);
     }
 
     function loadProgress(lang) {
@@ -914,12 +885,28 @@
 
     function saveProgress(lang, prog) {
       const key = lang === "en" ? SHEET_SOURCES.JWE.storageKey : SHEET_SOURCES.JWS.storageKey;
-      try { localStorage.setItem(key, JSON.stringify(prog)); } catch {}
+      localStorage.setItem(key, JSON.stringify(prog));
     }
 
     function getSourceData() { return state.lang === "en" ? JWE_DATA : JWS_DATA; }
     function getDirection() { return state.lang === "en" ? state.dirEn : state.dirEs; }
-    function getFilteredByDate(data) { return state.date === "ALL" ? data : data.filter(item => item.date === state.date); }
+
+    function applyTheme(idx) {
+      if (!THEMES.length) return;
+      state.themeIdx = idx % THEMES.length;
+      const th = THEMES[state.themeIdx];
+      document.documentElement.setAttribute("data-theme", th.name || "c14-royal-sapphire");
+      document.documentElement.removeAttribute("style");
+      if (th.vars) {
+        Object.entries(th.vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+      }
+      localStorage.setItem(SHEET_SOURCES.CS.storageKey, String(state.themeIdx));
+    }
+
+    function getFilteredByDate(data) {
+      return state.date === "ALL" ? data : data.filter(item => item.date === state.date);
+    }
+
     function getFilteredByDateAndTopic(data) {
       const d = getFilteredByDate(data);
       return state.topic === "Alle" ? d : d.filter(item => item.topic === state.topic);
@@ -944,20 +931,16 @@
       document.getElementById("btn-topic-alle").classList.toggle("active", state.topic === "Alle");
 
       TOPIC_ROWS.forEach(row => {
+        const visible = row.filter(t => !(state.lang === "es" && t === "Simple Past"));
+        if (!visible.length) return;
         const rowEl = document.createElement("div");
         rowEl.className = "topic-row";
-        row.forEach(t => {
+        visible.forEach(t => {
           const btn = document.createElement("button");
           btn.type = "button";
-          if (!t || (t === "Simple Past" && state.lang === "es")) {
-            btn.className = "topic-btn placeholder-btn";
-            btn.disabled = true;
-            btn.innerHTML = "&nbsp;";
-          } else {
-            btn.className = "topic-btn" + (state.topic === t ? " active" : "");
-            btn.innerHTML = `<span class="topic-label">${t}</span><span class="topic-badge">${counts[t] || 0}</span>`;
-            btn.onclick = () => { state.topic = t; state.index = 0; rebuildDeck(); renderAll(); };
-          }
+          btn.className = "topic-btn" + (state.topic === t ? " active" : "");
+          btn.innerHTML = `<span class="topic-label">${t}</span><span class="topic-badge">${counts[t] || 0}</span>`;
+          btn.onclick = () => { state.topic = t; state.index = 0; rebuildDeck(); renderAll(); };
           rowEl.appendChild(btn);
         });
         grid.appendChild(rowEl);
@@ -978,8 +961,7 @@
         b.className = "dropdown-item" + (state.date === val ? " selected" : "");
         b.textContent = label;
         b.onclick = () => {
-          state.date = val; state.index = 0;
-          menu.classList.remove("open");
+          state.date = val; state.index = 0; menu.classList.remove("open");
           rebuildDeck(); renderAll();
         };
         menu.appendChild(b);
@@ -1103,8 +1085,12 @@
       document.getElementById("date-menu").classList.remove("open");
     });
     document.getElementById("theme-icon").onclick = () => {
+      if (THEMES.length <= 1) {
+        showToast("Nur Fallback aktiv (C14 Royal Sapphire)", 1600);
+        return;
+      }
       applyTheme(state.themeIdx + 1);
-      showToast(THEMES[state.themeIdx].label, 1600);
+      showToast(`🎨 ${THEMES[state.themeIdx].label}`, 1600);
     };
     document.getElementById("device-toggle").onclick = () => {
       const next = state.device === "s20fe" ? "pixel" : "s20fe";
@@ -1114,7 +1100,9 @@
     document.querySelectorAll("[data-status-filter]").forEach(btn => {
       btn.onclick = () => {
         state.statusFilter = btn.dataset.statusFilter;
-        state.index = 0; rebuildDeck(); renderAll();
+        state.index = 0;
+        rebuildDeck();
+        renderAll();
       };
     });
     document.getElementById("btn-reset").onclick = () => {
@@ -1134,7 +1122,8 @@
         btn.textContent = "Reset";
         btn.classList.remove("confirm-reset");
         saveProgress(state.lang, {});
-        rebuildDeck(); renderAll();
+        rebuildDeck();
+        renderAll();
         showToast("Lernstand zurückgesetzt", 1800);
       }
     };
@@ -1144,12 +1133,14 @@
     document.getElementById("btn-prev").onclick = () => {
       if (!state.deck.length) return;
       state.index = (state.index - 1 + state.deck.length) % state.deck.length;
-      state.flipped = false; renderCard();
+      state.flipped = false;
+      renderCard();
     };
     document.getElementById("btn-next").onclick = () => {
       if (!state.deck.length) return;
       state.index = (state.index + 1) % state.deck.length;
-      state.flipped = false; renderCard();
+      state.flipped = false;
+      renderCard();
     };
     document.getElementById("btn-shuffle").onclick = () => {
       for (let i = state.deck.length - 1; i > 0; i--) {
@@ -1163,7 +1154,8 @@
     document.getElementById("btn-known").onclick = () => rateCard("known");
 
     applyDeviceProfile(detectInitialDevice());
-    applyTheme(0);
+    const savedTheme = parseInt(localStorage.getItem(SHEET_SOURCES.CS.storageKey) || "0", 10);
+    if (!Number.isNaN(savedTheme) && savedTheme < THEMES.length) applyTheme(savedTheme);
     rebuildDeck();
     renderAll();
     syncSheets();
