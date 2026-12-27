@@ -29,10 +29,10 @@
       --border-col: #7DB2FF;
       --bhg: #1746A2;
       --ls-surface: var(--panel-bg);
-      --ls-btn-bg: #3B82F6;
-      --ls-btn-active: #7DB2FF;
+      --ls-btn-bg: var(--btn-bg);
+      --ls-btn-active: var(--btn-active-bg);
       --ls-text: #FFFFFF;
-      --ls-active-text: #0D2C8E;
+      --ls-active-text: var(--btn-active-text);
       --text-light: #FFFFFF;
       --counter-gray: #CBD5E1;
       --card-bg: #E6F0FF;
@@ -40,8 +40,8 @@
       --card-muted: #1746A2;
       --card-line: #93C5FD;
       --ub-dark: #0D2C8E;
-      --ub-mid: #1E40AF;
-      --ub-soft: #7DB2FF;
+      --ub-mid: var(--btn-bg);
+      --ub-soft: var(--btn-active-bg);
       --icon-badge-bg: #E6F0FF;
       --icon-badge-fg: #0D2C8E;
     }
@@ -297,8 +297,8 @@
       height: 26px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
-      background-color: var(--ls-btn-bg);
-      color: var(--ls-text);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
       font-size: 9px;
       font-weight: 700;
       padding: 0 5px;
@@ -311,8 +311,8 @@
     }
 
     .ls-btn.active {
-      background-color: var(--ls-btn-active);
-      color: var(--ls-active-text);
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
       border-color: var(--text-light);
     }
 
@@ -436,7 +436,7 @@
 
     .ub-side-btn {
       grid-row: 1 / 3;
-      height: 62px;
+      height: 66px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
@@ -488,22 +488,45 @@
     }
 
     .ub-rate-btn {
-      height: 32px;
+      height: 36px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
-      font-size: 7px;
+      font-size: 7.2px;
       font-weight: 700;
       line-height: 1.15;
       padding: 2px 4px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       cursor: pointer;
+      min-width: 0;
     }
 
-    #btn-again { background-color: var(--ub-mid); color: var(--text-light); }
-    #btn-known { background-color: var(--ub-soft); color: var(--card-text); border-color: var(--text-light); }
+    #btn-again {
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      flex-direction: row;
+      gap: 4px;
+      padding: 2px 5px;
+    }
+
+    #btn-again .btn-again-icon {
+      background: transparent;
+      border: none;
+      color: var(--text-light);
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    #btn-again .btn-again-text {
+      white-space: nowrap;
+      font-size: 7px;
+      line-height: 1.1;
+    }
+    #btn-known { background-color: var(--btn-active-bg); color: var(--btn-active-text); border-color: var(--text-light); }
 
     /* Geräte-Umschalter S20 */
     html[data-device="s20"] #ues .ues-side { height: 38px; }
@@ -622,8 +645,8 @@
       <button id="btn-shuffle" type="button" class="ub-shuffle-btn">Karten mischen</button>
       <div class="ub-rate-row">
         <button id="btn-again" type="button" class="ub-rate-btn">
-          <span class="circle-icon" aria-hidden="true">↻</span>
-          <span>Nochmal<br/>üben</span>
+          <span class="btn-again-icon" aria-hidden="true">↻</span>
+          <span class="btn-again-text">Nochmal üben</span>
         </button>
         <button id="btn-known" type="button" class="ub-rate-btn">
           <span>✓</span>
@@ -1236,9 +1259,4 @@
     syncSheets();
   </script>
 </body>
-</html>'''
-
-with open("index-v2.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print(f"Saved index-v2.html, bytes: {len(html_content.encode('utf-8'))}")
+</html>
