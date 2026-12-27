@@ -27,8 +27,9 @@
       --btn-active-bg: #7DB2FF;
       --btn-active-text: #0D2C8E;
       --border-col: #7DB2FF;
-      --ls-surface: #DCEBFF;
-      --ls-btn-bg: #DCEBFF;
+      --bhg: #DCEBFF;
+      --ls-surface: var(--bhg);
+      --ls-btn-bg: var(--bhg);
       --ls-btn-active: #7DB2FF;
       --ls-text: #0D2C8E;
       --text-light: #FFFFFF;
@@ -182,7 +183,7 @@
     }
 
     .topic-btn.empty-slot {
-      opacity: 0.65;
+      opacity: 0.45;
       cursor: default;
       pointer-events: none;
     }
@@ -268,7 +269,7 @@
 
     /* #ls */
     #ls {
-      background-color: var(--ls-surface);
+      background-color: var(--bhg);
       border: 1px solid var(--border-col);
       border-radius: 5px;
       padding: 3px 4px;
@@ -283,7 +284,7 @@
       height: 26px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
-      background-color: var(--ls-btn-bg);
+      background-color: var(--bhg);
       color: var(--ls-text);
       font-size: 9px;
       font-weight: 700;
@@ -425,7 +426,7 @@
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
-      font-size: 10px;
+      font-size: 8.2px;
       font-weight: 600;
       padding: 0 11px;
       cursor: pointer;
@@ -433,6 +434,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
+    }
+
+    .ub-arrow {
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 700;
+      display: inline-block;
     }
 
     #btn-prev { grid-column: 1; }
@@ -446,7 +455,7 @@
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
-      font-size: 9.2px;
+      font-size: 8px;
       font-weight: 600;
       padding: 0 6px;
       cursor: pointer;
@@ -467,7 +476,7 @@
       height: 32px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
-      font-size: 8.8px;
+      font-size: 7.8px;
       font-weight: 700;
       line-height: 1.15;
       padding: 2px 4px;
@@ -543,7 +552,7 @@
         <button id="theme-icon" type="button" class="theme-icon-btn" title="Farbset wechseln" aria-label="Farbset wechseln">🎨</button>
       </div>
 
-      <!-- Reihen 2-7: 4, 4, 3, 3, 3, 2 (gesamt 20 Slots, Befüllung aus Themen-Sheets) -->
+      <!-- Dynamisch aus Google Sheets "Themen" (A1:E6) -->
       <div id="topics-grid"></div>
     </section>
 
@@ -585,7 +594,10 @@
     </div>
 
     <footer id="ub" class="panel">
-      <button id="btn-prev" type="button" class="ub-side-btn">← Zurück</button>
+      <button id="btn-prev" type="button" class="ub-side-btn">
+        <span class="ub-arrow" aria-hidden="true">←</span>
+        <span>Zurück</span>
+      </button>
       <button id="btn-shuffle" type="button" class="ub-shuffle-btn">Karten mischen</button>
       <div class="ub-rate-row">
         <button id="btn-again" type="button" class="ub-rate-btn">
@@ -597,7 +609,10 @@
           <span>Kann ich<br/>schon</span>
         </button>
       </div>
-      <button id="btn-next" type="button" class="ub-side-btn">Weiter →</button>
+      <button id="btn-next" type="button" class="ub-side-btn">
+        <span>Weiter</span>
+        <span class="ub-arrow" aria-hidden="true">→</span>
+      </button>
     </footer>
   </div>
 
@@ -623,13 +638,14 @@
         cacheKey: "vocabu_cache_cs_v1",
         csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3RVcnG1rkvpBK2fpaStdsGt54WIAXjStiT8e0KxDfV_amfxyHODxgP-rsrJcV3RpiLowdHmAIQj_/pub?gid=0&single=true&output=csv"
       },
-      // Optional: eigene CSV-URLs für die "Themen"-Sheets (EN / ES) eintragen
-      THEMES_EN_CSV: "",
-      THEMES_ES_CSV: ""
+      THEMES: {
+        label: "THEMEN",
+        cacheKey: "vocabu_cache_themes_grid_v1",
+        csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQPmDylGDrkN6Odu3WzL2iF5g3N1oOCbKWn0kHKzcI6g5yt27ikLjvQDtamsF25wlHo4smjcv5s_5l/pub?gid=0&single=true&output=csv"
+      }
     };
 
-    // Endgültige Ab-Aufteilung (Reihen 2–7, gesamt 20 leere Slots)
-    const AB_ROW_SLOTS = [4, 4, 3, 3, 3, 2];
+    const EMPTY_MARKERS = new Set(["[leer]", "leer", "-", "—"]);
 
     const DEFAULT_THEMES = [
       { name: "c14-royal-sapphire", label: "C14 Royal Sapphire", vars: null }
@@ -640,12 +656,19 @@
     const DEFAULT_JWS = [
       { id: "s1", topic: "Nomen", foreign: "la fiesta", de: "die Feier, die Party", date: "01.12.2026" }
     ];
+    const DEFAULT_THEME_ROWS = [
+      { label: "Reihe 2", slots: ["Nomen", "Menschen", "Orte", "Natur"] },
+      { label: "Reihe 3", slots: ["Dinge", "Schule", "Verben", "Adjektive"] },
+      { label: "Reihe 4", slots: ["", "", "", ""] },
+      { label: "Reihe 5", slots: ["Zahlen & Zeiten", "Satzbausteine", "Sätze & Phrasen"] },
+      { label: "Reihe 6", slots: ["Simple Past", "", ""] },
+      { label: "Reihe 7", slots: ["", ""] }
+    ];
 
     let JWE_DATA = loadCache(SHEET_SOURCES.JWE.cacheKey) || DEFAULT_JWE;
     let JWS_DATA = loadCache(SHEET_SOURCES.JWS.cacheKey) || DEFAULT_JWS;
     let THEMES = loadCache(SHEET_SOURCES.CS.cacheKey) || DEFAULT_THEMES;
-    let SHEET_TOPICS_EN = loadCache("vocabu_topics_en_v1") || [];
-    let SHEET_TOPICS_ES = loadCache("vocabu_topics_es_v1") || [];
+    let THEME_ROWS = loadCache(SHEET_SOURCES.THEMES.cacheKey) || DEFAULT_THEME_ROWS;
 
     let state = {
       lang: "en",
@@ -736,21 +759,27 @@
       return items;
     }
 
-    function rowsToTopicNames(rows) {
-      if (!Array.isArray(rows) || !rows.length) return [];
-      const names = [];
-      const seen = new Set();
+    // Parst "Themen" (Spalte A = "Reihe X", Spalten B..E = Themen oder [leer])
+    // Komplett leere Zellen am Zeilenende werden entfernt; [leer] bleibt als leerer Slot erhalten.
+    function rowsToThemeGrid(rows) {
+      const result = [];
       for (let i = 0; i < rows.length; i++) {
-        const cell = String((rows[i] && rows[i][0]) || "").trim();
-        if (!cell) continue;
-        const low = cell.toLowerCase();
-        if (i === 0 && (low === "thema" || low === "topic" || low === "namen")) continue;
-        if (!seen.has(cell)) {
-          seen.add(cell);
-          names.push(cell);
+        const r = rows[i];
+        const firstCell = String((r && r[0]) || "").trim();
+        if (!firstCell || !/^reihe\b/i.test(firstCell)) continue;
+
+        const rawCells = r.slice(1, 5).map(c => String(c || "").trim());
+        while (rawCells.length > 0 && rawCells[rawCells.length - 1] === "") {
+          rawCells.pop();
         }
+        if (!rawCells.length) continue;
+
+        const slots = rawCells.map(cell =>
+          EMPTY_MARKERS.has(cell.toLowerCase()) ? "" : cell
+        );
+        result.push({ label: firstCell, slots });
       }
-      return names.slice(0, AB_ROW_SLOTS.reduce((a, b) => a + b, 0));
+      return result;
     }
 
     function rowsToThemes(rows) {
@@ -776,7 +805,6 @@
 
     function getSourceData() { return state.lang === "en" ? JWE_DATA : JWS_DATA; }
     function getDirection() { return state.lang === "en" ? state.dirEn : state.dirEs; }
-    function getActiveSheetTopics() { return state.lang === "en" ? SHEET_TOPICS_EN : SHEET_TOPICS_ES; }
 
     function loadProgress(lang) {
       const key = lang === "en" ? SHEET_SOURCES.JWE.storageKey : SHEET_SOURCES.JWS.storageKey;
@@ -828,20 +856,16 @@
       document.getElementById("cnt-topic-alle").textContent = byDate.length;
       document.getElementById("btn-topic-alle").classList.toggle("active", state.topic === "Alle");
 
-      const sheetTopics = getActiveSheetTopics();
-      let slotIndex = 0;
-
-      AB_ROW_SLOTS.forEach((buttonCount, rowOffset) => {
+      THEME_ROWS.forEach((rowDef, rowOffset) => {
         const rowEl = document.createElement("div");
         rowEl.className = "topic-row";
-        rowEl.dataset.row = String(rowOffset + 2);
+        rowEl.dataset.row = rowDef.label || String(rowOffset + 2);
 
-        for (let i = 0; i < buttonCount; i++) {
-          const topicName = sheetTopics[slotIndex] || "";
+        rowDef.slots.forEach((topicName, colIdx) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "topic-btn";
-          btn.dataset.slot = String(slotIndex + 1);
+          btn.dataset.slot = `${rowOffset + 2}-${colIdx + 1}`;
 
           if (topicName) {
             btn.dataset.topic = topicName;
@@ -861,8 +885,7 @@
           }
 
           rowEl.appendChild(btn);
-          slotIndex++;
-        }
+        });
 
         grid.appendChild(rowEl);
       });
@@ -990,15 +1013,14 @@
 
     async function syncSheets() {
       const fetchCsv = (url) => url
-        ? fetch(url).then(r => { if (!r.ok) throw new Error("HTTP"); return r.text(); })
+        ? fetch(url, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP"); return r.text(); })
         : Promise.reject(new Error("NO_URL"));
 
       const results = await Promise.allSettled([
         fetchCsv(SHEET_SOURCES.JWE.csvUrl),
         fetchCsv(SHEET_SOURCES.JWS.csvUrl),
         fetchCsv(SHEET_SOURCES.CS.csvUrl),
-        fetchCsv(SHEET_SOURCES.THEMES_EN_CSV),
-        fetchCsv(SHEET_SOURCES.THEMES_ES_CSV)
+        fetchCsv(SHEET_SOURCES.THEMES.csvUrl)
       ]);
 
       let updated = false;
@@ -1019,17 +1041,17 @@
         }
       }
       if (results[3].status === "fulfilled") {
-        const names = rowsToTopicNames(parseCSV(results[3].value));
-        if (names.length) { SHEET_TOPICS_EN = names; saveCache("vocabu_topics_en_v1", names); updated = true; }
-      }
-      if (results[4].status === "fulfilled") {
-        const names = rowsToTopicNames(parseCSV(results[4].value));
-        if (names.length) { SHEET_TOPICS_ES = names; saveCache("vocabu_topics_es_v1", names); updated = true; }
+        const parsedGrid = rowsToThemeGrid(parseCSV(results[3].value));
+        if (parsedGrid.length) {
+          THEME_ROWS = parsedGrid;
+          saveCache(SHEET_SOURCES.THEMES.cacheKey, THEME_ROWS);
+          updated = true;
+        }
       }
 
       rebuildDeck();
       renderAll();
-      showToast(`${updated ? "✓ Geladen" : "Offline-Cache"}: EN ${JWE_DATA.length} · ES ${JWS_DATA.length} · CS ${THEMES.length}`, 3000);
+      showToast(`${updated ? "✓ Geladen" : "Offline-Cache"}: EN ${JWE_DATA.length} · ES ${JWS_DATA.length} · Reihen ${THEME_ROWS.length}`, 3000);
     }
 
     document.getElementById("ues-en").onclick = () => {
@@ -1120,4 +1142,3 @@
   </script>
 </body>
 </html>
-```[cite: 8, 11, 15]
