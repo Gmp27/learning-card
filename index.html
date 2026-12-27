@@ -7,10 +7,6 @@
   <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0D2C8E" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon-512.png" />
   <title>VOCABU — Englisch &amp; Spanisch</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,21 +14,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* Fallback-Farbset: C14 Royal Sapphire (weitere Sets kommen aus Sheets CS) */
+    /* Minimaler Fallback: C14 Royal Sapphire */
     :root,
     [data-theme="c14-royal-sapphire"] {
       --hg-bg: #0D2C8E;
+      --bhg: #1746A2;
       --panel-bg: #1746A2;
       --btn-bg: #3B82F6;
       --btn-active-bg: #7DB2FF;
       --btn-active-text: #0D2C8E;
       --border-col: #7DB2FF;
-      --ls-surface: #DCEBFF;
-      --bti: #DCEBFF;
-      --bti-text: #0D2C8E;
+      --bti: #3B82F6;
+      --bti-text: #E6F0FF;
       --bta: #7DB2FF;
       --bta-text: #0D2C8E;
-      --ls-badge-bg: #E6F0FF;
       --text-light: #E6F0FF;
       --card-bg: #E6F0FF;
       --card-text: #0D2C8E;
@@ -82,7 +77,7 @@
       flex-shrink: 0;
     }
 
-    /* Üs */
+    /* SA / Üs */
     #ues {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -107,10 +102,8 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
     }
 
-    .ues-side:active { transform: scale(0.985); }
     .ues-side.active {
       background-color: var(--btn-active-bg);
       color: var(--btn-active-text);
@@ -127,7 +120,7 @@
       box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
     }
 
-    /* Ab (ohne Farbset-Dropdown; nur 🎨-Button) */
+    /* TA / Ab (kein Farbset-Dropdown; nur 🎨-Button) */
     #ab {
       display: flex;
       flex-direction: column;
@@ -178,12 +171,6 @@
       cursor: pointer;
       font-weight: 700;
       white-space: nowrap;
-    }
-
-    .theme-icon-btn:active,
-    .device-toggle-btn:active {
-      background-color: var(--btn-active-bg);
-      color: var(--btn-active-text);
     }
 
     .dropdown-menu {
@@ -259,6 +246,11 @@
       overflow: hidden;
     }
 
+    .topic-btn.empty-slot {
+      cursor: default;
+      pointer-events: none;
+    }
+
     .topic-btn.active {
       background-color: var(--btn-active-bg);
       color: var(--btn-active-text);
@@ -266,23 +258,23 @@
       font-weight: 700;
     }
 
-    .topic-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .topic-label { overflow: hidden; text-overflow: clip; white-space: nowrap; }
 
     .topic-badge {
-      background-color: transparent;
-      color: inherit;
+      background: transparent;
+      color: #D1D5DB;
       border: none;
-      border-radius: 4px;
       padding: 0 2px;
       font-weight: 700;
       line-height: 1.15;
       flex-shrink: 0;
-      opacity: 0.9;
+      font-variant-numeric: tabular-nums;
     }
+    .topic-btn.active .topic-badge { color: #374151; }
 
-    /* LS */
+    /* LS / LSH = BHG */
     #ls {
-      background-color: var(--ls-surface);
+      background-color: var(--bhg);
       border: 1px solid var(--border-col);
       border-radius: 5px;
       padding: 3px 4px;
@@ -311,18 +303,18 @@
     .ls-btn.active {
       background-color: var(--bta);
       color: var(--bta-text);
-      border-color: var(--bta-text);
+      border-color: var(--text-light);
       box-shadow: inset 0 0 0 1px var(--bta-text);
     }
 
     .ls-badge {
-      background-color: transparent;
+      background: transparent;
       color: inherit;
       border: none;
-      border-radius: 4px;
       padding: 0 2px;
       font-weight: 700;
       line-height: 1.15;
+      font-variant-numeric: tabular-nums;
     }
 
     #btn-reset { flex: 0 0 auto; padding: 0 8px; }
@@ -422,7 +414,7 @@
     }
     .card-main-word { font-size: 24px; font-weight: 600; line-height: 1.3; word-break: break-word; }
 
-    /* Ub */
+    /* UB */
     #ub {
       display: grid;
       grid-template-columns: auto 1fr auto;
@@ -511,9 +503,9 @@
     html[data-device="s20fe"] .topic-btn,
     html[data-device="s20fe"] .ab-select-btn,
     html[data-device="s20fe"] .theme-icon-btn,
-    html[data-device="s20fe"] .device-toggle-btn { height: 30px; font-size: 9.5px; }
-    html[data-device="s20fe"] .topic-badge { font-size: 8.5px; }
-    html[data-device="s20fe"] .ls-btn { height: 32px; font-size: 9.5px; }
+    html[data-device="s20fe"] .device-toggle-btn { height: 22px; font-size: 8.4px; }
+    html[data-device="s20fe"] .topic-badge { font-size: 7.8px; }
+    html[data-device="s20fe"] .ls-btn { height: 30px; font-size: 9.5px; }
     html[data-device="s20fe"] .ls-badge { font-size: 8.5px; }
     html[data-device="s20fe"] .ub-side-btn { height: 74px; font-size: 10.5px; }
     html[data-device="s20fe"] .ub-shuffle-btn { height: 30px; font-size: 9.5px; }
@@ -527,8 +519,8 @@
     html[data-device="pixel"] .topic-btn,
     html[data-device="pixel"] .ab-select-btn,
     html[data-device="pixel"] .theme-icon-btn,
-    html[data-device="pixel"] .device-toggle-btn { height: 22px; font-size: 7.9px; padding: 0 3px; }
-    html[data-device="pixel"] .topic-badge { font-size: 7.2px; padding: 0 2px; }
+    html[data-device="pixel"] .device-toggle-btn { height: 20px; font-size: 7.6px; padding: 0 3px; }
+    html[data-device="pixel"] .topic-badge { font-size: 7px; padding: 0 1.5px; }
     html[data-device="pixel"] .ls-btn { height: 24px; font-size: 8.2px; }
     html[data-device="pixel"] .ls-badge { font-size: 7.4px; }
     html[data-device="pixel"] .card-footer { font-size: 9.5px; }
@@ -565,7 +557,7 @@
     <section id="ab" class="panel">
       <div class="ab-top-row">
         <button id="btn-topic-alle" type="button" class="topic-btn active">
-          <span class="topic-label">Alle Vokabeln</span>
+          <span class="topic-label">Alle</span>
           <span id="cnt-topic-alle" class="topic-badge">0</span>
         </button>
 
@@ -646,14 +638,16 @@
   <div id="toast"></div>
 
   <script>
-    const APP_VERSION = "2026-12-27-3";
+    const APP_VERSION = "2026-12-27-6";
     const CS_RANGE = "A5:G20";
+    const TOPIC_GRID_ROWS = 6;
+    const TOPIC_GRID_COLS = 2;
 
     (async function checkDisplayCache() {
       const savedVer = localStorage.getItem("vocabu_app_version");
       if (savedVer === APP_VERSION) return;
-
       localStorage.removeItem("vocabu_cache_cs_v1");
+      localStorage.removeItem("vocabu_cache_th_v1");
       if ("caches" in window) {
         try {
           const keys = await caches.keys();
@@ -682,30 +676,45 @@
         storageKey: "vamos_6d_theme",
         cacheKey: "vocabu_cache_cs_v1",
         csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3RVcnG1rkvpBK2fpaStdsGt54WIAXjStiT8e0KxDfV_amfxyHODxgP-rsrJcV3RpiLowdHmAIQj_/pub?gid=0&single=true&output=csv"
+      },
+      TH: {
+        label: "Themen",
+        cacheKey: "vocabu_cache_th_v1",
+        csvUrl: ""
       }
     };
 
-    const TOPIC_ROWS = [
-      ["Nomen", "Menschen", "Orte", "Natur"],
-      ["Dinge", "Schule", "Verben", "Adjektive"],
-      ["Zahlen & Zeiten", "Satzbausteine", "Sätze & Phrasen"],
-      ["Simple Past"]
-    ];
-
-    /* Minimaler Fallback: 1 Theme + je 1 Vokabel */
     const DEFAULT_THEMES = [
-      { name: "c14-royal-sapphire", label: "C14 Royal Sapphire", vars: null }
+      {
+        name: "c14-royal-sapphire",
+        label: "C14 – Royal Sapphire",
+        vars: {
+          "--hg-bg": "#0D2C8E",
+          "--bhg": "#1746A2",
+          "--panel-bg": "#1746A2",
+          "--btn-bg": "#3B82F6",
+          "--btn-active-bg": "#7DB2FF",
+          "--btn-active-text": "#0D2C8E",
+          "--border-col": "#7DB2FF",
+          "--bti": "#3B82F6",
+          "--bti-text": "#E6F0FF",
+          "--bta": "#7DB2FF",
+          "--bta-text": "#0D2C8E",
+          "--card-bg": "#E6F0FF"
+        }
+      }
     ];
     const DEFAULT_JWE = [
-      { id: "e1", topic: "Nomen", foreign: "conversation", de: "das Gespräch, die Unterhaltung", date: "09.12.2026" }
+      { id: "e1", topic: "", foreign: "conversation", de: "das Gespräch, die Unterhaltung", date: "09.12.2026" }
     ];
     const DEFAULT_JWS = [
-      { id: "s1", topic: "Sätze & Phrasen", foreign: "¿Cómo estás?", de: "Wie geht es dir?", date: "01.12.2026" }
+      { id: "s1", topic: "", foreign: "¿Cómo estás?", de: "Wie geht es dir?", date: "01.12.2026" }
     ];
 
     let JWE_DATA = loadCache(SHEET_SOURCES.JWE.cacheKey) || DEFAULT_JWE;
     let JWS_DATA = loadCache(SHEET_SOURCES.JWS.cacheKey) || DEFAULT_JWS;
     let THEMES = loadCache(SHEET_SOURCES.CS.cacheKey) || DEFAULT_THEMES;
+    let TOPIC_SLOTS = loadCache(SHEET_SOURCES.TH.cacheKey) || [];
 
     let state = {
       lang: "en",
@@ -759,13 +768,6 @@
       return rows;
     }
 
-    function normalizeTopic(t) {
-      const low = (t || "").toLowerCase();
-      if (low.includes("adjektiv") || low.includes("farbe")) return "Adjektive";
-      if (low.includes("saetze")) return "Sätze & Phrasen";
-      return (t || "Nomen").trim();
-    }
-
     function rowsToVocab(rows, prefix) {
       const nonEmpty = rows.filter(r => r.some(cell => cell !== ""));
       if (nonEmpty.length < 2) return [];
@@ -788,7 +790,7 @@
         if (!foreign && !de) continue;
         items.push({
           id: (r[idxId] || `${prefix}${i}`).trim(),
-          topic: normalizeTopic(r[idxTopic]),
+          topic: (r[idxTopic] || "").trim(),
           foreign,
           de,
           date: (r[idxDate] || "").trim()
@@ -797,32 +799,71 @@
       return items;
     }
 
-    /* Prüft beim Start gezielt den Bereich A5:G20 (Zeilen 5-20, Spalten A-G) */
+    function rowsToTopicSlots(rows) {
+      const nonEmpty = rows.filter(r => r.some(cell => (cell || "").trim() !== ""));
+      if (nonEmpty.length < 2) return [];
+      const firstCell = (nonEmpty[0][0] || "").trim().toLowerCase();
+      const dataRows = (firstCell === "thema" || firstCell === "topic") ? nonEmpty.slice(1) : nonEmpty;
+      return dataRows.map(r => (r[0] || "").trim()).filter(Boolean);
+    }
+
+    function isHexColor(v) {
+      return /^#[0-9a-fA-F]{6}$/.test((v || "").trim());
+    }
+
+    function contrastColor(hex) {
+      const clean = hex.replace("#", "");
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return lum > 0.58 ? "#0D2C8E" : "#E6F0FF";
+    }
+
     function parseThemeRowsFromRangeA5G20(rows) {
-      const header = (rows[0] || []).map(h => (h || "").trim());
       const sliceRows = rows.slice(4, 20).map(r => (r || []).slice(0, 7));
       const themes = [];
 
       sliceRows.forEach((r, idx) => {
-        const label = (r[1] || r[0] || "").trim();
-        if (!label) return;
+        const num = (r[0] || "").trim();
+        const name = (r[1] || "").trim();
+        const sh = (r[2] || "").trim();
+        const bhg = (r[3] || "").trim();
+        const bti = (r[4] || "").trim();
+        const bta = (r[5] || "").trim();
+        const hgk = (r[6] || "").trim();
+
+        if (!num && !name) return;
+        if (![sh, bhg, bti, bta, hgk].some(isHexColor)) return;
+
         const vars = {};
-        for (let c = 0; c < r.length; c++) {
-          const key = (header[c] || "").toUpperCase();
-          const val = (r[c] || "").trim();
-          if (!val) continue;
-          if (key === "BHG" || key === "BGH") vars["--ls-surface"] = val;
-          else if (key === "BTI") vars["--bti"] = val;
-          else if (key === "BTA") vars["--bta"] = val;
-          else if (header[c] && header[c].startsWith("--")) vars[header[c]] = val;
+        if (isHexColor(sh)) { vars["--hg-bg"] = sh; vars["--ub-dark"] = sh; }
+        if (isHexColor(bhg)) { vars["--bhg"] = bhg; vars["--panel-bg"] = bhg; }
+        if (isHexColor(bti)) {
+          vars["--bti"] = bti;
+          vars["--btn-bg"] = bti;
+          vars["--bti-text"] = contrastColor(bti);
+          vars["--ub-mid"] = bti;
         }
-        if (Object.keys(vars).length > 0) {
-          themes.push({
-            name: `${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${idx}`,
-            label,
-            vars
-          });
+        if (isHexColor(bta)) {
+          vars["--bta"] = bta;
+          vars["--btn-active-bg"] = bta;
+          vars["--bta-text"] = contrastColor(bta);
+          vars["--btn-active-text"] = contrastColor(bta);
+          vars["--border-col"] = bta;
+          vars["--ub-soft"] = bta;
         }
+        if (isHexColor(hgk)) {
+          vars["--card-bg"] = hgk;
+          vars["--icon-badge-bg"] = hgk;
+        }
+
+        const label = [num, name].filter(Boolean).join(" – ");
+        themes.push({
+          name: `${(num || name).toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${idx}`,
+          label,
+          vars
+        });
       });
       return themes;
     }
@@ -846,36 +887,48 @@
       t._timer = setTimeout(() => { t.style.display = "none"; }, duration);
     }
 
-    async function syncSheets() {
-      const results = await Promise.allSettled([
-        fetch(SHEET_SOURCES.JWE.csvUrl).then(r => r.text()),
-        fetch(SHEET_SOURCES.JWS.csvUrl).then(r => r.text()),
-        fetch(SHEET_SOURCES.CS.csvUrl).then(r => r.text())
-      ]);
+    function countTopics() {
+      return new Set(TOPIC_SLOTS.filter(Boolean)).size;
+    }
 
-      let updated = false;
+    async function syncSheets() {
+      const fetches = [
+        fetch(SHEET_SOURCES.JWE.csvUrl, { cache: "no-store" }).then(r => r.text()),
+        fetch(SHEET_SOURCES.JWS.csvUrl, { cache: "no-store" }).then(r => r.text()),
+        fetch(SHEET_SOURCES.CS.csvUrl, { cache: "no-store" }).then(r => r.text()),
+        SHEET_SOURCES.TH.csvUrl
+          ? fetch(SHEET_SOURCES.TH.csvUrl, { cache: "no-store" }).then(r => r.text())
+          : Promise.reject(new Error("no TH url"))
+      ];
+      const results = await Promise.allSettled(fetches);
+
       if (results[0].status === "fulfilled") {
         const parsed = rowsToVocab(parseCSV(results[0].value), "e");
-        if (parsed.length > 0) { JWE_DATA = parsed; saveCache(SHEET_SOURCES.JWE.cacheKey, parsed); updated = true; }
+        if (parsed.length > 0) { JWE_DATA = parsed; saveCache(SHEET_SOURCES.JWE.cacheKey, parsed); }
       }
       if (results[1].status === "fulfilled") {
         const parsed = rowsToVocab(parseCSV(results[1].value), "s");
-        if (parsed.length > 0) { JWS_DATA = parsed; saveCache(SHEET_SOURCES.JWS.cacheKey, parsed); updated = true; }
+        if (parsed.length > 0) { JWS_DATA = parsed; saveCache(SHEET_SOURCES.JWS.cacheKey, parsed); }
       }
       if (results[2].status === "fulfilled") {
         const parsedThemes = parseThemeRowsFromRangeA5G20(parseCSV(results[2].value));
         if (parsedThemes.length > 0) {
-          THEMES = [DEFAULT_THEMES[0], ...parsedThemes.filter(t => t.label !== DEFAULT_THEMES[0].label)];
+          THEMES = parsedThemes;
           saveCache(SHEET_SOURCES.CS.cacheKey, THEMES);
-          updated = true;
+          applyTheme(state.themeIdx);
+        }
+      }
+      if (results[3].status === "fulfilled") {
+        const parsedSlots = rowsToTopicSlots(parseCSV(results[3].value));
+        if (parsedSlots.length > 0) {
+          TOPIC_SLOTS = parsedSlots;
+          saveCache(SHEET_SOURCES.TH.cacheKey, TOPIC_SLOTS);
         }
       }
 
       rebuildDeck();
       renderAll();
-
-      const prefix = updated ? "✓ Geladen" : "Fallback/Cache";
-      showToast(`${prefix} (${CS_RANGE}): EN ${JWE_DATA.length} · ES ${JWS_DATA.length} · CS ${THEMES.length}`, 3200);
+      showToast(`En ${JWE_DATA.length}, Es ${JWS_DATA.length}, CS ${THEMES.length}, TH:${countTopics()}`, 3200);
     }
 
     function loadProgress(lang) {
@@ -893,7 +946,7 @@
 
     function applyTheme(idx) {
       if (!THEMES.length) return;
-      state.themeIdx = idx % THEMES.length;
+      state.themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
       const th = THEMES[state.themeIdx];
       document.documentElement.setAttribute("data-theme", th.name || "c14-royal-sapphire");
       document.documentElement.removeAttribute("style");
@@ -925,26 +978,34 @@
       grid.innerHTML = "";
       const byDate = getFilteredByDate(getSourceData());
       const counts = {};
-      byDate.forEach(item => { counts[item.topic] = (counts[item.topic] || 0) + 1; });
+      byDate.forEach(item => { if (item.topic) counts[item.topic] = (counts[item.topic] || 0) + 1; });
 
       document.getElementById("cnt-topic-alle").textContent = byDate.length;
       document.getElementById("btn-topic-alle").classList.toggle("active", state.topic === "Alle");
 
-      TOPIC_ROWS.forEach(row => {
-        const visible = row.filter(t => !(state.lang === "es" && t === "Simple Past"));
-        if (!visible.length) return;
+      const totalSlots = Math.max(TOPIC_GRID_ROWS * TOPIC_GRID_COLS, TOPIC_SLOTS.length);
+      for (let r = 0; r < TOPIC_GRID_ROWS; r++) {
         const rowEl = document.createElement("div");
         rowEl.className = "topic-row";
-        visible.forEach(t => {
+        for (let c = 0; c < TOPIC_GRID_COLS; c++) {
+          const i = r * TOPIC_GRID_COLS + c;
+          const t = i < totalSlots ? (TOPIC_SLOTS[i] || "") : "";
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "topic-btn" + (state.topic === t ? " active" : "");
-          btn.innerHTML = `<span class="topic-label">${t}</span><span class="topic-badge">${counts[t] || 0}</span>`;
-          btn.onclick = () => { state.topic = t; state.index = 0; rebuildDeck(); renderAll(); };
+          if (!t) {
+            btn.className = "topic-btn empty-slot";
+            btn.disabled = true;
+            btn.setAttribute("aria-hidden", "true");
+            btn.innerHTML = "&nbsp;";
+          } else {
+            btn.className = "topic-btn" + (state.topic === t ? " active" : "");
+            btn.innerHTML = `<span class="topic-label">${t}</span><span class="topic-badge">${counts[t] || 0}</span>`;
+            btn.onclick = () => { state.topic = t; state.index = 0; rebuildDeck(); renderAll(); };
+          }
           rowEl.appendChild(btn);
-        });
+        }
         grid.appendChild(rowEl);
-      });
+      }
     }
 
     function renderDates() {
@@ -1010,7 +1071,7 @@
       const card = state.deck[state.index];
       const isF2D = getDirection() === "F2D";
       const showForeign = isF2D ? !state.flipped : state.flipped;
-      topicEl.textContent = card.topic;
+      topicEl.textContent = card.topic || state.topic;
       tagEl.textContent = showForeign ? (state.lang === "en" ? "ENGLISCH" : "SPANISCH") : "DEUTSCH";
       wordEl.textContent = showForeign ? card.foreign : card.de;
       cntEl.textContent = `Karte ${state.index + 1} von ${state.deck.length}`;
@@ -1086,7 +1147,7 @@
     });
     document.getElementById("theme-icon").onclick = () => {
       if (THEMES.length <= 1) {
-        showToast("Nur Fallback aktiv (C14 Royal Sapphire)", 1600);
+        showToast(`🎨 ${THEMES[0].label} (Fallback)`, 1600);
         return;
       }
       applyTheme(state.themeIdx + 1);
@@ -1155,7 +1216,7 @@
 
     applyDeviceProfile(detectInitialDevice());
     const savedTheme = parseInt(localStorage.getItem(SHEET_SOURCES.CS.storageKey) || "0", 10);
-    if (!Number.isNaN(savedTheme) && savedTheme < THEMES.length) applyTheme(savedTheme);
+    applyTheme(Number.isNaN(savedTheme) ? 0 : savedTheme);
     rebuildDeck();
     renderAll();
     syncSheets();
