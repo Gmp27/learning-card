@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="modern-anthrazit" data-device="px">
+<html lang="de" data-theme="modern-anthrazit">
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
@@ -44,6 +44,7 @@
       --ub-soft: var(--btn-active-bg);
       --icon-badge-bg: #E5E7EB;
       --icon-badge-fg: #111827;
+      --topic-btn-h: 22px;
     }
 
     * {
@@ -139,7 +140,7 @@
 
     .ab-top-row {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) 38px 34px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.25fr) 26px 26px 32px;
       gap: 3px;
       width: 100%;
       align-items: stretch;
@@ -154,7 +155,7 @@
 
     .topic-btn,
     .ab-select-btn,
-    .device-icon-btn,
+    .height-step-btn,
     .theme-icon-btn {
       height: 22px;
       min-height: 22px;
@@ -176,11 +177,16 @@
     }
 
     .ab-select-btn { width: 100%; }
-    .device-icon-btn { width: 100%; padding: 0; font-size: 8px; font-weight: 700; }
-    .device-icon-btn.is-s20 {
-      background-color: var(--btn-active-bg);
-      color: var(--btn-active-text);
-      border-color: var(--text-light);
+    .height-step-btn {
+      width: 100%;
+      padding: 0;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .height-step-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
     }
     .theme-icon-btn { width: 100%; padding: 0; font-size: 12px; }
 
@@ -275,9 +281,16 @@
 
     .topic-row .topic-btn {
       flex: 1 1 0;
-      height: 20px;
-      min-height: 20px;
-      max-height: 20px;
+      height: var(--topic-btn-h, 22px);
+      min-height: var(--topic-btn-h, 22px);
+      max-height: var(--topic-btn-h, 22px);
+      padding: 0 3px;
+      overflow: hidden;
+    }
+    .topic-row .topic-label {
+      overflow: visible;
+      text-overflow: clip;
+      white-space: nowrap;
     }
 
     /* #ls — gleiche Hintergrundfarbe wie #ues, #ab und #ub */
@@ -533,11 +546,6 @@
       border-color: var(--border-col);
     }
 
-    /* Geräte-Umschalter S20 */
-    html[data-device="s20"] #ues .ues-side { height: 38px; }
-    html[data-device="s20"] #ls .ls-btn { height: 32px; }
-    html[data-device="s20"] #ub .ub-side-btn { height: 74px; }
-
     #toast {
       position: fixed;
       top: 8px;
@@ -597,7 +605,8 @@
           <div id="date-menu" class="dropdown-menu" role="listbox"></div>
         </div>
 
-        <button id="btn-device-mode" type="button" class="device-icon-btn" title="Geräteprofil wechseln (PX / S20)" aria-label="Geräteprofil wechseln">PX</button>
+        <button id="btn-h-minus" type="button" class="height-step-btn" title="Themen-Buttons niedriger" aria-label="Themen-Buttons niedriger">−</button>
+        <button id="btn-h-plus" type="button" class="height-step-btn" title="Themen-Buttons höher" aria-label="Themen-Buttons höher">+</button>
         <button id="theme-icon" type="button" class="theme-icon-btn" title="Farbset wechseln" aria-label="Farbset wechseln">🎨</button>
       </div>
 
@@ -668,7 +677,11 @@
   <div id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const DEVICE_STORAGE_KEY = "vocabu_device_mode";
+    const TOPIC_HEIGHT_STORAGE_KEY = "vocabu_topic_btn_height_v1";
+    const TOPIC_H_MIN = 18;
+    const TOPIC_H_MAX = 44;
+    const TOPIC_H_STEP = 2;
+    const TOPIC_H_DEFAULT = 22;
 
     const SHEET_SOURCES = {
       JWS: {
@@ -734,7 +747,7 @@
       index: 0,
       flipped: false,
       themeIdx: 0,
-      device: "px",
+      topicBtnHeight: TOPIC_H_DEFAULT,
       resetConfirm: false,
       resetTimer: null
     };
@@ -758,16 +771,44 @@
       t._timer = setTimeout(() => { t.style.display = "none"; }, duration);
     }
 
-    function applyDeviceMode(mode) {
-      const normalized = mode === "s20" ? "s20" : "px";
-      state.device = normalized;
-      document.documentElement.setAttribute("data-device", normalized);
-      const btn = document.getElementById("btn-device-mode");
-      if (btn) {
-        btn.textContent = normalized === "s20" ? "S20" : "PX";
-        btn.classList.toggle("is-s20", normalized === "s20");
-      }
-      try { localStorage.setItem(DEVICE_STORAGE_KEY, normalized); } catch {}
+    function clampTopicHeight(val) {
+      const n = parseInt(val, 10);
+      if (Number.isNaN(n)) return TOPIC_H_DEFAULT;
+      return Math.max(TOPIC_H_MIN, Math.min(TOPIC_H_MAX, n));
+    }
+
+    function applyTopicButtonHeight(val, showFeedback = false) {
+      const h = clampTopicHeight(val);
+      state.topicBtnHeight = h;
+      document.documentElement.style.setProperty("--topic-btn-h", `${h}px`);
+      const minusBtn = document.getElementById("btn-h-minus");
+      const plusBtn = document.getElementById("btn-h-plus");
+      if (minusBtn) minusBtn.disabled = h <= TOPIC_H_MIN;
+      if (plusBtn) plusBtn.disabled = h >= TOPIC_H_MAX;
+      try { localStorage.setItem(TOPIC_HEIGHT_STORAGE_KEY, String(h)); } catch {}
+      fitTopicFonts();
+      if (showFeedback) showToast(`Button-Höhe: ${h}px`, 1200);
+    }
+
+    function fitTopicFonts() {
+      const btns = document.querySelectorAll("#topics-grid .topic-btn:not(.empty-slot)");
+      if (!btns.length) return;
+      const maxByHeight = Math.max(7.5, Math.min(13, state.topicBtnHeight * 0.44));
+      btns.forEach(btn => {
+        const badge = btn.querySelector(".topic-badge");
+        let best = 7.0;
+        const step = 0.25;
+        for (let fs = maxByHeight; fs >= 7.0; fs -= step) {
+          btn.style.fontSize = `${fs}px`;
+          if (badge) badge.style.fontSize = `${Math.max(6.5, fs * 0.88)}px`;
+          if (btn.scrollWidth <= btn.clientWidth + 0.5 && btn.scrollHeight <= btn.clientHeight + 0.5) {
+            best = fs;
+            break;
+          }
+        }
+        btn.style.fontSize = `${best}px`;
+        if (badge) badge.style.fontSize = `${Math.max(6.5, best * 0.88)}px`;
+      });
     }
 
     function parseCSV(text) {
@@ -920,6 +961,7 @@
       const metaTheme = document.getElementById("meta-theme-color");
       const hgBg = (th.vars && th.vars["--hg-bg"]) || getComputedStyle(document.documentElement).getPropertyValue("--hg-bg").trim();
       if (metaTheme && hgBg) metaTheme.setAttribute("content", hgBg);
+      document.documentElement.style.setProperty("--topic-btn-h", `${state.topicBtnHeight}px`);
       localStorage.setItem(SHEET_SOURCES.CS.storageKey, String(state.themeIdx));
     }
 
@@ -994,6 +1036,7 @@
 
         grid.appendChild(rowEl);
       });
+      requestAnimationFrame(fitTopicFonts);
     }
 
     function renderDates() {
@@ -1176,11 +1219,13 @@
       else state.lang = "en";
       state.topic = "Alle"; state.index = 0; rebuildDeck(); renderAll();
     };
-    document.getElementById("btn-device-mode").onclick = () => {
-      const next = state.device === "px" ? "s20" : "px";
-      applyDeviceMode(next);
-      showToast(next === "s20" ? "Profil: Samsung S20 FE" : "Profil: Pixel 10 Pro XL", 1500);
+    document.getElementById("btn-h-minus").onclick = () => {
+      applyTopicButtonHeight(state.topicBtnHeight - TOPIC_H_STEP, true);
     };
+    document.getElementById("btn-h-plus").onclick = () => {
+      applyTopicButtonHeight(state.topicBtnHeight + TOPIC_H_STEP, true);
+    };
+    window.addEventListener("resize", () => requestAnimationFrame(fitTopicFonts));
     document.getElementById("ues-es").onclick = () => {
       if (state.lang === "es") state.dirEs = state.dirEs === "F2D" ? "D2F" : "F2D";
       else state.lang = "es";
@@ -1259,10 +1304,10 @@
     document.getElementById("btn-again").onclick = () => rateCard("practice");
     document.getElementById("btn-known").onclick = () => rateCard("known");
 
-    const savedDevice = (() => {
-      try { return localStorage.getItem(DEVICE_STORAGE_KEY) || "px"; } catch { return "px"; }
+    const savedTopicHeight = (() => {
+      try { return localStorage.getItem(TOPIC_HEIGHT_STORAGE_KEY) || String(TOPIC_H_DEFAULT); } catch { return String(TOPIC_H_DEFAULT); }
     })();
-    applyDeviceMode(savedDevice);
+    applyTopicButtonHeight(savedTopicHeight, false);
 
     const savedTheme = parseInt(localStorage.getItem(SHEET_SOURCES.CS.storageKey) || "0", 10);
     if (!Number.isNaN(savedTheme) && savedTheme < THEMES.length) applyTheme(savedTheme);
@@ -1272,4 +1317,4 @@
   </script>
 </body>
 </html>
-```[cite: 14, 16]
+```[cite: 15]
