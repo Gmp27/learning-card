@@ -791,23 +791,37 @@
     }
 
     function fitTopicFonts() {
-      const btns = document.querySelectorAll("#topics-grid .topic-btn:not(.empty-slot)");
+      const btns = Array.from(document.querySelectorAll("#topics-grid .topic-btn:not(.empty-slot)"));
       if (!btns.length) return;
       const maxByHeight = Math.max(7.5, Math.min(13, state.topicBtnHeight * 0.44));
-      btns.forEach(btn => {
-        const badge = btn.querySelector(".topic-badge");
-        let best = 7.0;
-        const step = 0.25;
-        for (let fs = maxByHeight; fs >= 7.0; fs -= step) {
+      const step = 0.25;
+      let sharedSize = 7.0;
+
+      for (let fs = maxByHeight; fs >= 7.0; fs -= step) {
+        const badgeFs = Math.max(6.5, fs * 0.88);
+        let allFit = true;
+
+        for (const btn of btns) {
+          const badge = btn.querySelector(".topic-badge");
           btn.style.fontSize = `${fs}px`;
-          if (badge) badge.style.fontSize = `${Math.max(6.5, fs * 0.88)}px`;
-          if (btn.scrollWidth <= btn.clientWidth + 0.5 && btn.scrollHeight <= btn.clientHeight + 0.5) {
-            best = fs;
+          if (badge) badge.style.fontSize = `${badgeFs}px`;
+          if (btn.scrollWidth > btn.clientWidth + 0.5 || btn.scrollHeight > btn.clientHeight + 0.5) {
+            allFit = false;
             break;
           }
         }
-        btn.style.fontSize = `${best}px`;
-        if (badge) badge.style.fontSize = `${Math.max(6.5, best * 0.88)}px`;
+
+        if (allFit) {
+          sharedSize = fs;
+          break;
+        }
+      }
+
+      const sharedBadgeSize = Math.max(6.5, sharedSize * 0.88);
+      btns.forEach(btn => {
+        const badge = btn.querySelector(".topic-badge");
+        btn.style.fontSize = `${sharedSize}px`;
+        if (badge) badge.style.fontSize = `${sharedBadgeSize}px`;
       });
     }
 
@@ -1317,4 +1331,3 @@
   </script>
 </body>
 </html>
-```[cite: 15]
