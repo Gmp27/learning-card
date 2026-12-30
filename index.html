@@ -475,10 +475,19 @@
     #btn-prev { grid-column: 1; }
     #btn-next { grid-column: 3; }
 
-    .ub-shuffle-btn {
+    .ub-top-row {
       grid-column: 2;
       grid-row: 1;
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
       height: 26px;
+      min-width: 0;
+    }
+
+    .ub-shuffle-btn {
+      flex: 1 1 auto;
+      height: 100%;
       border-radius: 4px;
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
@@ -490,6 +499,72 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ub-search-btn {
+      flex: 0 0 32px;
+      height: 100%;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ub-search-btn.active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--text-light);
+    }
+
+    #search-bar {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-col);
+      border-radius: 5px;
+      padding: 4px 5px;
+      flex-shrink: 0;
+    }
+
+    #search-bar.open {
+      display: flex;
+    }
+
+    #search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 28px;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--card-bg);
+      color: var(--card-text);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 0 8px;
+      outline: none;
+    }
+
+    .search-action-btn {
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .ub-rate-row {
@@ -651,12 +726,21 @@
       </main>
     </div>
 
+    <div id="search-bar" role="search" aria-label="Vokabelsuche">
+      <input id="search-input" type="search" placeholder="Vokabel suchen (EN/ES/DE)…" autocomplete="off" />
+      <button id="btn-search-next" type="button" class="search-action-btn" title="Nächster Treffer">Weiter</button>
+      <button id="btn-search-close" type="button" class="search-action-btn" title="Suche schließen">✕</button>
+    </div>
+
     <footer id="ub" class="panel">
       <button id="btn-prev" type="button" class="ub-side-btn">
         <span class="ub-arrow" aria-hidden="true">←</span>
         <span>Zurück</span>
       </button>
-      <button id="btn-shuffle" type="button" class="ub-shuffle-btn">Karten mischen</button>
+      <div class="ub-top-row">
+        <button id="btn-shuffle" type="button" class="ub-shuffle-btn">Karten mischen</button>
+        <button id="btn-search" type="button" class="ub-search-btn" title="Vokabel suchen" aria-label="Vokabel suchen" aria-expanded="false">🔍</button>
+      </div>
       <div class="ub-rate-row">
         <button id="btn-again" type="button" class="ub-rate-btn">
           <span class="ub-rate-icon" aria-hidden="true">↻</span>
@@ -749,7 +833,11 @@
       themeIdx: 0,
       topicBtnHeight: TOPIC_H_DEFAULT,
       resetConfirm: false,
-      resetTimer: null
+      resetTimer: null,
+      searchOpen: false,
+      searchQuery: "",
+      searchMatches: [],
+      searchMatchIdx: 0
     };
 
     function loadCache(key) {
@@ -1317,6 +1405,93 @@
     };
     document.getElementById("btn-again").onclick = () => rateCard("practice");
     document.getElementById("btn-known").onclick = () => rateCard("known");
+
+    function openSearchBar() {
+      const bar = document.getElementById("search-bar");
+      const btn = document.getElementById("btn-search");
+      const input = document.getElementById("search-input");
+      state.searchOpen = true;
+      bar.classList.add("open");
+      btn.classList.add("active");
+      btn.setAttribute("aria-expanded", "true");
+      setTimeout(() => { input.focus(); input.select(); }, 10);
+    }
+
+    function closeSearchBar() {
+      const bar = document.getElementById("search-bar");
+      const btn = document.getElementById("btn-search");
+      state.searchOpen = false;
+      bar.classList.remove("open");
+      btn.classList.remove("active");
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    function jumpToMatchedCard(card, matchPos, totalMatches) {
+      const prog = loadProgress(state.lang);
+      const cardStatus = prog[card.id] || "unsolved";
+
+      state.date = "ALL";
+      state.topic = card.topic || "Alle";
+      state.statusFilter = cardStatus;
+      state.flipped = false;
+
+      rebuildDeck();
+      const idxInDeck = state.deck.findIndex(item => item.id === card.id);
+      state.index = idxInDeck >= 0 ? idxInDeck : 0;
+
+      renderAll();
+      const suffix = totalMatches > 1 ? ` (${matchPos + 1}/${totalMatches})` : "";
+      showToast(`Gefunden: ${card.topic}${suffix}`, 2000);
+    }
+
+    function runVocabSearch(cycleNext = false) {
+      const input = document.getElementById("search-input");
+      const q = (input.value || "").trim().toLowerCase();
+      if (!q) {
+        showToast("Bitte ein Wort eingeben", 1400);
+        return;
+      }
+
+      const data = getSourceData();
+      const matches = data.filter(item =>
+        String(item.foreign || "").toLowerCase().includes(q) ||
+        String(item.de || "").toLowerCase().includes(q)
+      );
+
+      if (!matches.length) {
+        state.searchQuery = q;
+        state.searchMatches = [];
+        state.searchMatchIdx = 0;
+        showToast("Nicht im Wortschatz", 1800);
+        return;
+      }
+
+      if (state.searchQuery === q && state.searchMatches.length > 0 && cycleNext) {
+        state.searchMatchIdx = (state.searchMatchIdx + 1) % matches.length;
+      } else {
+        state.searchMatchIdx = 0;
+      }
+
+      state.searchQuery = q;
+      state.searchMatches = matches;
+      jumpToMatchedCard(matches[state.searchMatchIdx], state.searchMatchIdx, matches.length);
+    }
+
+    document.getElementById("btn-search").onclick = (e) => {
+      e.stopPropagation();
+      if (state.searchOpen) closeSearchBar();
+      else openSearchBar();
+    };
+    document.getElementById("btn-search-close").onclick = () => closeSearchBar();
+    document.getElementById("btn-search-next").onclick = () => runVocabSearch(true);
+    document.getElementById("search-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runVocabSearch(true);
+      } else if (e.key === "Escape") {
+        closeSearchBar();
+      }
+    });
 
     const savedTopicHeight = (() => {
       try { return localStorage.getItem(TOPIC_HEIGHT_STORAGE_KEY) || String(TOPIC_H_DEFAULT); } catch { return String(TOPIC_H_DEFAULT); }
