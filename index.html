@@ -506,6 +506,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      line-height: 1;
+    }
+    .ub-arrow {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     #btn-prev { grid-column: 1; }
     #btn-next { grid-column: 3; }
@@ -527,7 +537,7 @@
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
-      font-size: 9.5px;
+      font-size: 8.5px;
       font-weight: 600;
       padding: 0 6px;
       cursor: pointer;
@@ -572,7 +582,7 @@
       height: 38px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 700;
       line-height: 1.15;
       padding: 2px 4px;
@@ -700,7 +710,10 @@
     </div>
 
     <footer id="ub" class="panel">
-      <button id="btn-prev" type="button" class="ub-side-btn">← Zurück</button>
+      <button id="btn-prev" type="button" class="ub-side-btn">
+        <span class="ub-arrow" aria-hidden="true">←</span>
+        <span>Zurück</span>
+      </button>
       <div class="ub-top-row">
         <button id="btn-shuffle" type="button" class="ub-shuffle-btn">Karten mischen</button>
         <button id="btn-search" type="button" class="ub-search-btn" title="Vokabel suchen" aria-label="Vokabel suchen" aria-expanded="false">🔍</button>
@@ -715,14 +728,17 @@
           <span>Kann ich<br/>schon</span>
         </button>
       </div>
-      <button id="btn-next" type="button" class="ub-side-btn">Weiter →</button>
+      <button id="btn-next" type="button" class="ub-side-btn">
+        <span>Weiter</span>
+        <span class="ub-arrow" aria-hidden="true">→</span>
+      </button>
     </footer>
   </div>
 
   <div id="toast"></div>
 
   <script>
-    const APP_VERSION = "2027-01-01-v16";
+    const APP_VERSION = "2027-01-01-v18";
 
     (async function checkDisplayCache() {
       const savedVer = localStorage.getItem("vocabu_app_version");
@@ -766,7 +782,7 @@
     };
 
     const DEFAULT_THEMES = [
-      { name: "c14-royal-sapphire", label: "C14 Royal Sapphire", vars: null }
+      { name: "c14-royal-sapphire", label: "Royal Sapphire", vars: null }
     ];
     const DEFAULT_JWE = [
       { id: "e1", topic: "Nomen", foreign: "conversation", de: "das Gespräch, die Unterhaltung", date: "09.12.2026" }
@@ -927,10 +943,11 @@
         const hgk = (r[iHgK] || "").trim();
 
         if (!sh || !bhg || !bti || !bta || !hgk) continue;
-        const label = [num, name].filter(Boolean).join(" ") || `Set ${themes.length + 1}`;
+        const label = name || `Set ${themes.length + 1}`;
+        const slugSource = [num, name].filter(Boolean).join(" ") || label;
 
         themes.push({
-          name: label.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+          name: slugSource.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
           label,
           vars: {
             "--hg-bg": sh,
@@ -1318,7 +1335,10 @@
         return;
       }
       applyTheme(state.themeIdx + 1);
-      showToast(`🎨 ${THEMES[state.themeIdx].label} (${state.themeIdx + 1}/${THEMES.length})`, 1600);
+      const cleanName = String(THEMES[state.themeIdx].label || "")
+        .replace(/^C\d+\s+/i, "")
+        .trim();
+      showToast(`🎨 ${cleanName} ${state.themeIdx + 1}/${THEMES.length}`, 1600);
     };
     document.querySelectorAll("[data-status-filter]").forEach(btn => {
       btn.onclick = () => {
