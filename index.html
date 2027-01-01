@@ -51,7 +51,7 @@
     /* #ls */
     #ls { background: var(--ls-surface); border: 1px solid var(--border-col); border-radius: 5px; padding: 3px 4px; display: flex; gap: 3px; flex-shrink: 0; }
     .ls-btn { flex: 1 1 auto; height: 28px; font-size: 9px; background: var(--ls-btn-bg); color: var(--ls-text); font-weight: 700; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; }
-    .ls-btn.active { background: var(--ls-btn-active); border-color: var(--ls-text); box-shadow: inset 0 0 0 1px var(--ls-text); }
+    .ls-btn.active { background: var(--ls-btn-active); color: var(--btn-active-text); border-color: var(--ls-text); box-shadow: inset 0 0 0 1px var(--ls-text); }
     #btn-reset { flex: 0 0 auto; padding: 0 8px; }
     #btn-reset.confirm-reset { background: #DC2626; color: #fff; border-color: #991B1B; }
 
@@ -224,6 +224,8 @@
       document.documentElement.removeAttribute("style");
       document.documentElement.style.setProperty("--topic-h", state.topicH + "px");
       if (th.vars) Object.entries(th.vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme && th.vars && th.vars["--hg-bg"]) metaTheme.setAttribute("content", th.vars["--hg-bg"]);
       localStorage.setItem(SOURCES.CS.key, String(state.themeIdx));
     }
 
@@ -256,13 +258,35 @@
     }
 
     function rowsToThemes(rows) {
-      const keys = ["--hg-bg", "--panel-bg", "--btn-bg", "--btn-active-bg", "--ls-surface"];
       return rows.slice(4, 20).map((r, i) => {
         const label = (r[1] || r[0] || "").trim();
         if (!label) return null;
-        const vars = {};
-        keys.forEach((k, j) => { const v = (r[j + 2] || "").trim(); if (/^#[0-9a-f]{3,8}$/i.test(v)) vars[k] = v; });
-        return { name: label.toLowerCase().replace(/[^a-z0-9]+/g, "-") || `cs-${i + 1}`, label, vars: Object.keys(vars).length ? vars : null };
+        const c = [r[2], r[3], r[4], r[5], r[6]].map(v => (v || "").trim());
+        if (!c.every(v => /^#[0-9a-f]{3,8}$/i.test(v))) return null;
+        return {
+          name: label.toLowerCase().replace(/[^a-z0-9]+/g, "-") || `cs-${i + 1}`,
+          label,
+          vars: {
+            "--hg-bg":           c[0],
+            "--panel-bg":        c[1],
+            "--btn-bg":          c[2],
+            "--btn-active-bg":   c[3],
+            "--btn-active-text": c[0],
+            "--border-col":      c[3],
+            "--ls-surface":      c[1],
+            "--ls-btn-bg":       c[2],
+            "--ls-btn-active":   c[3],
+            "--ls-text":         c[4],
+            "--text-light":      c[4],
+            "--card-bg":         c[4],
+            "--card-text":       c[0],
+            "--card-muted":      c[1],
+            "--card-line":       c[2],
+            "--ub-dark":         c[0],
+            "--ub-mid":          c[2],
+            "--ub-soft":         c[3]
+          }
+        };
       }).filter(Boolean);
     }
 
