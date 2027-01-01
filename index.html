@@ -274,7 +274,7 @@
     }
 
     .topic-btn.empty-slot {
-      visibility: hidden;
+      cursor: default;
       pointer-events: none;
     }
 
@@ -718,7 +718,7 @@
   <div id="toast"></div>
 
   <script>
-    const APP_VERSION = "2027-01-01-v14";
+    const APP_VERSION = "2027-01-01-v15";
 
     (async function checkDisplayCache() {
       const savedVer = localStorage.getItem("vocabu_app_version");
@@ -939,7 +939,7 @@
     }
 
     function rowsToTopics(rows) {
-      return rows.slice(1, 7)
+      return rows.slice(1)
         .map(r => r.slice(1).filter(c => c !== "").map(c => c.trim()))
         .filter(r => r.length > 0);
     }
@@ -1061,9 +1061,6 @@
       $("btn-topic-alle").classList.toggle("active", state.topic === "Alle");
 
       TOPIC_ROWS.forEach(row => {
-        const hasVisible = row.some(t => t && t.toLowerCase() !== "[leer]" && (counts[t] || 0) > 0);
-        if (!hasVisible) return;
-
         const rowEl = document.createElement("div");
         rowEl.className = "topic-row";
         row.forEach(t => {
