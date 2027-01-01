@@ -1,169 +1,769 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="c14-royal-sapphire">
+<html lang="de" data-theme="c14-royal-sapphire" data-device="s20fe">
 <head>
+  <!-- =========================================================================
+       1. KOPFBEREICH (META-DATEN, CACHE-SCHUTZ, PWA, SCHRIFTART COMFORTAA)
+       ========================================================================= -->
   <meta charset="UTF-8" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0D2C8E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-512.png" />
-  <title>VOCABU</title>
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet" />
+  <title>VOCABU — Englisch &amp; Spanisch</title>
+
+  <!-- Google Font: Comfortaa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
-    :root {
-      --hg-bg: #0D2C8E; --panel-bg: #1746A2; --btn-bg: #3B82F6;
-      --btn-active-bg: #7DB2FF; --btn-active-text: #0D2C8E; --border-col: #7DB2FF;
-      --ls-surface: #DCEBFF; --ls-btn-bg: #DCEBFF; --ls-btn-active: #7DB2FF; --ls-text: #0D2C8E;
-      --text-light: #E6F0FF; --card-bg: #E6F0FF; --card-text: #0D2C8E; --card-muted: #1746A2;
-      --card-line: #93C5FD; --ub-dark: #0D2C8E; --ub-mid: #1E40AF; --ub-soft: #7DB2FF;
-      --topic-h: 26px;
+    /* =========================================================================
+       2. STANDARD-FARBSCHEMA (FALLBACK: C14 Royal Sapphire)
+       Wird automatisch überschrieben, sobald Color Sets (CS) aus Google Sheets
+       geladen und über den 🎨-Button durchgeschaltet werden.
+       ========================================================================= */
+    :root,
+    [data-theme="c14-royal-sapphire"] {
+      --hg-bg: #0D2C8E;
+      --panel-bg: #1746A2;
+      --btn-bg: #3B82F6;
+      --btn-active-bg: #7DB2FF;
+      --btn-active-text: #0D2C8E;
+      --border-col: #7DB2FF;
+      --ls-surface: #DCEBFF;
+      --ls-btn-bg: #DCEBFF;
+      --ls-btn-active: #7DB2FF;
+      --ls-text: #0D2C8E;
+      --ls-badge-bg: #E6F0FF;
+      --text-light: #E6F0FF;
+      --card-bg: #E6F0FF;
+      --card-text: #0D2C8E;
+      --card-muted: #1746A2;
+      --card-line: #93C5FD;
+      --ub-dark: #0D2C8E;
+      --ub-mid: #1E40AF;
+      --ub-soft: #7DB2FF;
+      --icon-badge-bg: #E6F0FF;
+      --icon-badge-fg: #0D2C8E;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Comfortaa", sans-serif; -webkit-tap-highlight-color: transparent; }
-    html, body { width: 100%; height: 100dvh; overflow: hidden; background: var(--hg-bg); color: var(--text-light); }
-    button { border: 1px solid var(--border-col); border-radius: 4px; background: var(--btn-bg); color: var(--text-light); font-weight: 600; cursor: pointer; }
-    button.active { background: var(--btn-active-bg); color: var(--btn-active-text); border-color: var(--text-light); font-weight: 700; }
 
-    #hg { width: 100%; height: 100dvh; max-width: 720px; margin: 0 auto; padding: 5px; display: flex; flex-direction: column; gap: 4px; }
-    .panel { background: var(--panel-bg); border: 1px solid var(--border-col); border-radius: 5px; padding: 4px; flex-shrink: 0; }
+    /* =========================================================================
+       3. GLOBALE BASIS & HAUPTCONTAINER (#hg)
+       Verriegelt die App auf exakt 100% Bildschirmhöhe (100dvh) ohne Scrollen.
+       ========================================================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Comfortaa", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    /* #ues */
-    #ues { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-    .ues-side { height: 34px; font-size: 10.5px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 8px; font-weight: 700; white-space: nowrap; }
-    .flag-svg { width: 20px; height: 13px; border-radius: 2px; flex-shrink: 0; }
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--hg-bg);
+      color: var(--text-light);
+    }
 
-    /* #ab */
-    #ab, .ab-topics-grid { display: flex; flex-direction: column; gap: 3px; }
-    .ab-top-row, .topic-row { display: flex; gap: 3px; width: 100%; }
-    .ab-top-row > .topic-btn { flex: 1.05 1 0; min-width: 0; height: 28px; font-size: 9px; }
-    .dropdown-wrap { position: relative; flex: 1.15 1 0; min-width: 0; display: flex; }
-    .ab-select-btn { width: 100%; height: 28px; font-size: 9px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; overflow: hidden; }
-    .ab-select-text, .topic-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .icon-btn { flex: 0 0 28px; height: 28px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
-    .topic-btn { flex: 1 1 0; min-width: 0; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; overflow: hidden; }
-    .topic-row .topic-btn { height: var(--topic-h); font-size: 8.8px; }
-    .topic-btn.empty-slot { opacity: 0.25; cursor: default; pointer-events: none; background: transparent; border-style: dashed; }
-    .topic-badge, .ls-badge { background: transparent; border: none; color: inherit; font-weight: 700; opacity: 0.9; flex-shrink: 0; font-size: 8px; }
-    .dropdown-menu { position: absolute; top: calc(100% + 2px); left: 0; min-width: 170px; max-height: 220px; overflow-y: auto; background: var(--panel-bg); border: 1px solid var(--border-col); border-radius: 4px; padding: 2px; z-index: 80; display: none; flex-direction: column; gap: 2px; box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+    #hg {
+      width: 100%;
+      height: 100dvh;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 5px;
+      background-color: var(--hg-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .panel {
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-col);
+      border-radius: 5px;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4. BEREICH #ues: KOPFZEILE (ENGLISCH / SPANISCH TOGGLE)
+       ========================================================================= */
+    #ues {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 4px;
+    }
+
+    .ues-side {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--text-light);
+      background-color: var(--btn-bg);
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+
+    .ues-side:active { transform: scale(0.985); }
+    .ues-side.active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--text-light);
+    }
+    .ues-side > * { pointer-events: none; }
+
+    .flag-svg {
+      width: 20px;
+      height: 13px;
+      border-radius: 2px;
+      display: block;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =========================================================================
+       5. BEREICH #ab: AUSWAHL- & FILTERBEREICH (TOP-ZEILE + THEMENZEILEN)
+       ========================================================================= */
+    #ab {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ab-top-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 3px;
+      width: 100%;
+    }
+
+    .ab-top-row > .topic-btn { flex: 1.05 1 0; min-width: 0; }
+    .dropdown-wrap { position: relative; display: inline-flex; flex: 1.15 1 0; min-width: 0; }
+
+    .ab-select-btn {
+      width: 100%;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      font-weight: 600;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .ab-select-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .theme-icon-btn,
+    .device-toggle-btn {
+      flex: 0 0 auto;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      padding: 0 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .theme-icon-btn:active,
+    .device-toggle-btn:active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      min-width: 170px;
+      max-height: 220px;
+      overflow-y: auto;
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-col);
+      border-radius: 4px;
+      padding: 2px;
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+    }
     .dropdown-menu.open { display: flex; }
-    .dropdown-item { width: 100%; background: transparent; border: none; font-size: 9.5px; padding: 5px 6px; white-space: nowrap; }
-    .dropdown-item:hover, .dropdown-item.selected { background: var(--btn-active-bg); color: var(--btn-active-text); font-weight: 700; }
 
-    /* #ls */
-    #ls { background: var(--ls-surface); border: 1px solid var(--border-col); border-radius: 5px; padding: 3px 4px; display: flex; gap: 3px; flex-shrink: 0; }
-    .ls-btn { flex: 1 1 auto; height: 28px; font-size: 9px; background: var(--ls-btn-bg); color: var(--ls-text); font-weight: 700; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; }
-    .ls-btn.active { background: var(--ls-btn-active); color: var(--btn-active-text); border-color: var(--ls-text); box-shadow: inset 0 0 0 1px var(--ls-text); }
+    .dropdown-item {
+      width: 100%;
+      text-align: center;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: var(--text-light);
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 5px 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .dropdown-item:hover,
+    .dropdown-item.selected {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      font-weight: 700;
+    }
+
+    .ab-topics-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+    }
+
+    .topic-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 3px;
+      width: 100%;
+    }
+
+    .topic-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      font-weight: 600;
+      padding: 0 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .topic-btn.active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--text-light);
+      font-weight: 700;
+    }
+
+    .topic-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .topic-badge {
+      background-color: transparent;
+      color: inherit;
+      border: none;
+      border-radius: 4px;
+      padding: 0 2px;
+      font-weight: 700;
+      line-height: 1.15;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    /* =========================================================================
+       6. BEREICH #ls: LERNSTAND-LEISTE (UNGELÖST | ÜBEN | KANN ICH | RESET)
+       ========================================================================= */
+    #ls {
+      background-color: var(--ls-surface);
+      border: 1px solid var(--border-col);
+      border-radius: 5px;
+      padding: 3px 4px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .ls-btn {
+      flex: 1 1 auto;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--ls-btn-bg);
+      color: var(--ls-text);
+      font-weight: 700;
+      padding: 0 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ls-btn.active {
+      background-color: var(--ls-btn-active);
+      border-color: var(--ls-text);
+      box-shadow: inset 0 0 0 1px var(--ls-text);
+    }
+
+    .ls-badge {
+      background-color: transparent;
+      color: var(--ls-text);
+      border: none;
+      border-radius: 4px;
+      padding: 0 2px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
     #btn-reset { flex: 0 0 auto; padding: 0 8px; }
-    #btn-reset.confirm-reset { background: #DC2626; color: #fff; border-color: #991B1B; }
+    #btn-reset.confirm-reset {
+      background-color: #DC2626;
+      color: #FFFFFF;
+      border-color: #991B1B;
+    }
 
-    /* #karte */
-    .karte-stage { flex: 1 1 0; min-height: 0; display: flex; perspective: 1100px; overflow: hidden; }
-    #karte { flex: 1; min-height: 0; background: var(--card-bg); color: var(--card-text); border: 1px solid var(--border-col); border-radius: 5px; padding: 7px 10px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; user-select: none; transition: transform .22s ease, opacity .18s ease; }
-    #karte.flip-out { transform: rotateY(90deg) scale(.97); }
-    #karte.flip-in-start { transition: none; transform: rotateY(-90deg) scale(.97); }
-    #karte.slide-out-left { transform: translateX(-28px); opacity: .15; }
-    #karte.slide-out-right { transform: translateX(28px); opacity: .15; }
-    #karte.slide-in-left { transition: none; transform: translateX(-28px); opacity: .15; }
-    #karte.slide-in-right { transition: none; transform: translateX(28px); opacity: .15; }
-    .card-header, .card-footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; flex-shrink: 0; font-size: 10px; }
+    /* =========================================================================
+       7. BEREICH #karte: LERNKARTE MIT 3D-FLIP-ANIMATION
+       ========================================================================= */
+    .karte-stage {
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      perspective: 1100px;
+      overflow: hidden;
+    }
+
+    #karte {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      background-color: var(--card-bg);
+      color: var(--card-text);
+      border: 1px solid var(--border-col);
+      border-radius: 5px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.2s ease;
+    }
+
+    #karte.flip-out { transform: rotateY(90deg) scale(0.97); }
+    #karte.flip-in-start { transition: none; transform: rotateY(-90deg) scale(0.97); }
+
+    .card-header, .card-footer {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .card-header { padding-bottom: 6px; border-bottom: 1px solid var(--card-line); }
-    .card-footer { padding-top: 6px; border-top: 1px solid var(--card-line); font-weight: 600; }
-    .card-topic-label { justify-self: start; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .card-side-tag { justify-self: center; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--card-muted); }
-    .card-action-btn { background: transparent; color: var(--card-text); font-size: 10px; font-weight: 700; padding: 3px 8px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-    #btn-listen { justify-self: end; }
-    #btn-flip { justify-self: center; }
-    #card-counter { justify-self: start; }
-    #card-date { justify-self: end; }
-    .card-body { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px 6px; overflow-y: auto; }
-    .card-main-word { font-size: 24px; font-weight: 600; line-height: 1.3; word-break: break-word; white-space: pre-line; }
-    .card-main-word.multiline { text-align: left; display: inline-block; max-width: 100%; }
+    .card-footer { padding-top: 6px; border-top: 1px solid var(--card-line); font-size: 10.5px; font-weight: 600; }
 
-    /* #search-bar */
-    #search-bar { display: none; align-items: center; gap: 4px; }
-    #search-bar.open { display: flex; }
-    #search-input { flex: 1; min-width: 0; height: 28px; border-radius: 4px; border: 1px solid var(--border-col); background: var(--card-bg); color: var(--card-text); font-size: 11px; font-weight: 600; padding: 0 8px; outline: none; }
-    #search-clear { flex: 0 0 28px; height: 28px; }
+    .card-topic-label { justify-self: start; font-size: 11px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+    .card-side-tag { justify-self: center; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--card-muted); }
 
-    /* #ub */
-    #ub { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 4px 5px; }
-    .ub-side-btn { grid-row: 1 / 3; height: 66px; font-size: 10px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
-    #btn-prev { grid-column: 1; } #btn-next { grid-column: 3; }
-    .ub-top-row { grid-column: 2; grid-row: 1; height: 26px; display: flex; gap: 4px; }
-    .ub-shuffle-btn { flex: 1; min-width: 0; font-size: 9px; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ub-search-btn { flex: 0 0 30px; font-size: 12px; }
-    .ub-rate-row { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-    .ub-rate-btn { height: 36px; font-size: 8.5px; font-weight: 700; line-height: 1.15; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
-    #btn-again { background: var(--ub-mid); color: var(--text-light); }
-    #btn-known { background: var(--ub-soft); color: var(--card-text); border-color: var(--text-light); }
+    .btn-listen, .btn-flip {
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: transparent;
+      color: var(--card-text);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-listen { justify-self: end; }
+    .btn-flip { justify-self: center; }
+    #card-counter { justify-self: start; white-space: nowrap; }
+    #card-date { justify-self: end; white-space: nowrap; }
 
-    /* Toast */
-    #toast { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); background: var(--ub-dark); color: var(--text-light); border: 1px solid var(--border-col); border-radius: 5px; padding: 5px 12px; font-size: 10px; font-weight: 700; z-index: 95; display: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.45); }
+    .circle-icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--icon-badge-bg);
+      color: var(--icon-badge-fg);
+      border: 1px solid var(--border-col);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 6px;
+      overflow-y: auto;
+    }
+    .card-main-word { font-size: 24px; font-weight: 600; line-height: 1.3; word-break: break-word; }
+
+    /* =========================================================================
+       8. SUCHLEISTE (#search-bar)
+       ========================================================================= */
+    #search-bar {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-col);
+      border-radius: 5px;
+      padding: 4px 5px;
+      flex-shrink: 0;
+    }
+
+    #search-bar.open {
+      display: flex;
+    }
+
+    #search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 28px;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--card-bg);
+      color: var(--card-text);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 0 8px;
+      outline: none;
+    }
+
+    .search-action-btn {
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================================
+       9. BEREICH #ub: UNTERE STEUERUNGSLEISTE (3-SPALTEN-RASTER)
+       ========================================================================= */
+    #ub {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
+      gap: 4px 5px;
+      padding: 4px 5px;
+      flex-shrink: 0;
+      align-items: stretch;
+    }
+
+    .ub-side-btn {
+      grid-row: 1 / 3;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      font-weight: 600;
+      padding: 0 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #btn-prev { grid-column: 1; }
+    #btn-next { grid-column: 3; }
+
+    .ub-top-row {
+      grid-column: 2;
+      grid-row: 1;
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .ub-shuffle-btn {
+      flex: 1 1 auto;
+      height: 100%;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      font-weight: 600;
+      padding: 0 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ub-search-btn {
+      flex: 0 0 32px;
+      height: 100%;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ub-search-btn.active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--text-light);
+    }
+
+    .ub-rate-row {
+      grid-column: 2;
+      grid-row: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4px;
+    }
+
+    .ub-rate-btn {
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      font-weight: 700;
+      line-height: 1.15;
+      padding: 2px 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    #btn-again { background-color: var(--ub-mid); color: var(--text-light); }
+    #btn-known { background-color: var(--ub-soft); color: var(--card-text); border-color: var(--text-light); }
+
+    /* =========================================================================
+       10. TOASTER
+       ========================================================================= */
+    #toast {
+      position: fixed;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--ub-dark);
+      color: var(--text-light);
+      border: 1px solid var(--border-col);
+      border-radius: 5px;
+      padding: 5px 12px;
+      font-size: 10px;
+      font-weight: 700;
+      z-index: 95;
+      display: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* =========================================================================
+       11. GERÄTE-PROFIL A: SAMSUNG GALAXY S20 FE
+       ========================================================================= */
+    html[data-device="s20fe"] .ues-side { height: 38px; font-size: 11px; }
+    html[data-device="s20fe"] .topic-btn,
+    html[data-device="s20fe"] .ab-select-btn,
+    html[data-device="s20fe"] .theme-icon-btn,
+    html[data-device="s20fe"] .device-toggle-btn { height: 30px; font-size: 9.5px; }
+    html[data-device="s20fe"] .topic-badge { font-size: 8.5px; }
+    html[data-device="s20fe"] .ls-btn { height: 32px; font-size: 9.5px; }
+    html[data-device="s20fe"] .ls-badge { font-size: 8.5px; }
+    html[data-device="s20fe"] .ub-side-btn { height: 74px; font-size: 10.5px; }
+    html[data-device="s20fe"] .ub-top-row { height: 30px; }
+    html[data-device="s20fe"] .ub-shuffle-btn { font-size: 9.5px; }
+    html[data-device="s20fe"] .ub-rate-btn { height: 40px; font-size: 9px; }
+
+    /* =========================================================================
+       12. GERÄTE-PROFIL B: GOOGLE PIXEL 10 PRO XL
+       ========================================================================= */
+    html[data-device="pixel"] #ab { gap: 2px; padding: 3px; }
+    html[data-device="pixel"] .ab-topics-grid { gap: 2px; }
+    html[data-device="pixel"] .topic-row { gap: 2px; }
+    html[data-device="pixel"] .ues-side { height: 30px; font-size: 10px; }
+    html[data-device="pixel"] .topic-btn,
+    html[data-device="pixel"] .ab-select-btn,
+    html[data-device="pixel"] .theme-icon-btn,
+    html[data-device="pixel"] .device-toggle-btn { height: 22px; font-size: 7.9px; padding: 0 3px; }
+    html[data-device="pixel"] .topic-badge { font-size: 7.2px; padding: 0 2px; }
+    html[data-device="pixel"] .ls-btn { height: 24px; font-size: 8.2px; }
+    html[data-device="pixel"] .ls-badge { font-size: 7.4px; }
+    html[data-device="pixel"] .card-footer { font-size: 9.5px; }
+    html[data-device="pixel"] .ub-side-btn { height: 54px; font-size: 9.2px; padding: 0 7px; }
+    html[data-device="pixel"] .ub-top-row { height: 22px; }
+    html[data-device="pixel"] .ub-shuffle-btn { font-size: 8.5px; }
+    html[data-device="pixel"] .ub-rate-btn { height: 30px; font-size: 8px; }
   </style>
 </head>
 <body>
   <div id="hg">
+
+    <!-- BEREICH 1: KOPFZEILE (#ues) -->
     <header id="ues" class="panel">
       <button id="ues-en" type="button" class="ues-side active">
-        <svg class="flag-svg" viewBox="0 0 60 36"><rect width="60" height="36" fill="#012169"/><path d="M0,0L60,36M60,0L0,36" stroke="#fff" stroke-width="7"/><path d="M0,0L60,36M60,0L0,36" stroke="#C8102E" stroke-width="4"/><path d="M30,0V36M0,18H60" stroke="#fff" stroke-width="11"/><path d="M30,0V36M0,18H60" stroke="#C8102E" stroke-width="6.5"/></svg>
+        <svg class="flag-svg" viewBox="0 0 60 36" aria-hidden="true">
+          <rect width="60" height="36" fill="#012169" />
+          <path d="M0,0 L60,36 M60,0 L0,36" stroke="#FFFFFF" stroke-width="7" />
+          <path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="4" />
+          <path d="M30,0 V36 M0,18 H60" stroke="#FFFFFF" stroke-width="11" />
+          <path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6.5" />
+        </svg>
         <span id="ues-en-text">Let's Go / E&gt;D</span>
       </button>
+
       <button id="ues-es" type="button" class="ues-side">
         <span id="ues-es-text">¡Vamos! / S&gt;D</span>
-        <svg class="flag-svg" viewBox="0 0 60 36"><rect width="60" height="9" fill="#AA151B"/><rect width="60" height="18" y="9" fill="#F1BF00"/><rect width="60" height="9" y="27" fill="#AA151B"/><rect x="14" y="14" width="5" height="8" rx="1" fill="#AA151B"/></svg>
+        <svg class="flag-svg" viewBox="0 0 60 36" aria-hidden="true">
+          <rect width="60" height="9" y="0" fill="#AA151B" />
+          <rect width="60" height="18" y="9" fill="#F1BF00" />
+          <rect width="60" height="9" y="27" fill="#AA151B" />
+          <rect x="14" y="14" width="5" height="8" rx="1" fill="#AA151B" />
+        </svg>
       </button>
     </header>
 
+    <!-- BEREICH 2: AUSWAHL & FILTER (#ab) -->
     <section id="ab" class="panel">
       <div class="ab-top-row">
-        <button id="btn-topic-alle" type="button" class="topic-btn active"><span class="topic-label">Alle Vokabeln</span><span id="cnt-topic-alle" class="topic-badge">0</span></button>
+        <button id="btn-topic-alle" type="button" class="topic-btn active">
+          <span class="topic-label">Alle Vokabeln</span>
+          <span id="cnt-topic-alle" class="topic-badge">0</span>
+        </button>
+
         <div class="dropdown-wrap">
-          <button id="date-btn" type="button" class="ab-select-btn"><span id="date-label" class="ab-select-text">Alle Daten (0)</span><span>▾</span></button>
-          <div id="date-menu" class="dropdown-menu"></div>
+          <button id="date-btn" type="button" class="ab-select-btn" aria-haspopup="listbox" aria-expanded="false">
+            <span id="date-label" class="ab-select-text">Alle Daten (0)</span>
+            <span>▾</span>
+          </button>
+          <div id="date-menu" class="dropdown-menu" role="listbox"></div>
         </div>
-        <button id="btn-h-minus" type="button" class="icon-btn" title="Themen-Buttons niedriger">−</button>
-        <button id="btn-h-plus" type="button" class="icon-btn" title="Themen-Buttons höher">+</button>
-        <button id="theme-icon" type="button" class="icon-btn" title="Farbset">🎨</button>
+
+        <button id="theme-icon" type="button" class="theme-icon-btn" title="Farbset wechseln">
+          <span style="font-size:12px;line-height:1;">🎨</span>
+        </button>
+
+        <button id="device-toggle" type="button" class="device-toggle-btn" title="Geräte-Layout umschalten">
+          <span id="device-label">S20</span>
+        </button>
       </div>
+
       <div id="topics-grid" class="ab-topics-grid"></div>
     </section>
 
+    <!-- BEREICH 3: LERNSTAND-LEISTE (#ls) -->
     <section id="ls">
-      <button id="filter-unsolved" type="button" class="ls-btn active" data-status="unsolved"><span>Ungelöst</span><span id="cnt-unsolved" class="ls-badge">0</span></button>
-      <button id="filter-practice" type="button" class="ls-btn" data-status="practice"><span>Üben</span><span id="cnt-practice" class="ls-badge">0</span></button>
-      <button id="filter-known" type="button" class="ls-btn" data-status="known"><span>Kann ich</span><span id="cnt-known" class="ls-badge">0</span></button>
+      <button id="filter-unsolved" type="button" class="ls-btn active" data-status-filter="unsolved">
+        <span>Ungelöst</span><span id="cnt-unsolved" class="ls-badge">0</span>
+      </button>
+      <button id="filter-practice" type="button" class="ls-btn" data-status-filter="practice">
+        <span>Üben</span><span id="cnt-practice" class="ls-badge">0</span>
+      </button>
+      <button id="filter-known" type="button" class="ls-btn" data-status-filter="known">
+        <span>Kann ich</span><span id="cnt-known" class="ls-badge">0</span>
+      </button>
       <button id="btn-reset" type="button" class="ls-btn">Reset</button>
     </section>
 
+    <!-- BEREICH 4: LERNKARTE (#karte) -->
     <div class="karte-stage">
       <main id="karte" role="button" tabindex="0">
         <div class="card-header">
           <span id="card-topic" class="card-topic-label">VOCABU</span>
           <div id="card-side-tag" class="card-side-tag">ENGLISCH</div>
-          <button id="btn-listen" type="button" class="card-action-btn">🔊 Anhören</button>
+          <button id="btn-listen" type="button" class="btn-listen">
+            <span class="circle-icon" aria-hidden="true">🔊</span>
+            <span>Anhören</span>
+          </button>
         </div>
-        <div class="card-body"><div id="card-word" class="card-main-word">Lade Vokabeln…</div></div>
+        <div class="card-body">
+          <div id="card-word" class="card-main-word">Lade Vokabeln…</div>
+        </div>
         <div class="card-footer">
           <span id="card-counter">Karte 0 von 0</span>
-          <button id="btn-flip" type="button" class="card-action-btn">↻ Umdrehen</button>
+          <button id="btn-flip" type="button" class="btn-flip">
+            <span class="circle-icon" aria-hidden="true">↻</span>
+            <span>Umdrehen</span>
+          </button>
           <span id="card-date"></span>
         </div>
       </main>
     </div>
 
-    <div id="search-bar" class="panel">
-      <input id="search-input" type="search" placeholder="Vokabel suchen…" autocomplete="off" />
-      <button id="search-clear" type="button">✕</button>
+    <!-- SUCHLEISTE (#search-bar) -->
+    <div id="search-bar" role="search" aria-label="Vokabelsuche">
+      <input id="search-input" type="search" placeholder="Vokabel suchen (EN/ES/DE)…" autocomplete="off" />
+      <button id="btn-search-next" type="button" class="search-action-btn" title="Nächster Treffer">Weiter</button>
+      <button id="search-clear" type="button" class="search-action-btn" title="Suche schließen" aria-label="Suche schließen">✕</button>
     </div>
 
+    <!-- BEREICH 5: STEUERUNG UNTEN (#ub) -->
     <footer id="ub" class="panel">
       <button id="btn-prev" type="button" class="ub-side-btn">← Zurück</button>
       <div class="ub-top-row">
         <button id="btn-shuffle" type="button" class="ub-shuffle-btn">Karten mischen</button>
-        <button id="btn-search" type="button" class="ub-search-btn" aria-label="Suchen">🔍</button>
+        <button id="btn-search" type="button" class="ub-search-btn" title="Vokabel suchen" aria-label="Vokabel suchen" aria-expanded="false">🔍</button>
       </div>
       <div class="ub-rate-row">
-        <button id="btn-again" type="button" class="ub-rate-btn">↻ Nochmal<br/>üben</button>
-        <button id="btn-known" type="button" class="ub-rate-btn">✓ Kann ich<br/>schon</button>
+        <button id="btn-again" type="button" class="ub-rate-btn">
+          <span class="circle-icon" aria-hidden="true">↻</span>
+          <span>Nochmal<br/>üben</span>
+        </button>
+        <button id="btn-known" type="button" class="ub-rate-btn">
+          <span>✓</span>
+          <span>Kann ich<br/>schon</span>
+        </button>
       </div>
       <button id="btn-next" type="button" class="ub-side-btn">Weiter →</button>
     </footer>
@@ -172,176 +772,415 @@
   <div id="toast"></div>
 
   <script>
-    const $ = id => document.getElementById(id);
-    const SOURCES = {
-      JWE: { key: "jwe_progress_v1", cache: "vocabu_cache_jwe_v1", url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTFbI_DLh9XXTlqIzy8sN7IApfBIkoG3nBHaYL5jkVISXC2NE4rIMuz7yO8Fo03Cz6sHSUOxZyccFbF/pub?gid=0&single=true&output=csv" },
-      JWS: { key: "jws_progress_v1", cache: "vocabu_cache_jws_v1", url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQc9sy1oqTKfuDXaMRaZpwmt5OrwheJTJN7otvW8Z1tDY18L-8GdEydIwzN6LQwML1gwcMplrAmodpM/pub?gid=0&single=true&output=csv" },
-      CS:  { key: "vamos_6d_theme",  cache: "vocabu_cache_cs_v1",  url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3RVcnG1rkvpBK2fpaStdsGt54WIAXjStiT8e0KxDfV_amfxyHODxgP-rsrJcV3RpiLowdHmAIQj_/pub?gid=0&single=true&output=csv" },
-      TH:  { cache: "vocabu_cache_th_v1", url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQPmDylGDrkN6Odu3WzL2iF5g3N1oOCbKWn0kHKzcI6g5yt27ikLjvQDtamsF25wlHo4smjcv5s_5l/pub?gid=0&single=true&output=csv" }
-    };
-    const DEFAULT_THEME = { name: "c14-royal-sapphire", label: "C14 Royal Sapphire", vars: null };
-    const HEIGHT_KEY = "vocabu_topic_height";
+    /* =========================================================================
+       0. AUTO-CACHE-RESET BEIM START (Darstellung / Color Sets)
+       ========================================================================= */
+    const APP_VERSION = "2027-01-01-v6";
 
-    let JWE_DATA = getJSON(SOURCES.JWE.cache, [{ id: "e1", topic: "Nomen", foreign: "conversation", de: "das Gespräch, die Unterhaltung", date: "09.12.2026" }]);
-    let JWS_DATA = getJSON(SOURCES.JWS.cache, [{ id: "s1", topic: "Sätze & Phrasen", foreign: "la fiesta", de: "die Feier, die Party", date: "01.12.2026" }]);
-    let THEMES   = getJSON(SOURCES.CS.cache, [DEFAULT_THEME]);
-    let TOPIC_ROWS = getJSON(SOURCES.TH.cache, [
+    (async function checkDisplayCache() {
+      const savedVer = localStorage.getItem("vocabu_app_version");
+      if (savedVer === APP_VERSION) return;
+
+      localStorage.removeItem("vocabu_cache_cs_v1");
+
+      if ("caches" in window) {
+        try {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        } catch {}
+      }
+
+      localStorage.setItem("vocabu_app_version", APP_VERSION);
+      location.replace(location.pathname + "?v=" + encodeURIComponent(APP_VERSION));
+    })();
+
+    /* =========================================================================
+       A. KONFIGURATION: GOOGLE SHEETS CSV-QUELLEN (JWS, JWE, CS)
+       ========================================================================= */
+    const SHEET_SOURCES = {
+      JWS: {
+        label: "JWS",
+        storageKey: "jws_progress_v1",
+        cacheKey: "vocabu_cache_jws_v1",
+        csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQc9sy1oqTKfuDXaMRaZpwmt5OrwheJTJN7otvW8Z1tDY18L-8GdEydIwzN6LQwML1gwcMplrAmodpM/pub?gid=0&single=true&output=csv"
+      },
+      JWE: {
+        label: "JWE",
+        storageKey: "jwe_progress_v1",
+        cacheKey: "vocabu_cache_jwe_v1",
+        csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTFbI_DLh9XXTlqIzy8sN7IApfBIkoG3nBHaYL5jkVISXC2NE4rIMuz7yO8Fo03Cz6sHSUOxZyccFbF/pub?gid=0&single=true&output=csv"
+      },
+      CS: {
+        label: "CS",
+        storageKey: "vamos_6d_theme",
+        cacheKey: "vocabu_cache_cs_v1",
+        csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3RVcnG1rkvpBK2fpaStdsGt54WIAXjStiT8e0KxDfV_amfxyHODxgP-rsrJcV3RpiLowdHmAIQj_/pub?gid=0&single=true&output=csv"
+      }
+    };
+
+    /* =========================================================================
+       B. THEMEN-ANORDNUNG IN #ab
+       ========================================================================= */
+    const TOPIC_ROWS = [
       ["Nomen", "Menschen", "Orte", "Natur"],
       ["Dinge", "Schule", "Verben", "Adjektive"],
-      ["[leer]", "[leer]", "[leer]", "[leer]"],
       ["Zahlen & Zeiten", "Satzbausteine", "Sätze & Phrasen"],
-      ["Simple Past", "[leer]", "[leer]"],
-      ["[leer]", "[leer]"]
-    ]);
-    let animTimer = null;
+      ["Simple Past"]
+    ];
 
-    const state = { lang: "en", dirEn: "F2D", dirEs: "F2D", topic: "Alle", date: "ALL", status: "unsolved", query: "", searchOpen: false, deck: [], index: 0, flipped: false, themeIdx: 0, topicH: 26, resetTimer: null };
-    const LANG = {
-      en: { data: () => JWE_DATA, dir: () => state.dirEn, key: SOURCES.JWE.key, speech: "en-GB", tag: "ENGLISCH" },
-      es: { data: () => JWS_DATA, dir: () => state.dirEs, key: SOURCES.JWS.key, speech: "es-ES", tag: "SPANISCH" }
+    /* =========================================================================
+       C. FALLBACK-DATEN
+       ========================================================================= */
+    const DEFAULT_THEMES = [
+      { name: "c14-royal-sapphire", label: "C14 Royal Sapphire", vars: null }
+    ];
+    const DEFAULT_JWE = [
+      { id: "e1", topic: "Nomen", foreign: "conversation", de: "das Gespräch, die Unterhaltung", date: "09.12.2026" }
+    ];
+    const DEFAULT_JWS = [
+      { id: "s1", topic: "Sätze & Phrasen", foreign: "¿Cómo estás?", de: "Wie geht es dir?", date: "01.12.2026" }
+    ];
+
+    /* =========================================================================
+       D. APP-ZUSTAND & CACHE LADEN
+       ========================================================================= */
+    let JWE_DATA = loadCache(SHEET_SOURCES.JWE.cacheKey) || DEFAULT_JWE;
+    let JWS_DATA = loadCache(SHEET_SOURCES.JWS.cacheKey) || DEFAULT_JWS;
+    let THEMES = loadCache(SHEET_SOURCES.CS.cacheKey) || DEFAULT_THEMES;
+
+    let state = {
+      lang: "en",
+      dirEn: "F2D",
+      dirEs: "F2D",
+      topic: "Alle",
+      date: "ALL",
+      statusFilter: "unsolved",
+      deck: [],
+      index: 0,
+      flipped: false,
+      themeIdx: 0,
+      device: "s20fe",
+      resetConfirm: false,
+      resetTimer: null,
+      searchOpen: false,
+      searchQuery: "",
+      searchMatches: [],
+      searchMatchIdx: 0
     };
 
-    function getJSON(k, fb) { try { return JSON.parse(localStorage.getItem(k)) || fb; } catch { return fb; } }
-    function setJSON(k, v)  { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
-    function getProg()      { return getJSON(LANG[state.lang].key, {}); }
-    function setProg(p)     { setJSON(LANG[state.lang].key, p); }
-    function toast(msg, ms = 2200) {
-      const t = $("toast"); t.textContent = msg; t.style.display = "block";
-      clearTimeout(t._t); t._t = setTimeout(() => t.style.display = "none", ms);
+    const $ = (id) => document.getElementById(id);
+
+    /* =========================================================================
+       E. GERÄTE-PROFIL (SAMSUNG S20 FE / GOOGLE PIXEL 10 PRO XL)
+       ========================================================================= */
+    function detectInitialDevice() {
+      const saved = localStorage.getItem("vocabu_device_profile");
+      if (saved === "s20fe" || saved === "pixel") return saved;
+      const ua = (navigator.userAgent || "").toLowerCase();
+      if (ua.includes("pixel")) return "pixel";
+      return "s20fe";
     }
 
-    function applyTopicHeight(px) {
-      state.topicH = Math.max(18, Math.min(40, px));
-      document.documentElement.style.setProperty("--topic-h", state.topicH + "px");
-      localStorage.setItem(HEIGHT_KEY, String(state.topicH));
+    function applyDeviceProfile(dev) {
+      state.device = dev === "pixel" ? "pixel" : "s20fe";
+      document.documentElement.setAttribute("data-device", state.device);
+      localStorage.setItem("vocabu_device_profile", state.device);
+      const lbl = $("device-label");
+      if (lbl) lbl.textContent = state.device === "pixel" ? "PX" : "S20";
     }
+
+    /* =========================================================================
+       F. CSV-PARSER & DATEN-KONVERTER
+       ========================================================================= */
+    function parseCSV(text) {
+      const clean = text.replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let val = "";
+      let inQuotes = false;
+      for (let i = 0; i < clean.length; i++) {
+        const c = clean[i];
+        const next = clean[i + 1];
+        if (inQuotes) {
+          if (c === '"' && next === '"') { val += '"'; i++; }
+          else if (c === '"') inQuotes = false;
+          else val += c;
+        } else {
+          if (c === '"') inQuotes = true;
+          else if (c === ",") { row.push(val.trim()); val = ""; }
+          else if (c === "\r" && next === "\n") { row.push(val.trim()); rows.push(row); row = []; val = ""; i++; }
+          else if (c === "\n" || c === "\r") { row.push(val.trim()); rows.push(row); row = []; val = ""; }
+          else val += c;
+        }
+      }
+      if (val !== "" || row.length > 0) { row.push(val.trim()); rows.push(row); }
+      return rows.filter(r => r.some(cell => cell !== ""));
+    }
+
+    function normalizeTopic(t) {
+      const low = (t || "").toLowerCase();
+      if (low.includes("adjektiv") || low.includes("farbe")) return "Adjektive";
+      return (t || "Nomen").trim();
+    }
+
+    function rowsToVocab(rows, prefix) {
+      if (rows.length < 2) return [];
+      const header = rows[0].map(h => h.toLowerCase());
+      const findCol = (names, fallback) => {
+        const idx = header.findIndex(h => names.some(n => h.includes(n)));
+        return idx >= 0 ? idx : fallback;
+      };
+      const idxId = findCol(["id", "nr"], 0);
+      const idxTopic = findCol(["topic", "thema", "kategorie"], 1);
+      const idxForeign = findCol(["foreign", "englisch", "spanisch", "word", "wort"], 2);
+      const idxDe = findCol(["de", "deutsch", "übersetzung", "uebersetzung", "bedeutung"], 3);
+      const idxDate = findCol(["date", "datum"], 4);
+
+      const items = [];
+      for (let i = 1; i < rows.length; i++) {
+        const r = rows[i];
+        const foreign = (r[idxForeign] || "").trim();
+        const de = (r[idxDe] || "").trim();
+        if (!foreign && !de) continue;
+        items.push({
+          id: (r[idxId] || `${prefix}${i}`).trim(),
+          topic: normalizeTopic(r[idxTopic]),
+          foreign,
+          de,
+          date: (r[idxDate] || "").trim()
+        });
+      }
+      return items;
+    }
+
+    function rowsToThemes(rows) {
+      if (rows.length < 2) return [];
+      const themes = [];
+      const header = rows[0];
+      for (let i = 1; i < rows.length; i++) {
+        const r = rows[i];
+        const label = (r[1] || r[0] || "").trim();
+        if (!label) continue;
+        const vars = {};
+        for (let c = 0; c < header.length; c++) {
+          const key = (header[c] || "").trim();
+          const v = (r[c] || "").trim();
+          if (key.startsWith("--") && v) vars[key] = v;
+        }
+        if (Object.keys(vars).length > 0) {
+          themes.push({ name: label.toLowerCase().replace(/[^a-z0-9]+/g, "-"), label, vars });
+        }
+      }
+      return themes;
+    }
+
+    /* =========================================================================
+       G. LOCALSTORAGE & TOAST
+       ========================================================================= */
+    function loadCache(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+
+    function saveCache(key, data) {
+      try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
+    }
+
+    function showToast(msg, duration = 2600) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = "none"; }, duration);
+    }
+
+    /* =========================================================================
+       H. GOOGLE SHEETS SYNC
+       ========================================================================= */
+    async function syncSheets() {
+      const results = await Promise.allSettled([
+        fetch(SHEET_SOURCES.JWE.csvUrl).then(r => r.text()),
+        fetch(SHEET_SOURCES.JWS.csvUrl).then(r => r.text()),
+        fetch(SHEET_SOURCES.CS.csvUrl).then(r => r.text())
+      ]);
+
+      let updated = false;
+      if (results[0].status === "fulfilled") {
+        const parsed = rowsToVocab(parseCSV(results[0].value), "e");
+        if (parsed.length > 0) { JWE_DATA = parsed; saveCache(SHEET_SOURCES.JWE.cacheKey, parsed); updated = true; }
+      }
+      if (results[1].status === "fulfilled") {
+        const parsed = rowsToVocab(parseCSV(results[1].value), "s");
+        if (parsed.length > 0) { JWS_DATA = parsed; saveCache(SHEET_SOURCES.JWS.cacheKey, parsed); updated = true; }
+      }
+      if (results[2].status === "fulfilled") {
+        const parsedThemes = rowsToThemes(parseCSV(results[2].value));
+        if (parsedThemes.length > 0) {
+          THEMES = [DEFAULT_THEMES[0], ...parsedThemes.filter(t => t.label !== DEFAULT_THEMES[0].label)];
+          saveCache(SHEET_SOURCES.CS.cacheKey, THEMES);
+          updated = true;
+        }
+      }
+
+      rebuildDeck();
+      renderAll();
+
+      const prefix = updated ? "✓ Geladen" : "Offline-Cache";
+      showToast(`${prefix}: EN ${JWE_DATA.length} · ES ${JWS_DATA.length} · CS ${THEMES.length}`, 3200);
+    }
+
+    /* =========================================================================
+       I. FORTSCHRITT & FARBSCHEMA
+       ========================================================================= */
+    function loadProgress(lang) {
+      const key = lang === "en" ? SHEET_SOURCES.JWE.storageKey : SHEET_SOURCES.JWS.storageKey;
+      try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; }
+    }
+
+    function saveProgress(lang, prog) {
+      const key = lang === "en" ? SHEET_SOURCES.JWE.storageKey : SHEET_SOURCES.JWS.storageKey;
+      localStorage.setItem(key, JSON.stringify(prog));
+    }
+
+    function getSourceData() { return state.lang === "en" ? JWE_DATA : JWS_DATA; }
+    function getDirection() { return state.lang === "en" ? state.dirEn : state.dirEs; }
 
     function applyTheme(idx) {
       if (!THEMES.length) return;
       state.themeIdx = idx % THEMES.length;
       const th = THEMES[state.themeIdx];
-      document.documentElement.dataset.theme = th.name || DEFAULT_THEME.name;
-      document.documentElement.removeAttribute("style");
-      document.documentElement.style.setProperty("--topic-h", state.topicH + "px");
-      if (th.vars) Object.entries(th.vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme && th.vars && th.vars["--hg-bg"]) metaTheme.setAttribute("content", th.vars["--hg-bg"]);
-      localStorage.setItem(SOURCES.CS.key, String(state.themeIdx));
-    }
-
-    function parseCSV(text) {
-      const rows = []; let row = [], val = "", q = false;
-      const s = text.replace(/^\uFEFF/, "");
-      for (let i = 0; i < s.length; i++) {
-        const c = s[i], n = s[i + 1];
-        if (q) { if (c === '"' && n === '"') { val += '"'; i++; } else if (c === '"') q = false; else val += c; }
-        else if (c === '"') q = true;
-        else if (c === ",") { row.push(val.trim()); val = ""; }
-        else if (c === "\r" && n === "\n") { row.push(val.trim()); rows.push(row); row = []; val = ""; i++; }
-        else if (c === "\n" || c === "\r") { row.push(val.trim()); rows.push(row); row = []; val = ""; }
-        else val += c;
+      document.documentElement.setAttribute("data-theme", th.name || "c14-royal-sapphire");
+      if (th.vars) {
+        Object.entries(th.vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+      } else {
+        document.documentElement.removeAttribute("style");
       }
-      if (val || row.length) { row.push(val.trim()); rows.push(row); }
-      return rows.filter(r => r.some(Boolean));
+      localStorage.setItem(SHEET_SOURCES.CS.storageKey, String(state.themeIdx));
     }
 
-    function rowsToVocab(rows, pfx) {
-      if (rows.length < 2) return [];
-      const h = rows[0].map(x => x.toLowerCase());
-      const col = (names, fb) => { const i = h.findIndex(x => names.some(n => x.includes(n))); return i >= 0 ? i : fb; };
-      const iId = col(["id", "nr"], 0), iT = col(["topic", "thema", "kategorie"], 1), iF = col(["foreign", "englisch", "spanisch", "word", "wort"], 2), iD = col(["de", "deutsch", "übersetzung", "uebersetzung", "bedeutung"], 3), iDt = col(["date", "datum"], 4);
-      return rows.slice(1).map((r, i) => {
-        const rawT = (r[iT] || "Nomen").trim(), low = rawT.toLowerCase();
-        const topic = low.includes("adjektiv") || low.includes("farbe") ? "Adjektive" : low.includes("sätze") || low.includes("saetze") ? "Sätze & Phrasen" : rawT;
-        return { id: (r[iId] || pfx + (i + 1)).trim(), topic, foreign: (r[iF] || "").trim(), de: (r[iD] || "").trim(), date: (r[iDt] || "").trim() };
-      }).filter(x => x.foreign || x.de);
+    /* =========================================================================
+       J. FILTERUNG & DECK-AUFBAU
+       ========================================================================= */
+    function getFilteredByDate(data) {
+      return state.date === "ALL" ? data : data.filter(item => item.date === state.date);
     }
 
-    function rowsToThemes(rows) {
-      return rows.slice(4, 20).map((r, i) => {
-        const label = (r[1] || r[0] || "").trim();
-        if (!label) return null;
-        const c = [r[2], r[3], r[4], r[5], r[6]].map(v => (v || "").trim());
-        if (!c.every(v => /^#[0-9a-f]{3,8}$/i.test(v))) return null;
-        return {
-          name: label.toLowerCase().replace(/[^a-z0-9]+/g, "-") || `cs-${i + 1}`,
-          label,
-          vars: {
-            "--hg-bg":           c[0],
-            "--panel-bg":        c[1],
-            "--btn-bg":          c[2],
-            "--btn-active-bg":   c[3],
-            "--btn-active-text": c[0],
-            "--border-col":      c[3],
-            "--ls-surface":      c[1],
-            "--ls-btn-bg":       c[2],
-            "--ls-btn-active":   c[3],
-            "--ls-text":         c[4],
-            "--text-light":      c[4],
-            "--card-bg":         c[4],
-            "--card-text":       c[0],
-            "--card-muted":      c[1],
-            "--card-line":       c[2],
-            "--ub-dark":         c[0],
-            "--ub-mid":          c[2],
-            "--ub-soft":         c[3]
-          }
-        };
-      }).filter(Boolean);
+    function getFilteredByDateAndTopic(data) {
+      const d = getFilteredByDate(data);
+      return state.topic === "Alle" ? d : d.filter(item => item.topic === state.topic);
     }
-
-    function rowsToTopics(rows) {
-      return rows.slice(1, 7)
-        .map(r => r.slice(1).filter(c => c !== "").map(c => c.trim()))
-        .filter(r => r.length > 0);
-    }
-
-    async function syncSheets() {
-      const res = await Promise.allSettled([
-        fetch(SOURCES.JWE.url, { cache: "no-store" }).then(r => r.text()),
-        fetch(SOURCES.JWS.url, { cache: "no-store" }).then(r => r.text()),
-        fetch(SOURCES.CS.url,  { cache: "no-store" }).then(r => r.text()),
-        fetch(SOURCES.TH.url,  { cache: "no-store" }).then(r => r.text())
-      ]);
-      if (res[0].status === "fulfilled") { const p = rowsToVocab(parseCSV(res[0].value), "e"); if (p.length) { JWE_DATA = p; setJSON(SOURCES.JWE.cache, p); } }
-      if (res[1].status === "fulfilled") { const p = rowsToVocab(parseCSV(res[1].value), "s"); if (p.length) { JWS_DATA = p; setJSON(SOURCES.JWS.cache, p); } }
-      if (res[2].status === "fulfilled") { const p = rowsToThemes(parseCSV(res[2].value)); if (p.length) { THEMES = [DEFAULT_THEME, ...p.filter(t => t.label !== DEFAULT_THEME.label)]; setJSON(SOURCES.CS.cache, THEMES); } }
-      if (res[3].status === "fulfilled") { const p = rowsToTopics(parseCSV(res[3].value)); if (p.length) { TOPIC_ROWS = p; setJSON(SOURCES.TH.cache, p); } }
-      update();
-      toast(`En ${JWE_DATA.length}, Es ${JWS_DATA.length}`, 3000);
-    }
-
-    const parseDate = d => { const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(d || ""); return m ? +m[3]*10000 + +m[2]*100 + +m[1] : 0; };
 
     function rebuildDeck() {
-      const q = state.query.trim().toLowerCase(), src = LANG[state.lang].data();
-      if (q) state.deck = src.filter(c => c.foreign.toLowerCase().includes(q) || c.de.toLowerCase().includes(q));
-      else {
-        const prog = getProg();
-        state.deck = src.filter(c => (state.date === "ALL" || c.date === state.date) && (state.topic === "Alle" || c.topic === state.topic) && (prog[c.id] || "unsolved") === state.status);
-      }
+      const base = getFilteredByDateAndTopic(getSourceData());
+      const prog = loadProgress(state.lang);
+      state.deck = base.filter(item => (prog[item.id] || "unsolved") === state.statusFilter);
       if (state.index >= state.deck.length) state.index = 0;
       state.flipped = false;
     }
 
+    /* =========================================================================
+       K. OBERFLÄCHE RENDERN
+       ========================================================================= */
+    function renderTopics() {
+      const grid = $("topics-grid");
+      grid.innerHTML = "";
+      const byDate = getFilteredByDate(getSourceData());
+      const counts = {};
+      byDate.forEach(item => { counts[item.topic] = (counts[item.topic] || 0) + 1; });
+
+      $("cnt-topic-alle").textContent = byDate.length;
+      $("btn-topic-alle").classList.toggle("active", state.topic === "Alle");
+
+      TOPIC_ROWS.forEach(row => {
+        const visible = row.filter(t => !(state.lang === "es" && t === "Simple Past"));
+        if (!visible.length) return;
+        const rowEl = document.createElement("div");
+        rowEl.className = "topic-row";
+        visible.forEach(t => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "topic-btn" + (state.topic === t ? " active" : "");
+          btn.innerHTML = `<span class="topic-label">${t}</span><span class="topic-badge">${counts[t] || 0}</span>`;
+          btn.onclick = () => { state.topic = t; state.index = 0; rebuildDeck(); renderAll(); };
+          rowEl.appendChild(btn);
+        });
+        grid.appendChild(rowEl);
+      });
+    }
+
+    function renderDates() {
+      const data = getSourceData();
+      const counts = {};
+      data.forEach(item => { if (item.date) counts[item.date] = (counts[item.date] || 0) + 1; });
+      const dates = Object.keys(counts).sort().reverse();
+      const menu = $("date-menu");
+      menu.innerHTML = "";
+
+      const addItem = (val, label) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "dropdown-item" + (state.date === val ? " selected" : "");
+        b.textContent = label;
+        b.onclick = () => {
+          state.date = val;
+          state.index = 0;
+          menu.classList.remove("open");
+          rebuildDeck();
+          renderAll();
+        };
+        menu.appendChild(b);
+      };
+
+      addItem("ALL", `Alle Daten (${data.length})`);
+      dates.forEach(d => addItem(d, `${d} (${counts[d]})`));
+      $("date-label").textContent =
+        state.date === "ALL" ? `Alle Daten (${data.length})` : `${state.date} (${counts[state.date] || 0})`;
+    }
+
+    function renderStatus() {
+      const base = getFilteredByDateAndTopic(getSourceData());
+      const prog = loadProgress(state.lang);
+      let u = 0, p = 0, k = 0;
+      base.forEach(item => {
+        const st = prog[item.id] || "unsolved";
+        if (st === "practice") p++;
+        else if (st === "known") k++;
+        else u++;
+      });
+      $("cnt-unsolved").textContent = u;
+      $("cnt-practice").textContent = p;
+      $("cnt-known").textContent = k;
+      $("filter-unsolved").classList.toggle("active", state.statusFilter === "unsolved");
+      $("filter-practice").classList.toggle("active", state.statusFilter === "practice");
+      $("filter-known").classList.toggle("active", state.statusFilter === "known");
+    }
+
     function renderCard() {
+      const topicEl = $("card-topic");
+      const tagEl = $("card-side-tag");
       const wordEl = $("card-word");
+      const cntEl = $("card-counter");
+      const dateEl = $("card-date");
+
       if (!state.deck.length) {
-        $("card-topic").textContent = state.query.trim() ? "Suche" : state.topic;
-        $("card-side-tag").textContent = state.query.trim() ? "KEIN TREFFER" : "FERTIG";
-        wordEl.textContent = state.query.trim() ? "Keine Vokabel gefunden" : "Keine Karten in dieser Auswahl";
-        wordEl.classList.remove("multiline");
-        $("card-counter").textContent = "Karte 0 von 0"; $("card-date").textContent = "";
+        topicEl.textContent = state.topic;
+        tagEl.textContent = "FERTIG";
+        wordEl.textContent = "Keine Karten in dieser Auswahl";
+        cntEl.textContent = "Karte 0 von 0";
+        dateEl.textContent = "";
         return;
       }
-      const card = state.deck[state.index], showF = LANG[state.lang].dir() === "F2D" ? !state.flipped : state.flipped;
-      const text = (showF ? card.foreign : card.de).replace(/,\s*/g, ",\n");
-      $("card-topic").textContent = card.topic;
-      $("card-side-tag").textContent = showF ? LANG[state.lang].tag : "DEUTSCH";
-      wordEl.textContent = text;
-      wordEl.classList.toggle("multiline", text.includes("\n"));
-      $("card-counter").textContent = `Karte ${state.index + 1} von ${state.deck.length}`;
-      $("card-date").textContent = card.date;
+
+      const card = state.deck[state.index];
+      const isF2D = getDirection() === "F2D";
+      const showForeign = isF2D ? !state.flipped : state.flipped;
+      topicEl.textContent = card.topic;
+      tagEl.textContent = showForeign ? (state.lang === "en" ? "ENGLISCH" : "SPANISCH") : "DEUTSCH";
+      wordEl.textContent = showForeign ? card.foreign : card.de;
+      cntEl.textContent = `Karte ${state.index + 1} von ${state.deck.length}`;
+      dateEl.textContent = card.date || "";
     }
 
     function renderAll() {
@@ -349,108 +1188,241 @@
       $("ues-es").classList.toggle("active", state.lang === "es");
       $("ues-en-text").textContent = state.dirEn === "F2D" ? "Let's Go / E>D" : "Let's Go / D>E";
       $("ues-es-text").textContent = state.dirEs === "F2D" ? "¡Vamos! / S>D" : "¡Vamos! / D>S";
-
-      const src = LANG[state.lang].data(), dCounts = {};
-      src.forEach(c => { if (c.date) dCounts[c.date] = (dCounts[c.date] || 0) + 1; });
-      const menu = $("date-menu"); menu.innerHTML = "";
-      const addOpt = (v, l) => { const b = document.createElement("button"); b.type = "button"; b.className = "dropdown-item" + (state.date === v ? " selected" : ""); b.textContent = l; b.onclick = () => { state.date = v; state.index = 0; menu.classList.remove("open"); update(); }; menu.appendChild(b); };
-      addOpt("ALL", `Alle Daten (${src.length})`);
-      Object.keys(dCounts).sort((a, b) => parseDate(b) - parseDate(a)).forEach(d => addOpt(d, `${d} (${dCounts[d]})`));
-      $("date-label").textContent = state.date === "ALL" ? `Alle Daten (${src.length})` : `${state.date} (${dCounts[state.date] || 0})`;
-
-      const byDate = state.date === "ALL" ? src : src.filter(c => c.date === state.date), tCounts = {};
-      byDate.forEach(c => tCounts[c.topic] = (tCounts[c.topic] || 0) + 1);
-      $("cnt-topic-alle").textContent = byDate.length;
-      $("btn-topic-alle").classList.toggle("active", state.topic === "Alle");
-      const grid = $("topics-grid"); grid.innerHTML = "";
-      TOPIC_ROWS.forEach(row => {
-        if (!row.length) return;
-        const rEl = document.createElement("div"); rEl.className = "topic-row";
-        row.forEach(t => {
-          const isEmpty = !t || t.toLowerCase() === "[leer]" || (state.lang === "es" && t === "Simple Past");
-          const cnt = isEmpty ? 0 : (tCounts[t] || 0);
-          const b = document.createElement("button"); b.type = "button";
-          if (!isEmpty && cnt > 0) {
-            b.className = "topic-btn" + (state.topic === t ? " active" : "");
-            b.innerHTML = `<span class="topic-label">${t}</span><span class="topic-badge">${cnt}</span>`;
-            b.onclick = () => { state.topic = t; state.index = 0; update(); };
-          } else {
-            b.className = "topic-btn empty-slot";
-            b.disabled = true;
-            b.setAttribute("aria-hidden", "true");
-            b.innerHTML = `<span class="topic-label"></span>`;
-          }
-          rEl.appendChild(b);
-        });
-        grid.appendChild(rEl);
-      });
-
-      const base = state.topic === "Alle" ? byDate : byDate.filter(c => c.topic === state.topic), prog = getProg(), st = { unsolved: 0, practice: 0, known: 0 };
-      base.forEach(c => st[prog[c.id] || "unsolved"]++);
-      ["unsolved", "practice", "known"].forEach(k => { $(`cnt-${k}`).textContent = st[k]; $(`filter-${k}`).classList.toggle("active", state.status === k); });
+      renderDates();
+      renderTopics();
+      renderStatus();
       renderCard();
     }
 
-    function update() { rebuildDeck(); renderAll(); }
-    function resetAnim() { clearTimeout(animTimer); $("karte").classList.remove("flip-out", "flip-in-start", "slide-out-left", "slide-out-right", "slide-in-left", "slide-in-right"); }
+    /* =========================================================================
+       L. SUCHE (INKL. ✕-BUTTON-FIX ZUM SCHLIESSEN)
+       ========================================================================= */
+    function openSearchBar() {
+      state.searchOpen = true;
+      $("search-bar").classList.add("open");
+      $("btn-search").classList.add("active");
+      $("btn-search").setAttribute("aria-expanded", "true");
+      setTimeout(() => {
+        $("search-input").focus();
+        $("search-input").select();
+      }, 10);
+    }
 
+    function closeSearchBar() {
+      state.searchQuery = "";
+      state.searchMatches = [];
+      state.searchMatchIdx = 0;
+      $("search-input").value = "";
+      state.searchOpen = false;
+      $("search-bar").classList.remove("open");
+      $("btn-search").classList.remove("active");
+      $("btn-search").setAttribute("aria-expanded", "false");
+    }
+
+    function jumpToMatchedCard(card, matchPos, totalMatches) {
+      const prog = loadProgress(state.lang);
+      const cardStatus = prog[card.id] || "unsolved";
+
+      state.date = "ALL";
+      state.topic = card.topic || "Alle";
+      state.statusFilter = cardStatus;
+      state.flipped = false;
+
+      rebuildDeck();
+      const idxInDeck = state.deck.findIndex(item => item.id === card.id);
+      state.index = idxInDeck >= 0 ? idxInDeck : 0;
+
+      renderAll();
+      const suffix = totalMatches > 1 ? ` (${matchPos + 1}/${totalMatches})` : "";
+      showToast(`Gefunden: ${card.topic}${suffix}`, 2000);
+    }
+
+    function runVocabSearch(cycleNext = false) {
+      const q = ($("search-input").value || "").trim().toLowerCase();
+      if (!q) {
+        showToast("Bitte ein Wort eingeben", 1400);
+        return;
+      }
+
+      const data = getSourceData();
+      const matches = data.filter(item =>
+        String(item.foreign || "").toLowerCase().includes(q) ||
+        String(item.de || "").toLowerCase().includes(q)
+      );
+
+      if (!matches.length) {
+        state.searchQuery = q;
+        state.searchMatches = [];
+        state.searchMatchIdx = 0;
+        showToast("Nicht im Wortschatz", 1800);
+        return;
+      }
+
+      if (state.searchQuery === q && state.searchMatches.length > 0 && cycleNext) {
+        state.searchMatchIdx = (state.searchMatchIdx + 1) % matches.length;
+      } else {
+        state.searchMatchIdx = 0;
+      }
+
+      state.searchQuery = q;
+      state.searchMatches = matches;
+      jumpToMatchedCard(matches[state.searchMatchIdx], state.searchMatchIdx, matches.length);
+    }
+
+    /* =========================================================================
+       M. AKTIONEN: UMDREHEN, SPRACHAUSGABE, BEWERTEN
+       ========================================================================= */
     function flipCard() {
       if (!state.deck.length) return;
-      resetAnim(); const el = $("karte"); el.classList.add("flip-out");
-      animTimer = setTimeout(() => { state.flipped = !state.flipped; renderCard(); el.classList.remove("flip-out"); el.classList.add("flip-in-start"); requestAnimationFrame(() => el.classList.remove("flip-in-start")); }, 140);
+      const el = $("karte");
+      el.classList.add("flip-out");
+      setTimeout(() => {
+        state.flipped = !state.flipped;
+        renderCard();
+        el.classList.remove("flip-out");
+        el.classList.add("flip-in-start");
+        requestAnimationFrame(() => el.classList.remove("flip-in-start"));
+      }, 150);
     }
 
-    function stepCard(dir) {
+    function speakCard(e) {
+      e.stopPropagation();
+      if (!state.deck.length || !("speechSynthesis" in window)) return;
+      const card = state.deck[state.index];
+      const isF2D = getDirection() === "F2D";
+      const showForeign = isF2D ? !state.flipped : state.flipped;
+      const utter = new SpeechSynthesisUtterance(showForeign ? card.foreign : card.de);
+      utter.lang = showForeign ? (state.lang === "en" ? "en-GB" : "es-ES") : "de-DE";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function rateCard(status) {
       if (!state.deck.length) return;
-      resetAnim(); const el = $("karte"), outC = dir > 0 ? "slide-out-left" : "slide-out-right", inC = dir > 0 ? "slide-in-right" : "slide-in-left";
-      el.classList.add(outC);
-      animTimer = setTimeout(() => { state.index = (state.index + dir + state.deck.length) % state.deck.length; state.flipped = false; renderCard(); el.classList.remove(outC); el.classList.add(inC); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove(inC))); }, 120);
+      const card = state.deck[state.index];
+      const prog = loadProgress(state.lang);
+      prog[card.id] = status;
+      saveProgress(state.lang, prog);
+      rebuildDeck();
+      renderAll();
+      showToast(status === "known" ? "Als 'Kann ich' gespeichert" : "In 'Üben' verschoben", 1200);
     }
 
-    $("ues-en").onclick = () => { if (state.lang === "en") state.dirEn = state.dirEn === "F2D" ? "D2F" : "F2D"; else state.lang = "en"; state.topic = "Alle"; state.index = 0; update(); };
-    $("ues-es").onclick = () => { if (state.lang === "es") state.dirEs = state.dirEs === "F2D" ? "D2F" : "F2D"; else state.lang = "es"; state.topic = "Alle"; state.index = 0; update(); };
-    $("btn-topic-alle").onclick = () => { state.topic = "Alle"; state.index = 0; update(); };
-    $("date-btn").onclick = e => { e.stopPropagation(); $("date-menu").classList.toggle("open"); };
-    document.addEventListener("click", () => $("date-menu").classList.remove("open"));
-    $("btn-h-minus").onclick = () => { applyTopicHeight(state.topicH - 2); toast(`Button-Höhe: ${state.topicH}px`, 1100); };
-    $("btn-h-plus").onclick  = () => { applyTopicHeight(state.topicH + 2); toast(`Button-Höhe: ${state.topicH}px`, 1100); };
-    $("theme-icon").onclick = () => { applyTheme(state.themeIdx + 1); toast(`🎨 ${THEMES[state.themeIdx].label}`, 1500); };
-    document.querySelectorAll("[data-status]").forEach(b => b.onclick = () => { state.status = b.dataset.status; state.index = 0; update(); });
+    /* =========================================================================
+       N. EVENT-LISTENER
+       ========================================================================= */
+    $("ues-en").onclick = () => {
+      if (state.lang === "en") state.dirEn = state.dirEn === "F2D" ? "D2F" : "F2D";
+      else state.lang = "en";
+      state.topic = "Alle"; state.index = 0; rebuildDeck(); renderAll();
+    };
+    $("ues-es").onclick = () => {
+      if (state.lang === "es") state.dirEs = state.dirEs === "F2D" ? "D2F" : "F2D";
+      else state.lang = "es";
+      state.topic = "Alle"; state.index = 0; rebuildDeck(); renderAll();
+    };
+    $("btn-topic-alle").onclick = () => {
+      state.topic = "Alle"; state.index = 0; rebuildDeck(); renderAll();
+    };
+    $("date-btn").onclick = (e) => {
+      e.stopPropagation();
+      $("date-menu").classList.toggle("open");
+    };
+    document.addEventListener("click", () => {
+      $("date-menu").classList.remove("open");
+    });
+    $("theme-icon").onclick = () => {
+      applyTheme(state.themeIdx + 1);
+      showToast(`🎨 ${THEMES[state.themeIdx].label}`, 1600);
+    };
+    $("device-toggle").onclick = () => {
+      const next = state.device === "s20fe" ? "pixel" : "s20fe";
+      applyDeviceProfile(next);
+      showToast(`Layout: ${next === "pixel" ? "Pixel 10 Pro XL" : "Samsung S20 FE"}`, 1500);
+    };
+    document.querySelectorAll("[data-status-filter]").forEach(btn => {
+      btn.onclick = () => {
+        state.statusFilter = btn.dataset.statusFilter;
+        state.index = 0;
+        rebuildDeck();
+        renderAll();
+      };
+    });
     $("btn-reset").onclick = () => {
-      const b = $("btn-reset");
-      if (!state.resetTimer) { b.textContent = "Sicher?"; b.classList.add("confirm-reset"); state.resetTimer = setTimeout(() => { state.resetTimer = null; b.textContent = "Reset"; b.classList.remove("confirm-reset"); }, 3000); }
-      else { clearTimeout(state.resetTimer); state.resetTimer = null; b.textContent = "Reset"; b.classList.remove("confirm-reset"); setProg({}); update(); toast("Lernstand zurückgesetzt", 1600); }
+      const btn = $("btn-reset");
+      if (!state.resetConfirm) {
+        state.resetConfirm = true;
+        btn.textContent = "Sicher?";
+        btn.classList.add("confirm-reset");
+        state.resetTimer = setTimeout(() => {
+          state.resetConfirm = false;
+          btn.textContent = "Reset";
+          btn.classList.remove("confirm-reset");
+        }, 3000);
+      } else {
+        clearTimeout(state.resetTimer);
+        state.resetConfirm = false;
+        btn.textContent = "Reset";
+        btn.classList.remove("confirm-reset");
+        saveProgress(state.lang, {});
+        rebuildDeck();
+        renderAll();
+        showToast("Lernstand zurückgesetzt", 1800);
+      }
     };
     $("karte").onclick = flipCard;
-    $("btn-flip").onclick = e => { e.stopPropagation(); flipCard(); };
-    $("btn-listen").onclick = e => {
-      e.stopPropagation(); if (!state.deck.length || !("speechSynthesis" in window)) return;
-      const c = state.deck[state.index], showF = LANG[state.lang].dir() === "F2D" ? !state.flipped : state.flipped;
-      const u = new SpeechSynthesisUtterance(showF ? c.foreign : c.de);
-      u.lang = showF ? LANG[state.lang].speech : "de-DE";
-      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    $("btn-flip").onclick = (e) => { e.stopPropagation(); flipCard(); };
+    $("btn-listen").onclick = speakCard;
+    $("btn-prev").onclick = () => {
+      if (!state.deck.length) return;
+      state.index = (state.index - 1 + state.deck.length) % state.deck.length;
+      state.flipped = false;
+      renderCard();
     };
-    $("btn-prev").onclick = () => stepCard(-1);
-    $("btn-next").onclick = () => stepCard(1);
-    $("btn-shuffle").onclick = () => { for (let i = state.deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [state.deck[i], state.deck[j]] = [state.deck[j], state.deck[i]]; } state.index = 0; state.flipped = false; renderCard(); toast("Karten gemischt", 1100); };
-    const rate = st => { if (!state.deck.length) return; const p = getProg(); p[state.deck[state.index].id] = st; setProg(p); update(); toast(st === "known" ? "Kann ich" : "Üben", 1000); };
-    $("btn-again").onclick = () => rate("practice");
-    $("btn-known").onclick = () => rate("known");
-    $("btn-search").onclick = () => {
-      state.searchOpen = !state.searchOpen;
-      $("search-bar").classList.toggle("open", state.searchOpen);
-      $("btn-search").classList.toggle("active", state.searchOpen);
-      if (state.searchOpen) $("search-input").focus();
-      else { state.query = ""; $("search-input").value = ""; state.index = 0; update(); }
+    $("btn-next").onclick = () => {
+      if (!state.deck.length) return;
+      state.index = (state.index + 1) % state.deck.length;
+      state.flipped = false;
+      renderCard();
     };
-    $("search-input").oninput = e => { state.query = e.target.value; state.index = 0; rebuildDeck(); renderCard(); };
-    $("search-clear").onclick = () => { state.query = ""; $("search-input").value = ""; state.index = 0; update(); $("search-input").focus(); };
+    $("btn-shuffle").onclick = () => {
+      for (let i = state.deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.deck[i], state.deck[j]] = [state.deck[j], state.deck[i]];
+      }
+      state.index = 0; state.flipped = false; renderCard();
+      showToast("Karten gemischt", 1200);
+    };
+    $("btn-again").onclick = () => rateCard("practice");
+    $("btn-known").onclick = () => rateCard("known");
 
-    const savedH = parseInt(localStorage.getItem(HEIGHT_KEY) || "26", 10);
-    if (!Number.isNaN(savedH)) applyTopicHeight(savedH);
-    const savedT = parseInt(localStorage.getItem(SOURCES.CS.key) || "0", 10);
-    if (!Number.isNaN(savedT) && savedT < THEMES.length) applyTheme(savedT);
-    update();
+    // Suche-Event-Listener
+    $("btn-search").onclick = (e) => {
+      e.stopPropagation();
+      if (state.searchOpen) closeSearchBar();
+      else openSearchBar();
+    };
+    $("search-clear").onclick = () => {
+      closeSearchBar();
+    };
+    $("btn-search-next").onclick = () => runVocabSearch(true);
+    $("search-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runVocabSearch(true);
+      } else if (e.key === "Escape") {
+        closeSearchBar();
+      }
+    });
+
+    /* =========================================================================
+       O. APP-START
+       ========================================================================= */
+    applyDeviceProfile(detectInitialDevice());
+    const savedTheme = parseInt(localStorage.getItem(SHEET_SOURCES.CS.storageKey) || "0", 10);
+    if (!Number.isNaN(savedTheme) && savedTheme < THEMES.length) applyTheme(savedTheme);
+    rebuildDeck();
+    renderAll();
     syncSheets();
   </script>
 </body>
