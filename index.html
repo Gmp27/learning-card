@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="c14-royal-sapphire" data-device="s20fe">
+<html lang="de" data-theme="c14-royal-sapphire">
 <head>
   <!-- =========================================================================
        1. KOPFBEREICH (META-DATEN, CACHE-SCHUTZ, PWA, SCHRIFTART COMFORTAA)
@@ -50,6 +50,7 @@
       --ub-soft: #7DB2FF;
       --icon-badge-bg: #E6F0FF;
       --icon-badge-fg: #0D2C8E;
+      --topic-btn-h: 28px;
     }
 
     /* =========================================================================
@@ -105,10 +106,12 @@
 
     .ues-side {
       width: 100%;
+      height: 36px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-light);
       background-color: var(--btn-bg);
@@ -150,22 +153,23 @@
     }
 
     .ab-top-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.25fr) 28px 28px 34px;
       align-items: stretch;
-      justify-content: space-between;
       gap: 3px;
       width: 100%;
     }
 
-    .ab-top-row > .topic-btn { flex: 1.05 1 0; min-width: 0; }
-    .dropdown-wrap { position: relative; display: inline-flex; flex: 1.15 1 0; min-width: 0; }
+    .dropdown-wrap { position: relative; display: inline-flex; min-width: 0; }
 
     .ab-select-btn {
       width: 100%;
+      height: 28px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
+      font-size: 9.5px;
       font-weight: 600;
       padding: 0 6px;
       display: inline-flex;
@@ -179,14 +183,13 @@
 
     .ab-select-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .theme-icon-btn,
-    .device-toggle-btn {
-      flex: 0 0 auto;
+    .height-step-btn,
+    .theme-icon-btn {
+      height: 28px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
-      padding: 0 7px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -195,8 +198,23 @@
       white-space: nowrap;
     }
 
-    .theme-icon-btn:active,
-    .device-toggle-btn:active {
+    .height-step-btn {
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .height-step-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .theme-icon-btn {
+      font-size: 12px;
+      padding: 0 6px;
+    }
+
+    .height-step-btn:active:not(:disabled),
+    .theme-icon-btn:active {
       background-color: var(--btn-active-bg);
       color: var(--btn-active-text);
     }
@@ -259,10 +277,12 @@
     .topic-btn {
       flex: 1 1 0;
       min-width: 0;
+      height: var(--topic-btn-h, 28px);
       border-radius: 4px;
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
+      font-size: 9.5px;
       font-weight: 600;
       padding: 0 4px;
       display: inline-flex;
@@ -274,11 +294,20 @@
       overflow: hidden;
     }
 
+    #btn-topic-alle {
+      height: 28px;
+    }
+
     .topic-btn.active {
       background-color: var(--btn-active-bg);
       color: var(--btn-active-text);
       border-color: var(--text-light);
       font-weight: 700;
+    }
+
+    .topic-btn.empty-slot {
+      visibility: hidden;
+      pointer-events: none;
     }
 
     .topic-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -289,6 +318,7 @@
       border: none;
       border-radius: 4px;
       padding: 0 2px;
+      font-size: 8.5px;
       font-weight: 700;
       line-height: 1.15;
       flex-shrink: 0;
@@ -311,10 +341,12 @@
 
     .ls-btn {
       flex: 1 1 auto;
+      height: 30px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
       background-color: var(--ls-btn-bg);
       color: var(--ls-text);
+      font-size: 9.5px;
       font-weight: 700;
       padding: 0 4px;
       display: inline-flex;
@@ -337,6 +369,7 @@
       border: none;
       border-radius: 4px;
       padding: 0 2px;
+      font-size: 8.5px;
       font-weight: 700;
       line-height: 1.15;
     }
@@ -503,10 +536,12 @@
 
     .ub-side-btn {
       grid-row: 1 / 3;
+      height: 70px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
+      font-size: 10.5px;
       font-weight: 600;
       padding: 0 11px;
       cursor: pointer;
@@ -521,6 +556,7 @@
     .ub-top-row {
       grid-column: 2;
       grid-row: 1;
+      height: 28px;
       display: flex;
       align-items: stretch;
       gap: 4px;
@@ -534,6 +570,7 @@
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
+      font-size: 9.5px;
       font-weight: 600;
       padding: 0 6px;
       cursor: pointer;
@@ -575,8 +612,10 @@
     }
 
     .ub-rate-btn {
+      height: 38px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
+      font-size: 9px;
       font-weight: 700;
       line-height: 1.15;
       padding: 2px 4px;
@@ -609,42 +648,6 @@
       white-space: nowrap;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
-
-    /* =========================================================================
-       11. GERÄTE-PROFIL A: SAMSUNG GALAXY S20 FE
-       ========================================================================= */
-    html[data-device="s20fe"] .ues-side { height: 38px; font-size: 11px; }
-    html[data-device="s20fe"] .topic-btn,
-    html[data-device="s20fe"] .ab-select-btn,
-    html[data-device="s20fe"] .theme-icon-btn,
-    html[data-device="s20fe"] .device-toggle-btn { height: 30px; font-size: 9.5px; }
-    html[data-device="s20fe"] .topic-badge { font-size: 8.5px; }
-    html[data-device="s20fe"] .ls-btn { height: 32px; font-size: 9.5px; }
-    html[data-device="s20fe"] .ls-badge { font-size: 8.5px; }
-    html[data-device="s20fe"] .ub-side-btn { height: 74px; font-size: 10.5px; }
-    html[data-device="s20fe"] .ub-top-row { height: 30px; }
-    html[data-device="s20fe"] .ub-shuffle-btn { font-size: 9.5px; }
-    html[data-device="s20fe"] .ub-rate-btn { height: 40px; font-size: 9px; }
-
-    /* =========================================================================
-       12. GERÄTE-PROFIL B: GOOGLE PIXEL 10 PRO XL
-       ========================================================================= */
-    html[data-device="pixel"] #ab { gap: 2px; padding: 3px; }
-    html[data-device="pixel"] .ab-topics-grid { gap: 2px; }
-    html[data-device="pixel"] .topic-row { gap: 2px; }
-    html[data-device="pixel"] .ues-side { height: 30px; font-size: 10px; }
-    html[data-device="pixel"] .topic-btn,
-    html[data-device="pixel"] .ab-select-btn,
-    html[data-device="pixel"] .theme-icon-btn,
-    html[data-device="pixel"] .device-toggle-btn { height: 22px; font-size: 7.9px; padding: 0 3px; }
-    html[data-device="pixel"] .topic-badge { font-size: 7.2px; padding: 0 2px; }
-    html[data-device="pixel"] .ls-btn { height: 24px; font-size: 8.2px; }
-    html[data-device="pixel"] .ls-badge { font-size: 7.4px; }
-    html[data-device="pixel"] .card-footer { font-size: 9.5px; }
-    html[data-device="pixel"] .ub-side-btn { height: 54px; font-size: 9.2px; padding: 0 7px; }
-    html[data-device="pixel"] .ub-top-row { height: 22px; }
-    html[data-device="pixel"] .ub-shuffle-btn { font-size: 8.5px; }
-    html[data-device="pixel"] .ub-rate-btn { height: 30px; font-size: 8px; }
   </style>
 </head>
 <body>
@@ -690,12 +693,11 @@
           <div id="date-menu" class="dropdown-menu" role="listbox"></div>
         </div>
 
-        <button id="theme-icon" type="button" class="theme-icon-btn" title="Farbset wechseln">
-          <span style="font-size:12px;line-height:1;">🎨</span>
-        </button>
+        <button id="btn-h-minus" type="button" class="height-step-btn" title="Themen-Buttons niedriger" aria-label="Themen-Buttons niedriger">−</button>
+        <button id="btn-h-plus" type="button" class="height-step-btn" title="Themen-Buttons höher" aria-label="Themen-Buttons höher">+</button>
 
-        <button id="device-toggle" type="button" class="device-toggle-btn" title="Geräte-Layout umschalten">
-          <span id="device-label">S20</span>
+        <button id="theme-icon" type="button" class="theme-icon-btn" title="Farbset wechseln">
+          <span style="line-height:1;">🎨</span>
         </button>
       </div>
 
@@ -773,15 +775,16 @@
 
   <script>
     /* =========================================================================
-       0. AUTO-CACHE-RESET BEIM START (Darstellung / Color Sets)
+       0. AUTO-CACHE-RESET BEIM START (Darstellung / Color Sets / Themen)
        ========================================================================= */
-    const APP_VERSION = "2027-01-01-v6";
+    const APP_VERSION = "2027-01-01-v12";
 
     (async function checkDisplayCache() {
       const savedVer = localStorage.getItem("vocabu_app_version");
       if (savedVer === APP_VERSION) return;
 
       localStorage.removeItem("vocabu_cache_cs_v1");
+      localStorage.removeItem("vocabu_cache_th_v1");
 
       if ("caches" in window) {
         try {
@@ -795,7 +798,7 @@
     })();
 
     /* =========================================================================
-       A. KONFIGURATION: GOOGLE SHEETS CSV-QUELLEN (JWS, JWE, CS)
+       A. KONFIGURATION: GOOGLE SHEETS CSV-QUELLEN (JWS, JWE, CS, TH)
        ========================================================================= */
     const SHEET_SOURCES = {
       JWS: {
@@ -815,21 +818,16 @@
         storageKey: "vamos_6d_theme",
         cacheKey: "vocabu_cache_cs_v1",
         csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3RVcnG1rkvpBK2fpaStdsGt54WIAXjStiT8e0KxDfV_amfxyHODxgP-rsrJcV3RpiLowdHmAIQj_/pub?gid=0&single=true&output=csv"
+      },
+      TH: {
+        label: "TH",
+        cacheKey: "vocabu_cache_th_v1",
+        csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQPmDylGDrkN6Odu3WzL2iF5g3N1oOCbKWn0kHKzcI6g5yt27ikLjvQDtamsF25wlHo4smjcv5s_5l/pub?gid=0&single=true&output=csv"
       }
     };
 
     /* =========================================================================
-       B. THEMEN-ANORDNUNG IN #ab
-       ========================================================================= */
-    const TOPIC_ROWS = [
-      ["Nomen", "Menschen", "Orte", "Natur"],
-      ["Dinge", "Schule", "Verben", "Adjektive"],
-      ["Zahlen & Zeiten", "Satzbausteine", "Sätze & Phrasen"],
-      ["Simple Past"]
-    ];
-
-    /* =========================================================================
-       C. FALLBACK-DATEN
+       B. FALLBACK-DATEN (ohne Themen — TH kommt ausschließlich aus Google Sheets)
        ========================================================================= */
     const DEFAULT_THEMES = [
       { name: "c14-royal-sapphire", label: "C14 Royal Sapphire", vars: null }
@@ -842,11 +840,15 @@
     ];
 
     /* =========================================================================
-       D. APP-ZUSTAND & CACHE LADEN
+       C. APP-ZUSTAND & CACHE LADEN
        ========================================================================= */
     let JWE_DATA = loadCache(SHEET_SOURCES.JWE.cacheKey) || DEFAULT_JWE;
     let JWS_DATA = loadCache(SHEET_SOURCES.JWS.cacheKey) || DEFAULT_JWS;
     let THEMES = loadCache(SHEET_SOURCES.CS.cacheKey) || DEFAULT_THEMES;
+    let TOPIC_ROWS = loadCache(SHEET_SOURCES.TH.cacheKey) || [];
+
+    const TOPIC_H_KEY = "vocabu_topic_btn_height_v1";
+    let topicBtnH = Math.min(44, Math.max(18, parseInt(localStorage.getItem(TOPIC_H_KEY) || "28", 10)));
 
     let state = {
       lang: "en",
@@ -859,7 +861,6 @@
       index: 0,
       flipped: false,
       themeIdx: 0,
-      device: "s20fe",
       resetConfirm: false,
       resetTimer: null,
       searchOpen: false,
@@ -871,26 +872,20 @@
     const $ = (id) => document.getElementById(id);
 
     /* =========================================================================
-       E. GERÄTE-PROFIL (SAMSUNG S20 FE / GOOGLE PIXEL 10 PRO XL)
+       D. BUTTON-HÖHE FÜR THEMEN IN #ab (− / +)
        ========================================================================= */
-    function detectInitialDevice() {
-      const saved = localStorage.getItem("vocabu_device_profile");
-      if (saved === "s20fe" || saved === "pixel") return saved;
-      const ua = (navigator.userAgent || "").toLowerCase();
-      if (ua.includes("pixel")) return "pixel";
-      return "s20fe";
-    }
-
-    function applyDeviceProfile(dev) {
-      state.device = dev === "pixel" ? "pixel" : "s20fe";
-      document.documentElement.setAttribute("data-device", state.device);
-      localStorage.setItem("vocabu_device_profile", state.device);
-      const lbl = $("device-label");
-      if (lbl) lbl.textContent = state.device === "pixel" ? "PX" : "S20";
+    function applyTopicBtnHeight(h) {
+      topicBtnH = Math.min(44, Math.max(18, h));
+      document.documentElement.style.setProperty("--topic-btn-h", `${topicBtnH}px`);
+      localStorage.setItem(TOPIC_H_KEY, String(topicBtnH));
+      const minusBtn = $("btn-h-minus");
+      const plusBtn = $("btn-h-plus");
+      if (minusBtn) minusBtn.disabled = topicBtnH <= 18;
+      if (plusBtn) plusBtn.disabled = topicBtnH >= 44;
     }
 
     /* =========================================================================
-       F. CSV-PARSER & DATEN-KONVERTER
+       E. CSV-PARSER & DATEN-KONVERTER
        ========================================================================= */
     function parseCSV(text) {
       const clean = text.replace(/^\uFEFF/, "");
@@ -974,8 +969,14 @@
       return themes;
     }
 
+    function rowsToTopics(rows) {
+      return rows.slice(1, 7)
+        .map(r => r.slice(1).filter(c => c !== "").map(c => c.trim()))
+        .filter(r => r.length > 0);
+    }
+
     /* =========================================================================
-       G. LOCALSTORAGE & TOAST
+       F. LOCALSTORAGE & TOAST
        ========================================================================= */
     function loadCache(key) {
       try {
@@ -997,13 +998,14 @@
     }
 
     /* =========================================================================
-       H. GOOGLE SHEETS SYNC
+       G. GOOGLE SHEETS SYNC (JWE, JWS, CS, TH)
        ========================================================================= */
     async function syncSheets() {
       const results = await Promise.allSettled([
-        fetch(SHEET_SOURCES.JWE.csvUrl).then(r => r.text()),
-        fetch(SHEET_SOURCES.JWS.csvUrl).then(r => r.text()),
-        fetch(SHEET_SOURCES.CS.csvUrl).then(r => r.text())
+        fetch(SHEET_SOURCES.JWE.csvUrl, { cache: "no-store" }).then(r => r.text()),
+        fetch(SHEET_SOURCES.JWS.csvUrl, { cache: "no-store" }).then(r => r.text()),
+        fetch(SHEET_SOURCES.CS.csvUrl, { cache: "no-store" }).then(r => r.text()),
+        fetch(SHEET_SOURCES.TH.csvUrl, { cache: "no-store" }).then(r => r.text())
       ]);
 
       let updated = false;
@@ -1023,16 +1025,24 @@
           updated = true;
         }
       }
+      if (results[3].status === "fulfilled") {
+        const parsedTopics = rowsToTopics(parseCSV(results[3].value));
+        if (parsedTopics.length > 0) {
+          TOPIC_ROWS = parsedTopics;
+          saveCache(SHEET_SOURCES.TH.cacheKey, parsedTopics);
+          updated = true;
+        }
+      }
 
       rebuildDeck();
       renderAll();
 
       const prefix = updated ? "✓ Geladen" : "Offline-Cache";
-      showToast(`${prefix}: EN ${JWE_DATA.length} · ES ${JWS_DATA.length} · CS ${THEMES.length}`, 3200);
+      showToast(`${prefix}: EN ${JWE_DATA.length} · ES ${JWS_DATA.length}`, 3200);
     }
 
     /* =========================================================================
-       I. FORTSCHRITT & FARBSCHEMA
+       H. FORTSCHRITT & FARBSCHEMA
        ========================================================================= */
     function loadProgress(lang) {
       const key = lang === "en" ? SHEET_SOURCES.JWE.storageKey : SHEET_SOURCES.JWS.storageKey;
@@ -1061,7 +1071,7 @@
     }
 
     /* =========================================================================
-       J. FILTERUNG & DECK-AUFBAU
+       I. FILTERUNG & DECK-AUFBAU
        ========================================================================= */
     function getFilteredByDate(data) {
       return state.date === "ALL" ? data : data.filter(item => item.date === state.date);
@@ -1081,7 +1091,7 @@
     }
 
     /* =========================================================================
-       K. OBERFLÄCHE RENDERN
+       J. OBERFLÄCHE RENDERN
        ========================================================================= */
     function renderTopics() {
       const grid = $("topics-grid");
@@ -1094,16 +1104,27 @@
       $("btn-topic-alle").classList.toggle("active", state.topic === "Alle");
 
       TOPIC_ROWS.forEach(row => {
-        const visible = row.filter(t => !(state.lang === "es" && t === "Simple Past"));
-        if (!visible.length) return;
+        // Button nur anzeigen, wenn es zum Thema mindestens 1 Vokabel gibt
+        const hasVisible = row.some(t => t && t.toLowerCase() !== "[leer]" && (counts[t] || 0) > 0);
+        if (!hasVisible) return;
+
         const rowEl = document.createElement("div");
         rowEl.className = "topic-row";
-        visible.forEach(t => {
+        row.forEach(t => {
+          const count = t ? (counts[t] || 0) : 0;
+          const isEmpty = !t || t.toLowerCase() === "[leer]" || count === 0;
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "topic-btn" + (state.topic === t ? " active" : "");
-          btn.innerHTML = `<span class="topic-label">${t}</span><span class="topic-badge">${counts[t] || 0}</span>`;
-          btn.onclick = () => { state.topic = t; state.index = 0; rebuildDeck(); renderAll(); };
+          if (isEmpty) {
+            btn.className = "topic-btn empty-slot";
+            btn.setAttribute("aria-hidden", "true");
+            btn.tabIndex = -1;
+            btn.innerHTML = `<span class="topic-label">&nbsp;</span>`;
+          } else {
+            btn.className = "topic-btn" + (state.topic === t ? " active" : "");
+            btn.innerHTML = `<span class="topic-label">${t}</span><span class="topic-badge">${count}</span>`;
+            btn.onclick = () => { state.topic = t; state.index = 0; rebuildDeck(); renderAll(); };
+          }
           rowEl.appendChild(btn);
         });
         grid.appendChild(rowEl);
@@ -1195,7 +1216,7 @@
     }
 
     /* =========================================================================
-       L. SUCHE (INKL. ✕-BUTTON-FIX ZUM SCHLIESSEN)
+       K. SUCHE (INKL. ✕-BUTTON-FIX ZUM SCHLIESSEN)
        ========================================================================= */
     function openSearchBar() {
       state.searchOpen = true;
@@ -1270,7 +1291,7 @@
     }
 
     /* =========================================================================
-       M. AKTIONEN: UMDREHEN, SPRACHAUSGABE, BEWERTEN
+       L. AKTIONEN: UMDREHEN, SPRACHAUSGABE, BEWERTEN
        ========================================================================= */
     function flipCard() {
       if (!state.deck.length) return;
@@ -1309,7 +1330,7 @@
     }
 
     /* =========================================================================
-       N. EVENT-LISTENER
+       M. EVENT-LISTENER
        ========================================================================= */
     $("ues-en").onclick = () => {
       if (state.lang === "en") state.dirEn = state.dirEn === "F2D" ? "D2F" : "F2D";
@@ -1331,14 +1352,11 @@
     document.addEventListener("click", () => {
       $("date-menu").classList.remove("open");
     });
+    $("btn-h-minus").onclick = () => applyTopicBtnHeight(topicBtnH - 2);
+    $("btn-h-plus").onclick = () => applyTopicBtnHeight(topicBtnH + 2);
     $("theme-icon").onclick = () => {
       applyTheme(state.themeIdx + 1);
       showToast(`🎨 ${THEMES[state.themeIdx].label}`, 1600);
-    };
-    $("device-toggle").onclick = () => {
-      const next = state.device === "s20fe" ? "pixel" : "s20fe";
-      applyDeviceProfile(next);
-      showToast(`Layout: ${next === "pixel" ? "Pixel 10 Pro XL" : "Samsung S20 FE"}`, 1500);
     };
     document.querySelectorAll("[data-status-filter]").forEach(btn => {
       btn.onclick = () => {
@@ -1416,9 +1434,9 @@
     });
 
     /* =========================================================================
-       O. APP-START
+       N. APP-START
        ========================================================================= */
-    applyDeviceProfile(detectInitialDevice());
+    applyTopicBtnHeight(topicBtnH);
     const savedTheme = parseInt(localStorage.getItem(SHEET_SOURCES.CS.storageKey) || "0", 10);
     if (!Number.isNaN(savedTheme) && savedTheme < THEMES.length) applyTheme(savedTheme);
     rebuildDeck();
