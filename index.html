@@ -738,7 +738,7 @@
   <div id="toast"></div>
 
   <script>
-    const APP_VERSION = "2027-01-01-v18";
+    const APP_VERSION = "2027-01-01-v19";
 
     (async function checkDisplayCache() {
       const savedVer = localStorage.getItem("vocabu_app_version");
@@ -830,7 +830,6 @@
       if (plusBtn) plusBtn.disabled = topicBtnH >= 44;
     }
 
-    // Einheitliche Schriftgröße für alle Themen-Buttons in #ab (kein Text wird gekürzt)
     function fitTopicFontSizes() {
       const buttons = Array.from(document.querySelectorAll("#ab .topic-btn:not(.empty-slot)"));
       if (!buttons.length) return;
