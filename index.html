@@ -1,57 +1,63 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="modern-anthrazit">
+<html lang="de" data-theme="c14-royal-sapphire" data-device="s20fe">
 <head>
+  <!-- =========================================================================
+       1. KOPFBEREICH (META-DATEN, CACHE-SCHUTZ, PWA, SCHRIFTART COMFORTAA)
+       ========================================================================= -->
   <meta charset="UTF-8" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#111827" id="meta-theme-color" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0D2C8E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="VOCABU" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-512.png" />
   <title>VOCABU — Englisch &amp; Spanisch</title>
 
+  <!-- Google Font: Comfortaa -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
+    /* =========================================================================
+       2. STANDARD-FARBSCHEMA (FALLBACK: C14 Royal Sapphire)
+       ========================================================================= */
     :root,
-    [data-theme="modern-anthrazit"] {
-      --hg-bg: #111827;
-      --panel-bg: #374151;
-      --btn-bg: #6B7280;
-      --btn-active-bg: #D1D5DB;
-      --btn-active-text: #111827;
-      --border-col: #D1D5DB;
-      --bhg: #374151;
-      --ls-surface: var(--panel-bg);
-      --ls-btn-bg: var(--btn-bg);
-      --ls-btn-active: var(--btn-active-bg);
-      --ls-text: #FFFFFF;
-      --ls-active-text: var(--btn-active-text);
-      --text-light: #FFFFFF;
-      --counter-gray: #E5E7EB;
-      --card-bg: #E5E7EB;
-      --card-text: #111827;
-      --card-muted: #374151;
-      --card-line: #9CA3AF;
-      --ub-dark: #111827;
-      --ub-mid: var(--btn-bg);
-      --ub-soft: var(--btn-active-bg);
-      --icon-badge-bg: #E5E7EB;
-      --icon-badge-fg: #111827;
-      --topic-btn-h: 22px;
+    [data-theme="c14-royal-sapphire"] {
+      --hg-bg: #0D2C8E;
+      --panel-bg: #1746A2;
+      --btn-bg: #3B82F6;
+      --btn-active-bg: #7DB2FF;
+      --btn-active-text: #0D2C8E;
+      --border-col: #7DB2FF;
+      --ls-surface: #DCEBFF;
+      --ls-btn-bg: #DCEBFF;
+      --ls-btn-active: #7DB2FF;
+      --ls-text: #0D2C8E;
+      --ls-badge-bg: #E6F0FF;
+      --text-light: #E6F0FF;
+      --card-bg: #E6F0FF;
+      --card-text: #0D2C8E;
+      --card-muted: #1746A2;
+      --card-line: #93C5FD;
+      --ub-dark: #0D2C8E;
+      --ub-mid: #1E40AF;
+      --ub-soft: #7DB2FF;
+      --icon-badge-bg: #E6F0FF;
+      --icon-badge-fg: #0D2C8E;
     }
 
+    /* =========================================================================
+       3. GLOBALE BASIS & HAUPTCONTAINER (#hg)
+       ========================================================================= */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Comfortaa", system-ui, -apple-system, sans-serif;
+      font-family: "Comfortaa", sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -68,7 +74,7 @@
       height: 100dvh;
       max-width: 720px;
       margin: 0 auto;
-      padding: calc(5px + env(safe-area-inset-top, 0px)) 5px calc(5px + env(safe-area-inset-bottom, 0px)) 5px;
+      padding: 5px;
       background-color: var(--hg-bg);
       display: flex;
       flex-direction: column;
@@ -84,22 +90,22 @@
       flex-shrink: 0;
     }
 
-    /* #ues */
+    /* =========================================================================
+       4. BEREICH #ues: KOPFZEILE (ENGLISCH / SPANISCH TOGGLE)
+       ========================================================================= */
     #ues {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 5px;
       padding: 4px;
     }
 
     .ues-side {
       width: 100%;
-      height: 34px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      font-size: 11px;
       font-weight: 700;
       color: var(--text-light);
       background-color: var(--btn-bg);
@@ -111,15 +117,15 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: background-color 0.14s ease, color 0.14s ease;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
     }
 
+    .ues-side:active { transform: scale(0.985); }
     .ues-side.active {
       background-color: var(--btn-active-bg);
       color: var(--btn-active-text);
       border-color: var(--text-light);
     }
-
     .ues-side > * { pointer-events: none; }
 
     .flag-svg {
@@ -128,107 +134,75 @@
       border-radius: 2px;
       display: block;
       flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
     }
 
-    /* #ab */
+    /* =========================================================================
+       5. BEREICH #ab: AUSWAHL- & FILTERBEREICH
+       ========================================================================= */
     #ab {
       display: flex;
       flex-direction: column;
       gap: 3px;
-      position: relative;
     }
 
     .ab-top-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.25fr) 26px 26px 32px;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
       gap: 3px;
       width: 100%;
-      align-items: stretch;
     }
 
-    .dropdown-wrap {
-      position: relative;
-      display: flex;
-      min-width: 0;
+    .ab-top-row > .topic-btn { flex: 1.05 1 0; min-width: 0; }
+    .dropdown-wrap { position: relative; display: inline-flex; flex: 1.15 1 0; min-width: 0; }
+
+    .ab-select-btn {
       width: 100%;
-    }
-
-    .topic-btn,
-    .ab-select-btn,
-    .height-step-btn,
-    .theme-icon-btn {
-      height: 22px;
-      min-height: 22px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
-      font-size: 8px;
       font-weight: 600;
-      padding: 0 4px;
+      padding: 0 6px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
-      min-width: 0;
     }
 
-    .ab-select-btn { width: 100%; }
-    .height-step-btn {
-      width: 100%;
-      padding: 0;
-      font-size: 13px;
+    .ab-select-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .theme-icon-btn,
+    .device-toggle-btn {
+      flex: 0 0 auto;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      padding: 0 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
       font-weight: 700;
-      line-height: 1;
-    }
-    .height-step-btn:disabled {
-      opacity: 0.4;
-      cursor: default;
-    }
-    .theme-icon-btn { width: 100%; padding: 0; font-size: 12px; }
-
-    .topic-btn.active {
-      background-color: var(--btn-active-bg);
-      color: var(--btn-active-text);
-      border-color: var(--text-light);
-      font-weight: 700;
-    }
-
-    .topic-btn.empty-slot {
-      opacity: 0.45;
-      cursor: default;
-      pointer-events: none;
-    }
-
-    .topic-label,
-    .ab-select-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .topic-badge {
-      background-color: transparent;
-      color: var(--counter-gray);
-      font-size: 7.2px;
-      font-weight: 700;
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .topic-btn.active .topic-badge {
-      color: rgba(51, 51, 51, 0.75);
+    .theme-icon-btn:active,
+    .device-toggle-btn:active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
     }
 
     .dropdown-menu {
       position: absolute;
       top: calc(100% + 2px);
       left: 0;
-      right: 0;
-      min-width: 160px;
+      min-width: 170px;
       max-height: 220px;
       overflow-y: auto;
       background-color: var(--panel-bg);
@@ -241,7 +215,6 @@
       gap: 2px;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
     }
-
     .dropdown-menu.open { display: flex; }
 
     .dropdown-item {
@@ -251,13 +224,12 @@
       border: 1px solid transparent;
       border-radius: 4px;
       color: var(--text-light);
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 600;
       padding: 5px 6px;
       cursor: pointer;
       white-space: nowrap;
     }
-
     .dropdown-item:hover,
     .dropdown-item.selected {
       background-color: var(--btn-active-bg);
@@ -265,7 +237,7 @@
       font-weight: 700;
     }
 
-    #topics-grid {
+    .ab-topics-grid {
       display: flex;
       flex-direction: column;
       gap: 3px;
@@ -275,27 +247,56 @@
     .topic-row {
       display: flex;
       flex-wrap: nowrap;
+      align-items: stretch;
+      justify-content: space-between;
       gap: 3px;
       width: 100%;
     }
 
-    .topic-row .topic-btn {
+    .topic-btn {
       flex: 1 1 0;
-      height: var(--topic-btn-h, 22px);
-      min-height: var(--topic-btn-h, 22px);
-      max-height: var(--topic-btn-h, 22px);
-      padding: 0 3px;
+      min-width: 0;
+      border-radius: 4px;
+      border: 1px solid var(--border-col);
+      background-color: var(--btn-bg);
+      color: var(--text-light);
+      font-weight: 600;
+      padding: 0 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      white-space: nowrap;
       overflow: hidden;
     }
-    .topic-row .topic-label {
-      overflow: visible;
-      text-overflow: clip;
-      white-space: nowrap;
+
+    .topic-btn.active {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--text-light);
+      font-weight: 700;
     }
 
-    /* #ls — gleiche Hintergrundfarbe wie #ues, #ab und #ub */
+    .topic-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .topic-badge {
+      background-color: transparent;
+      color: inherit;
+      border: none;
+      border-radius: 4px;
+      padding: 0 2px;
+      font-weight: 700;
+      line-height: 1.15;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    /* =========================================================================
+       6. BEREICH #ls: LERNSTAND-LEISTE (BHG-HINTERGRUND)
+       ========================================================================= */
     #ls {
-      background-color: var(--panel-bg);
+      background-color: var(--ls-surface);
       border: 1px solid var(--border-col);
       border-radius: 5px;
       padding: 3px 4px;
@@ -307,14 +308,12 @@
 
     .ls-btn {
       flex: 1 1 auto;
-      height: 26px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
-      background-color: var(--btn-bg);
-      color: var(--text-light);
-      font-size: 9px;
+      background-color: var(--ls-btn-bg);
+      color: var(--ls-text);
       font-weight: 700;
-      padding: 0 5px;
+      padding: 0 4px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -324,27 +323,31 @@
     }
 
     .ls-btn.active {
-      background-color: var(--btn-active-bg);
-      color: var(--btn-active-text);
-      border-color: var(--text-light);
+      background-color: var(--ls-btn-active);
+      border-color: var(--ls-text);
+      box-shadow: inset 0 0 0 1px var(--ls-text);
     }
 
     .ls-badge {
-      font-size: 8.2px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
       background-color: transparent;
+      color: var(--ls-text);
       border: none;
+      border-radius: 4px;
+      padding: 0 2px;
+      font-weight: 700;
+      line-height: 1.15;
     }
 
-    #btn-reset { flex: 0 0 auto; padding: 0 9px; }
+    #btn-reset { flex: 0 0 auto; padding: 0 8px; }
     #btn-reset.confirm-reset {
       background-color: #DC2626;
       color: #FFFFFF;
       border-color: #991B1B;
     }
 
-    /* #karte */
+    /* =========================================================================
+       7. BEREICH #karte: LERNKARTE MIT 3D-FLIP & SLIDE-ANIMATION
+       ========================================================================= */
     .karte-stage {
       flex: 1 1 0;
       min-height: 0;
@@ -368,15 +371,12 @@
       cursor: pointer;
       user-select: none;
       transform-style: preserve-3d;
+      will-change: transform, opacity;
       transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.2s ease;
     }
 
     #karte.flip-out { transform: rotateY(90deg) scale(0.97); }
     #karte.flip-in-start { transition: none; transform: rotateY(-90deg) scale(0.97); }
-    #karte.slide-out-left { transform: translateX(-28px); opacity: 0.15; }
-    #karte.slide-out-right { transform: translateX(28px); opacity: 0.15; }
-    #karte.slide-in-left { transition: none; transform: translateX(-28px); opacity: 0.15; }
-    #karte.slide-in-right { transition: none; transform: translateX(28px); opacity: 0.15; }
 
     .card-header, .card-footer {
       display: grid;
@@ -385,11 +385,10 @@
       gap: 6px;
       flex-shrink: 0;
     }
-
     .card-header { padding-bottom: 6px; border-bottom: 1px solid var(--card-line); }
     .card-footer { padding-top: 6px; border-top: 1px solid var(--card-line); font-size: 10.5px; font-weight: 600; }
 
-    .card-topic-label { justify-self: start; font-size: 11px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card-topic-label { justify-self: start; font-size: 11px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
     .card-side-tag { justify-self: center; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--card-muted); }
 
     .btn-listen, .btn-flip {
@@ -406,7 +405,6 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
     .btn-listen { justify-self: end; }
     .btn-flip { justify-self: center; }
     #card-counter { justify-self: start; white-space: nowrap; }
@@ -437,13 +435,25 @@
       padding: 8px 6px;
       overflow-y: auto;
     }
+    .card-main-word {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.3;
+      word-break: break-word;
+      white-space: pre-line; /* ← Zeilenumbrüche aus Google Sheets übernehmen */
+    }
+    .card-main-word.multiline {
+      text-align: left;
+      display: inline-block;
+      max-width: 100%;
+    }
 
-    .card-main-word { font-size: 24px; font-weight: 600; line-height: 1.3; word-break: break-word; }
-
-    /* #ub — Pfeile größer, Schrift kleiner */
+    /* =========================================================================
+       8. BEREICH #ub: UNTERE STEUERUNGSLEISTE (3-SPALTEN-RASTER)
+       ========================================================================= */
     #ub {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-columns: auto 1fr auto;
       grid-template-rows: auto auto;
       gap: 4px 5px;
       padding: 4px 5px;
@@ -453,12 +463,10 @@
 
     .ub-side-btn {
       grid-row: 1 / 3;
-      height: 74px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
-      font-size: 7px;
       font-weight: 600;
       padding: 0 11px;
       cursor: pointer;
@@ -466,165 +474,51 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
     }
-
-    .ub-arrow {
-      font-size: 26px;
-      line-height: 1;
-      font-weight: 700;
-      display: inline-block;
-    }
-
     #btn-prev { grid-column: 1; }
     #btn-next { grid-column: 3; }
 
-    .ub-top-row {
+    .ub-shuffle-btn {
       grid-column: 2;
       grid-row: 1;
-      display: flex;
-      align-items: stretch;
-      gap: 4px;
-      height: 26px;
-      min-width: 0;
-    }
-
-    .ub-shuffle-btn {
-      flex: 1 1 auto;
-      height: 100%;
       border-radius: 4px;
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
-      font-size: 7.2px;
       font-weight: 600;
       padding: 0 6px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .ub-search-btn {
-      flex: 0 0 32px;
-      height: 100%;
-      border-radius: 4px;
-      border: 1px solid var(--border-col);
-      background-color: var(--btn-bg);
-      color: var(--text-light);
-      font-size: 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ub-search-btn.active {
-      background-color: var(--btn-active-bg);
-      color: var(--btn-active-text);
-      border-color: var(--text-light);
-    }
-
-    #search-bar {
-      display: none;
-      align-items: center;
-      gap: 4px;
-      background-color: var(--panel-bg);
-      border: 1px solid var(--border-col);
-      border-radius: 5px;
-      padding: 4px 5px;
-      flex-shrink: 0;
-    }
-
-    #search-bar.open {
-      display: flex;
-    }
-
-    #search-input {
-      flex: 1 1 auto;
-      min-width: 0;
-      height: 28px;
-      border-radius: 4px;
-      border: 1px solid var(--border-col);
-      background-color: var(--card-bg);
-      color: var(--card-text);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 0 8px;
-      outline: none;
-    }
-
-    .search-action-btn {
-      height: 28px;
-      padding: 0 8px;
-      border-radius: 4px;
-      border: 1px solid var(--border-col);
-      background-color: var(--btn-bg);
-      color: var(--text-light);
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
     }
 
     .ub-rate-row {
       grid-column: 2;
       grid-row: 2;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 4px;
     }
 
     .ub-rate-btn {
-      height: 44px;
       border-radius: 4px;
       border: 1px solid var(--border-col);
-      background-color: var(--btn-bg);
-      color: var(--text-light);
-      font-size: 7px;
       font-weight: 700;
-      line-height: 1.12;
-      padding: 3px 2px;
-      display: flex;
-      flex-direction: column;
+      line-height: 1.15;
+      padding: 2px 4px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 4px;
       cursor: pointer;
-      min-width: 0;
-      text-align: center;
     }
+    #btn-again { background-color: var(--ub-mid); color: var(--text-light); }
+    #btn-known { background-color: var(--ub-soft); color: var(--card-text); border-color: var(--text-light); }
 
-    .ub-rate-icon {
-      background: transparent;
-      border: none;
-      color: inherit;
-      font-size: 13px;
-      line-height: 1;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .ub-rate-text {
-      width: 100%;
-      text-align: center;
-      white-space: normal;
-      overflow-wrap: break-word;
-      font-size: 6.8px;
-      line-height: 1.1;
-    }
-
-    #btn-again,
-    #btn-known {
-      background-color: var(--btn-bg);
-      color: var(--text-light);
-      border-color: var(--border-col);
-    }
-
+    /* =========================================================================
+       9. TOASTER
+       ========================================================================= */
     #toast {
       position: fixed;
       top: 8px;
@@ -642,6 +536,40 @@
       white-space: nowrap;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
+
+    /* =========================================================================
+       10. GERAETE-PROFIL A: SAMSUNG GALAXY S20 FE
+       ========================================================================= */
+    html[data-device="s20fe"] .ues-side { height: 38px; font-size: 11px; }
+    html[data-device="s20fe"] .topic-btn,
+    html[data-device="s20fe"] .ab-select-btn,
+    html[data-device="s20fe"] .theme-icon-btn,
+    html[data-device="s20fe"] .device-toggle-btn { height: 30px; font-size: 9.5px; }
+    html[data-device="s20fe"] .topic-badge { font-size: 8.5px; }
+    html[data-device="s20fe"] .ls-btn { height: 32px; font-size: 9.5px; }
+    html[data-device="s20fe"] .ls-badge { font-size: 8.5px; }
+    html[data-device="s20fe"] .ub-side-btn { height: 74px; font-size: 10.5px; }
+    html[data-device="s20fe"] .ub-shuffle-btn { height: 30px; font-size: 9.5px; }
+    html[data-device="s20fe"] .ub-rate-btn { height: 40px; font-size: 9px; }
+
+    /* =========================================================================
+       11. GERAETE-PROFIL B: GOOGLE PIXEL 10 PRO XL
+       ========================================================================= */
+    html[data-device="pixel"] #ab { gap: 2px; padding: 3px; }
+    html[data-device="pixel"] .ab-topics-grid { gap: 2px; }
+    html[data-device="pixel"] .topic-row { gap: 2px; }
+    html[data-device="pixel"] .ues-side { height: 30px; font-size: 10px; }
+    html[data-device="pixel"] .topic-btn,
+    html[data-device="pixel"] .ab-select-btn,
+    html[data-device="pixel"] .theme-icon-btn,
+    html[data-device="pixel"] .device-toggle-btn { height: 22px; font-size: 7.9px; padding: 0 3px; }
+    html[data-device="pixel"] .topic-badge { font-size: 7.2px; padding: 0 2px; }
+    html[data-device="pixel"] .ls-btn { height: 24px; font-size: 8.2px; }
+    html[data-device="pixel"] .ls-badge { font-size: 7.4px; }
+    html[data-device="pixel"] .card-footer { font-size: 9.5px; }
+    html[data-device="pixel"] .ub-side-btn { height: 54px; font-size: 9.2px; padding: 0 7px; }
+    html[data-device="pixel"] .ub-shuffle-btn { height: 22px; font-size: 8.5px; }
+    html[data-device="pixel"] .ub-rate-btn { height: 30px; font-size: 8px; }
   </style>
 </head>
 <body>
@@ -669,7 +597,7 @@
       </button>
     </header>
 
-    <section id="ab" class="panel" aria-label="Themenauswahl">
+    <section id="ab" class="panel">
       <div class="ab-top-row">
         <button id="btn-topic-alle" type="button" class="topic-btn active">
           <span class="topic-label">Alle Vokabeln</span>
@@ -684,16 +612,19 @@
           <div id="date-menu" class="dropdown-menu" role="listbox"></div>
         </div>
 
-        <button id="btn-h-minus" type="button" class="height-step-btn" title="Themen-Buttons niedriger" aria-label="Themen-Buttons niedriger">−</button>
-        <button id="btn-h-plus" type="button" class="height-step-btn" title="Themen-Buttons höher" aria-label="Themen-Buttons höher">+</button>
-        <button id="theme-icon" type="button" class="theme-icon-btn" title="Farbset wechseln" aria-label="Farbset wechseln">🎨</button>
+        <button id="theme-icon" type="button" class="theme-icon-btn" title="Farbset wechseln">
+          <span style="font-size:12px;line-height:1;">🎨</span>
+        </button>
+
+        <button id="device-toggle" type="button" class="device-toggle-btn" title="Geraete-Layout umschalten">
+          <span id="device-label">S20</span>
+        </button>
       </div>
 
-      <!-- Dynamisch aus Google Sheets "Themen" (A1:E6) -->
-      <div id="topics-grid"></div>
+      <div id="topics-grid" class="ab-topics-grid"></div>
     </section>
 
-    <section id="ls" class="panel" aria-label="Lernstand">
+    <section id="ls">
       <button id="filter-unsolved" type="button" class="ls-btn active" data-status-filter="unsolved">
         <span>Ungelöst</span><span id="cnt-unsolved" class="ls-badge">0</span>
       </button>
@@ -730,46 +661,42 @@
       </main>
     </div>
 
-    <div id="search-bar" role="search" aria-label="Vokabelsuche">
-      <input id="search-input" type="search" placeholder="Vokabel suchen (EN/ES/DE)…" autocomplete="off" />
-      <button id="btn-search-next" type="button" class="search-action-btn" title="Nächster Treffer">Weiter</button>
-      <button id="btn-search-close" type="button" class="search-action-btn" title="Suche schließen">✕</button>
-    </div>
-
     <footer id="ub" class="panel">
-      <button id="btn-prev" type="button" class="ub-side-btn">
-        <span class="ub-arrow" aria-hidden="true">←</span>
-        <span>Zurück</span>
-      </button>
-      <div class="ub-top-row">
-        <button id="btn-shuffle" type="button" class="ub-shuffle-btn">Karten mischen</button>
-        <button id="btn-search" type="button" class="ub-search-btn" title="Vokabel suchen" aria-label="Vokabel suchen" aria-expanded="false">🔍</button>
-      </div>
+      <button id="btn-prev" type="button" class="ub-side-btn">← Zurück</button>
+      <button id="btn-shuffle" type="button" class="ub-shuffle-btn">Karten mischen</button>
       <div class="ub-rate-row">
         <button id="btn-again" type="button" class="ub-rate-btn">
-          <span class="ub-rate-icon" aria-hidden="true">↻</span>
-          <span class="ub-rate-text">Nochmal<br/>üben</span>
+          <span class="circle-icon" aria-hidden="true">↻</span>
+          <span>Nochmal<br/>üben</span>
         </button>
         <button id="btn-known" type="button" class="ub-rate-btn">
-          <span class="ub-rate-icon" aria-hidden="true">✓</span>
-          <span class="ub-rate-text">Kann ich<br/>schon</span>
+          <span>✓</span>
+          <span>Kann ich<br/>schon</span>
         </button>
       </div>
-      <button id="btn-next" type="button" class="ub-side-btn">
-        <span>Weiter</span>
-        <span class="ub-arrow" aria-hidden="true">→</span>
-      </button>
+      <button id="btn-next" type="button" class="ub-side-btn">Weiter →</button>
     </footer>
   </div>
 
-  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="toast"></div>
 
   <script>
-    const TOPIC_HEIGHT_STORAGE_KEY = "vocabu_topic_btn_height_v1";
-    const TOPIC_H_MIN = 18;
-    const TOPIC_H_MAX = 44;
-    const TOPIC_H_STEP = 2;
-    const TOPIC_H_DEFAULT = 22;
+    const APP_VERSION = "2027-01-01-3";
+    const CS_RANGE = "A5:G20";
+
+    (async function checkDisplayCache() {
+      const savedVer = localStorage.getItem("vocabu_app_version");
+      if (savedVer === APP_VERSION) return;
+      localStorage.removeItem("vocabu_cache_cs_v1");
+      if ("caches" in window) {
+        try {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        } catch {}
+      }
+      localStorage.setItem("vocabu_app_version", APP_VERSION);
+      location.replace(location.pathname + "?v=" + encodeURIComponent(APP_VERSION));
+    })();
 
     const SHEET_SOURCES = {
       JWS: {
@@ -789,40 +716,29 @@
         storageKey: "vamos_6d_theme",
         cacheKey: "vocabu_cache_cs_v1",
         csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3RVcnG1rkvpBK2fpaStdsGt54WIAXjStiT8e0KxDfV_amfxyHODxgP-rsrJcV3RpiLowdHmAIQj_/pub?gid=0&single=true&output=csv"
-      },
-      THEMES: {
-        label: "THEMEN",
-        cacheKey: "vocabu_cache_themes_grid_v1",
-        csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQPmDylGDrkN6Odu3WzL2iF5g3N1oOCbKWn0kHKzcI6g5yt27ikLjvQDtamsF25wlHo4smjcv5s_5l/pub?gid=0&single=true&output=csv"
       }
     };
 
-    const EMPTY_MARKERS = new Set(["[leer]", "leer", "-", "—"]);
+    const TOPIC_ROWS = [
+      ["Nomen", "Menschen", "Orte", "Natur"],
+      ["Dinge", "Schule", "Verben", "Adjektive"],
+      ["Zahlen & Zeiten", "Satzbausteine", "Sätze & Phrasen"],
+      ["Simple Past"]
+    ];
 
     const DEFAULT_THEMES = [
-      { name: "modern-anthrazit", label: "Modern Anthrazit", vars: null }
+      { name: "c14-royal-sapphire", label: "C14 Royal Sapphire", vars: null }
     ];
     const DEFAULT_JWE = [
       { id: "e1", topic: "Nomen", foreign: "conversation", de: "das Gespräch, die Unterhaltung", date: "09.12.2026" }
     ];
     const DEFAULT_JWS = [
-      { id: "s1", topic: "Nomen", foreign: "la fiesta", de: "die Feier, die Party", date: "01.12.2026" }
-    ];
-    const DEFAULT_THEME_ROWS = [
-      { label: "Reihe 2", slots: ["Nomen", "Menschen", "Orte", "Natur"] },
-      { label: "Reihe 3", slots: ["Dinge", "Schule", "Verben", "Adjektive"] },
-      { label: "Reihe 4", slots: ["", "", "", ""] },
-      { label: "Reihe 5", slots: ["Zahlen & Zeiten", "Satzbausteine", "Sätze & Phrasen"] },
-      { label: "Reihe 6", slots: ["Simple Past", "", ""] },
-      { label: "Reihe 7", slots: ["", ""] }
+      { id: "s1", topic: "Sätze & Phrasen", foreign: "la fiesta", de: "die Feier, die Party", date: "01.12.2026" }
     ];
 
     let JWE_DATA = loadCache(SHEET_SOURCES.JWE.cacheKey) || DEFAULT_JWE;
     let JWS_DATA = loadCache(SHEET_SOURCES.JWS.cacheKey) || DEFAULT_JWS;
     let THEMES = loadCache(SHEET_SOURCES.CS.cacheKey) || DEFAULT_THEMES;
-    let THEME_ROWS = loadCache(SHEET_SOURCES.THEMES.cacheKey) || DEFAULT_THEME_ROWS;
-
-    let flipTimer = null;
 
     let state = {
       lang: "en",
@@ -835,97 +751,32 @@
       index: 0,
       flipped: false,
       themeIdx: 0,
-      topicBtnHeight: TOPIC_H_DEFAULT,
+      device: "s20fe",
       resetConfirm: false,
-      resetTimer: null,
-      searchOpen: false,
-      searchQuery: "",
-      searchMatches: [],
-      searchMatchIdx: 0
+      resetTimer: null
     };
 
-    function loadCache(key) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : null;
-      } catch { return null; }
+    function detectInitialDevice() {
+      const saved = localStorage.getItem("vocabu_device_profile");
+      if (saved === "s20fe" || saved === "pixel") return saved;
+      const ua = (navigator.userAgent || "").toLowerCase();
+      return ua.includes("pixel") ? "pixel" : "s20fe";
     }
 
-    function saveCache(key, data) {
-      try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
-    }
-
-    function showToast(msg, duration = 2600) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => { t.style.display = "none"; }, duration);
-    }
-
-    function clampTopicHeight(val) {
-      const n = parseInt(val, 10);
-      if (Number.isNaN(n)) return TOPIC_H_DEFAULT;
-      return Math.max(TOPIC_H_MIN, Math.min(TOPIC_H_MAX, n));
-    }
-
-    function applyTopicButtonHeight(val, showFeedback = false) {
-      const h = clampTopicHeight(val);
-      state.topicBtnHeight = h;
-      document.documentElement.style.setProperty("--topic-btn-h", `${h}px`);
-      const minusBtn = document.getElementById("btn-h-minus");
-      const plusBtn = document.getElementById("btn-h-plus");
-      if (minusBtn) minusBtn.disabled = h <= TOPIC_H_MIN;
-      if (plusBtn) plusBtn.disabled = h >= TOPIC_H_MAX;
-      try { localStorage.setItem(TOPIC_HEIGHT_STORAGE_KEY, String(h)); } catch {}
-      fitTopicFonts();
-      if (showFeedback) showToast(`Button-Höhe: ${h}px`, 1200);
-    }
-
-    function fitTopicFonts() {
-      const btns = Array.from(document.querySelectorAll("#topics-grid .topic-btn:not(.empty-slot)"));
-      if (!btns.length) return;
-      const maxByHeight = Math.max(7.5, Math.min(13, state.topicBtnHeight * 0.44));
-      const step = 0.25;
-      let sharedSize = 7.0;
-
-      for (let fs = maxByHeight; fs >= 7.0; fs -= step) {
-        const badgeFs = Math.max(6.5, fs * 0.88);
-        let allFit = true;
-
-        for (const btn of btns) {
-          const badge = btn.querySelector(".topic-badge");
-          btn.style.fontSize = `${fs}px`;
-          if (badge) badge.style.fontSize = `${badgeFs}px`;
-          if (btn.scrollWidth > btn.clientWidth + 0.5 || btn.scrollHeight > btn.clientHeight + 0.5) {
-            allFit = false;
-            break;
-          }
-        }
-
-        if (allFit) {
-          sharedSize = fs;
-          break;
-        }
-      }
-
-      const sharedBadgeSize = Math.max(6.5, sharedSize * 0.88);
-      btns.forEach(btn => {
-        const badge = btn.querySelector(".topic-badge");
-        btn.style.fontSize = `${sharedSize}px`;
-        if (badge) badge.style.fontSize = `${sharedBadgeSize}px`;
-      });
+    function applyDeviceProfile(dev) {
+      state.device = dev === "pixel" ? "pixel" : "s20fe";
+      document.documentElement.setAttribute("data-device", state.device);
+      localStorage.setItem("vocabu_device_profile", state.device);
+      const lbl = document.getElementById("device-label");
+      if (lbl) lbl.textContent = state.device === "pixel" ? "PX" : "S20";
     }
 
     function parseCSV(text) {
-      const clean = String(text || "").replace(/^\uFEFF/, "");
+      const clean = text.replace(/^\uFEFF/, "");
       const rows = [];
-      let row = [];
-      let val = "";
-      let inQuotes = false;
+      let row = [], val = "", inQuotes = false;
       for (let i = 0; i < clean.length; i++) {
-        const c = clean[i];
-        const next = clean[i + 1];
+        const c = clean[i], next = clean[i + 1];
         if (inQuotes) {
           if (c === '"' && next === '"') { val += '"'; i++; }
           else if (c === '"') inQuotes = false;
@@ -940,6 +791,13 @@
       }
       if (val !== "" || row.length > 0) { row.push(val.trim()); rows.push(row); }
       return rows.filter(r => r.some(cell => cell !== ""));
+    }
+
+    function normalizeTopic(t) {
+      const low = (t || "").toLowerCase();
+      if (low.includes("adjektiv") || low.includes("farbe")) return "Adjektive";
+      if (low.includes("saetze") || low.includes("sätze")) return "Sätze & Phrasen";
+      return (t || "Nomen").trim();
     }
 
     function rowsToVocab(rows, prefix) {
@@ -963,7 +821,7 @@
         if (!foreign && !de) continue;
         items.push({
           id: (r[idxId] || `${prefix}${i}`).trim(),
-          topic: (r[idxTopic] || "Nomen").trim(),
+          topic: normalizeTopic(r[idxTopic]),
           foreign,
           de,
           date: (r[idxDate] || "").trim()
@@ -972,72 +830,76 @@
       return items;
     }
 
-    function rowsToThemeGrid(rows) {
-      const result = [];
-      for (let i = 0; i < rows.length; i++) {
-        const r = rows[i];
-        const firstCell = String((r && r[0]) || "").trim();
-        if (!firstCell || !/^reihe\b/i.test(firstCell)) continue;
-
-        const rawCells = r.slice(1, 5).map(c => String(c || "").trim());
-        while (rawCells.length > 0 && rawCells[rawCells.length - 1] === "") {
-          rawCells.pop();
-        }
-        if (!rawCells.length) continue;
-
-        const slots = rawCells.map(cell =>
-          EMPTY_MARKERS.has(cell.toLowerCase()) ? "" : cell
-        );
-        result.push({ label: firstCell, slots });
-      }
-      return result;
-    }
-
-    function rowsToThemes(rows) {
-      if (rows.length < 2) return [];
+    function parseThemeRowsFromRangeA5G20(rows) {
+      const rangeRows = rows.slice(4, 20).map(r => r.slice(0, 7));
       const themes = [];
-      const header = rows[0].map(h => String(h || "").trim());
-      const hexRe = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
-
-      for (let i = 1; i < rows.length; i++) {
-        const r = rows[i];
+      rangeRows.forEach((r, idx) => {
         const label = (r[1] || r[0] || "").trim();
-        if (!label) continue;
-
+        if (!label) return;
         const vars = {};
-        for (let c = 0; c < header.length; c++) {
-          const key = header[c];
-          const v = (r[c] || "").trim();
-          if (key.startsWith("--") && v) {
-            vars[key] = v;
-          }
-        }
-
-        if (Object.keys(vars).length === 0) {
-          const hexCols = r.map(x => String(x || "").trim()).filter(x => hexRe.test(x));
-          if (hexCols.length >= 2) {
-            vars["--hg-bg"] = hexCols[0];
-            vars["--panel-bg"] = hexCols[1];
-            vars["--btn-bg"] = hexCols[2] || hexCols[1];
-            vars["--btn-active-bg"] = hexCols[3] || hexCols[2] || hexCols[1];
-            vars["--border-col"] = hexCols[3] || hexCols[2] || hexCols[1];
-            vars["--card-bg"] = hexCols[4] || "#E6F0FF";
-          }
-        }
-
-        if (Object.keys(vars).length > 0) {
-          themes.push({
-            name: label.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-            label,
-            vars
-          });
-        }
-      }
+        const keys = ["--hg-bg", "--panel-bg", "--btn-bg", "--btn-active-bg", "--ls-surface"];
+        keys.forEach((k, i) => {
+          const v = (r[i + 2] || "").trim();
+          if (/^#[0-9a-fA-F]{3,8}$/.test(v)) vars[k] = v;
+        });
+        themes.push({
+          name: label.toLowerCase().replace(/[^a-z0-9]+/g, "-") || `cs-${idx + 1}`,
+          label,
+          vars: Object.keys(vars).length ? vars : null
+        });
+      });
       return themes;
     }
 
-    function getSourceData() { return state.lang === "en" ? JWE_DATA : JWS_DATA; }
-    function getDirection() { return state.lang === "en" ? state.dirEn : state.dirEs; }
+    function parseGermanDate(d) {
+      const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec((d || "").trim());
+      if (!m) return 0;
+      return Number(m[3]) * 10000 + Number(m[2]) * 100 + Number(m[1]);
+    }
+
+    function loadCache(key) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch { return null; }
+    }
+
+    function saveCache(key, data) {
+      try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
+    }
+
+    function showToast(msg, duration = 2600) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = "none"; }, duration);
+    }
+
+    async function syncSheets() {
+      const results = await Promise.allSettled([
+        fetch(SHEET_SOURCES.JWE.csvUrl).then(r => r.text()),
+        fetch(SHEET_SOURCES.JWS.csvUrl).then(r => r.text()),
+        fetch(SHEET_SOURCES.CS.csvUrl).then(r => r.text())
+      ]);
+
+      if (results[0].status === "fulfilled") {
+        const parsed = rowsToVocab(parseCSV(results[0].value), "e");
+        if (parsed.length > 0) { JWE_DATA = parsed; saveCache(SHEET_SOURCES.JWE.cacheKey, parsed); }
+      }
+      if (results[1].status === "fulfilled") {
+        const parsed = rowsToVocab(parseCSV(results[1].value), "s");
+        if (parsed.length > 0) { JWS_DATA = parsed; saveCache(SHEET_SOURCES.JWS.cacheKey, parsed); }
+      }
+      if (results[2].status === "fulfilled") {
+        const parsedThemes = parseThemeRowsFromRangeA5G20(parseCSV(results[2].value));
+        if (parsedThemes.length > 0) {
+          THEMES = [DEFAULT_THEMES[0], ...parsedThemes.filter(t => t.label !== DEFAULT_THEMES[0].label)];
+          saveCache(SHEET_SOURCES.CS.cacheKey, THEMES);
+        }
+      }
+
+      rebuildDeck();
+      renderAll();
+      showToast(`En ${JWE_DATA.length}, Es ${JWS_DATA.length}`, 3200);
+    }
 
     function loadProgress(lang) {
       const key = lang === "en" ? SHEET_SOURCES.JWE.storageKey : SHEET_SOURCES.JWS.storageKey;
@@ -1046,29 +908,23 @@
 
     function saveProgress(lang, prog) {
       const key = lang === "en" ? SHEET_SOURCES.JWE.storageKey : SHEET_SOURCES.JWS.storageKey;
-      localStorage.setItem(key, JSON.stringify(prog));
+      try { localStorage.setItem(key, JSON.stringify(prog)); } catch {}
     }
+
+    function getSourceData() { return state.lang === "en" ? JWE_DATA : JWS_DATA; }
+    function getDirection() { return state.lang === "en" ? state.dirEn : state.dirEs; }
 
     function applyTheme(idx) {
       if (!THEMES.length) return;
-      state.themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
+      state.themeIdx = idx % THEMES.length;
       const th = THEMES[state.themeIdx];
-      document.documentElement.removeAttribute("style");
-      document.documentElement.setAttribute("data-theme", th.name || "modern-anthrazit");
+      document.documentElement.setAttribute("data-theme", th.name || "c14-royal-sapphire");
       if (th.vars) {
-        Object.entries(th.vars).forEach(([k, v]) => {
-          document.documentElement.style.setProperty(k, v);
-        });
+        Object.entries(th.vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+      } else {
+        document.documentElement.removeAttribute("style");
       }
-      document.documentElement.style.setProperty("--btn-active-text", "#111827");
-      document.documentElement.style.setProperty("--card-text", "#111827");
-      document.documentElement.style.setProperty("--card-muted", "#374151");
-      document.documentElement.style.setProperty("--icon-badge-fg", "#111827");
-      const metaTheme = document.getElementById("meta-theme-color");
-      const hgBg = (th.vars && th.vars["--hg-bg"]) || getComputedStyle(document.documentElement).getPropertyValue("--hg-bg").trim();
-      if (metaTheme && hgBg) metaTheme.setAttribute("content", hgBg);
-      document.documentElement.style.setProperty("--topic-btn-h", `${state.topicBtnHeight}px`);
-      localStorage.setItem(SHEET_SOURCES.CS.storageKey, String(state.themeIdx));
+      try { localStorage.setItem(SHEET_SOURCES.CS.storageKey, String(state.themeIdx)); } catch {}
     }
 
     function getFilteredByDate(data) {
@@ -1080,17 +936,7 @@
       return state.topic === "Alle" ? d : d.filter(item => item.topic === state.topic);
     }
 
-    function resetFlipState() {
-      if (flipTimer) {
-        clearTimeout(flipTimer);
-        flipTimer = null;
-      }
-      const el = document.getElementById("karte");
-      if (el) el.classList.remove("flip-out", "flip-in-start", "slide-out-left", "slide-out-right", "slide-in-left", "slide-in-right");
-    }
-
     function rebuildDeck() {
-      resetFlipState();
       const base = getFilteredByDateAndTopic(getSourceData());
       const prog = loadProgress(state.lang);
       state.deck = base.filter(item => (prog[item.id] || "unsolved") === state.statusFilter);
@@ -1108,48 +954,28 @@
       document.getElementById("cnt-topic-alle").textContent = byDate.length;
       document.getElementById("btn-topic-alle").classList.toggle("active", state.topic === "Alle");
 
-      THEME_ROWS.forEach((rowDef, rowOffset) => {
+      TOPIC_ROWS.forEach(row => {
+        const visible = row.filter(t => !(state.lang === "es" && t === "Simple Past"));
+        if (!visible.length) return;
         const rowEl = document.createElement("div");
         rowEl.className = "topic-row";
-        rowEl.dataset.row = rowDef.label || String(rowOffset + 2);
-
-        rowDef.slots.forEach((topicName, colIdx) => {
+        visible.forEach(t => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "topic-btn";
-          btn.dataset.slot = `${rowOffset + 2}-${colIdx + 1}`;
-
-          const topicCount = topicName ? (counts[topicName] || 0) : 0;
-          if (topicName && topicCount > 0) {
-            btn.dataset.topic = topicName;
-            btn.classList.toggle("active", state.topic === topicName);
-            btn.innerHTML = `<span class="topic-label">${topicName}</span><span class="topic-badge">${topicCount}</span>`;
-            btn.onclick = () => {
-              state.topic = topicName;
-              state.index = 0;
-              rebuildDeck();
-              renderAll();
-            };
-          } else {
-            btn.classList.add("empty-slot");
-            btn.disabled = true;
-            btn.setAttribute("aria-hidden", "true");
-            btn.innerHTML = `<span class="topic-label"></span>`;
-          }
-
+          btn.className = "topic-btn" + (state.topic === t ? " active" : "");
+          btn.innerHTML = `<span class="topic-label">${t}</span><span class="topic-badge">${counts[t] || 0}</span>`;
+          btn.onclick = () => { state.topic = t; state.index = 0; rebuildDeck(); renderAll(); };
           rowEl.appendChild(btn);
         });
-
         grid.appendChild(rowEl);
       });
-      requestAnimationFrame(fitTopicFonts);
     }
 
     function renderDates() {
       const data = getSourceData();
       const counts = {};
       data.forEach(item => { if (item.date) counts[item.date] = (counts[item.date] || 0) + 1; });
-      const dates = Object.keys(counts).sort().reverse();
+      const dates = Object.keys(counts).sort((a, b) => parseGermanDate(b) - parseGermanDate(a));
       const menu = document.getElementById("date-menu");
       menu.innerHTML = "";
 
@@ -1203,6 +1029,7 @@
         topicEl.textContent = state.topic;
         tagEl.textContent = "FERTIG";
         wordEl.textContent = "Keine Karten in dieser Auswahl";
+        wordEl.classList.remove("multiline");
         cntEl.textContent = "Karte 0 von 0";
         dateEl.textContent = "";
         return;
@@ -1211,9 +1038,11 @@
       const card = state.deck[state.index];
       const isF2D = getDirection() === "F2D";
       const showForeign = isF2D ? !state.flipped : state.flipped;
+      const displayText = showForeign ? card.foreign : card.de;
       topicEl.textContent = card.topic;
       tagEl.textContent = showForeign ? (state.lang === "en" ? "ENGLISCH" : "SPANISCH") : "DEUTSCH";
-      wordEl.textContent = showForeign ? card.foreign : card.de;
+      wordEl.textContent = displayText;
+      wordEl.classList.toggle("multiline", displayText.includes("\n"));
       cntEl.textContent = `Karte ${state.index + 1} von ${state.deck.length}`;
       dateEl.textContent = card.date || "";
     }
@@ -1231,11 +1060,9 @@
 
     function flipCard() {
       if (!state.deck.length) return;
-      resetFlipState();
       const el = document.getElementById("karte");
       el.classList.add("flip-out");
-      flipTimer = setTimeout(() => {
-        flipTimer = null;
+      setTimeout(() => {
         state.flipped = !state.flipped;
         renderCard();
         el.classList.remove("flip-out");
@@ -1246,12 +1073,17 @@
 
     function speakCard(e) {
       e.stopPropagation();
-      if (!state.deck.length || !("speechSynthesis" in window)) return;
+      if (!state.deck.length) return;
+      if (!("speechSynthesis" in window)) {
+        showToast("Sprachausgabe nicht verfügbar", 1600);
+        return;
+      }
       const card = state.deck[state.index];
       const isF2D = getDirection() === "F2D";
       const showForeign = isF2D ? !state.flipped : state.flipped;
       const utter = new SpeechSynthesisUtterance(showForeign ? card.foreign : card.de);
       utter.lang = showForeign ? (state.lang === "en" ? "en-GB" : "es-ES") : "de-DE";
+      utter.onerror = () => showToast("Keine Stimme installiert", 1600);
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utter);
     }
@@ -1267,71 +1099,11 @@
       showToast(status === "known" ? "Als 'Kann ich' gespeichert" : "In 'Üben' verschoben", 1200);
     }
 
-    async function syncSheets() {
-      const fetchCsv = (url) => url
-        ? fetch(url, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP"); return r.text(); })
-        : Promise.reject(new Error("NO_URL"));
-
-      const results = await Promise.allSettled([
-        fetchCsv(SHEET_SOURCES.JWE.csvUrl),
-        fetchCsv(SHEET_SOURCES.JWS.csvUrl),
-        fetchCsv(SHEET_SOURCES.CS.csvUrl),
-        fetchCsv(SHEET_SOURCES.THEMES.csvUrl)
-      ]);
-
-      let updated = false;
-      if (results[0].status === "fulfilled") {
-        const parsed = rowsToVocab(parseCSV(results[0].value), "e");
-        if (parsed.length) { JWE_DATA = parsed; saveCache(SHEET_SOURCES.JWE.cacheKey, parsed); updated = true; }
-      }
-      if (results[1].status === "fulfilled") {
-        const parsed = rowsToVocab(parseCSV(results[1].value), "s");
-        if (parsed.length) { JWS_DATA = parsed; saveCache(SHEET_SOURCES.JWS.cacheKey, parsed); updated = true; }
-      }
-      if (results[2].status === "fulfilled") {
-        const parsedThemes = rowsToThemes(parseCSV(results[2].value));
-        if (parsedThemes.length) {
-          THEMES = [DEFAULT_THEMES[0], ...parsedThemes.filter(t => t.label !== DEFAULT_THEMES[0].label)];
-          saveCache(SHEET_SOURCES.CS.cacheKey, THEMES);
-          updated = true;
-        }
-      }
-      if (results[3].status === "fulfilled") {
-        const parsedGrid = rowsToThemeGrid(parseCSV(results[3].value));
-        if (parsedGrid.length) {
-          THEME_ROWS = parsedGrid;
-          saveCache(SHEET_SOURCES.THEMES.cacheKey, THEME_ROWS);
-          updated = true;
-        }
-      }
-
-      applyTheme(state.themeIdx);
-      rebuildDeck();
-      renderAll();
-
-      const themeCount = THEME_ROWS.reduce(
-        (sum, row) => sum + row.slots.filter(Boolean).length,
-        0
-      );
-      const prefix = updated ? "" : "Offline · ";
-      showToast(
-        `L · ${prefix}EN ${JWE_DATA.length} · ES ${JWS_DATA.length} · CS ${THEMES.length} · TH ${themeCount}`,
-        3000
-      );
-    }
-
     document.getElementById("ues-en").onclick = () => {
       if (state.lang === "en") state.dirEn = state.dirEn === "F2D" ? "D2F" : "F2D";
       else state.lang = "en";
       state.topic = "Alle"; state.index = 0; rebuildDeck(); renderAll();
     };
-    document.getElementById("btn-h-minus").onclick = () => {
-      applyTopicButtonHeight(state.topicBtnHeight - TOPIC_H_STEP, true);
-    };
-    document.getElementById("btn-h-plus").onclick = () => {
-      applyTopicButtonHeight(state.topicBtnHeight + TOPIC_H_STEP, true);
-    };
-    window.addEventListener("resize", () => requestAnimationFrame(fitTopicFonts));
     document.getElementById("ues-es").onclick = () => {
       if (state.lang === "es") state.dirEs = state.dirEs === "F2D" ? "D2F" : "F2D";
       else state.lang = "es";
@@ -1350,6 +1122,11 @@
     document.getElementById("theme-icon").onclick = () => {
       applyTheme(state.themeIdx + 1);
       showToast(`🎨 ${THEMES[state.themeIdx].label}`, 1600);
+    };
+    document.getElementById("device-toggle").onclick = () => {
+      const next = state.device === "s20fe" ? "pixel" : "s20fe";
+      applyDeviceProfile(next);
+      showToast(`Layout: ${next === "pixel" ? "Pixel 10 Pro XL" : "Samsung S20 FE"}`, 1500);
     };
     document.querySelectorAll("[data-status-filter]").forEach(btn => {
       btn.onclick = () => {
@@ -1384,35 +1161,19 @@
     document.getElementById("karte").onclick = flipCard;
     document.getElementById("btn-flip").onclick = (e) => { e.stopPropagation(); flipCard(); };
     document.getElementById("btn-listen").onclick = speakCard;
-
-    function animateStep(direction) {
+    document.getElementById("btn-prev").onclick = () => {
       if (!state.deck.length) return;
-      resetFlipState();
-      const el = document.getElementById("karte");
-      const outClass = direction === "next" ? "slide-out-left" : "slide-out-right";
-      const inClass = direction === "next" ? "slide-in-right" : "slide-in-left";
-      el.classList.add(outClass);
-      flipTimer = setTimeout(() => {
-        flipTimer = null;
-        if (direction === "next") {
-          state.index = (state.index + 1) % state.deck.length;
-        } else {
-          state.index = (state.index - 1 + state.deck.length) % state.deck.length;
-        }
-        state.flipped = false;
-        renderCard();
-        el.classList.remove(outClass);
-        el.classList.add(inClass);
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => el.classList.remove(inClass));
-        });
-      }, 130);
-    }
-
-    document.getElementById("btn-prev").onclick = () => animateStep("prev");
-    document.getElementById("btn-next").onclick = () => animateStep("next");
+      state.index = (state.index - 1 + state.deck.length) % state.deck.length;
+      state.flipped = false;
+      renderCard();
+    };
+    document.getElementById("btn-next").onclick = () => {
+      if (!state.deck.length) return;
+      state.index = (state.index + 1) % state.deck.length;
+      state.flipped = false;
+      renderCard();
+    };
     document.getElementById("btn-shuffle").onclick = () => {
-      resetFlipState();
       for (let i = state.deck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [state.deck[i], state.deck[j]] = [state.deck[j], state.deck[i]];
@@ -1423,98 +1184,7 @@
     document.getElementById("btn-again").onclick = () => rateCard("practice");
     document.getElementById("btn-known").onclick = () => rateCard("known");
 
-    function openSearchBar() {
-      const bar = document.getElementById("search-bar");
-      const btn = document.getElementById("btn-search");
-      const input = document.getElementById("search-input");
-      state.searchOpen = true;
-      bar.classList.add("open");
-      btn.classList.add("active");
-      btn.setAttribute("aria-expanded", "true");
-      setTimeout(() => { input.focus(); input.select(); }, 10);
-    }
-
-    function closeSearchBar() {
-      const bar = document.getElementById("search-bar");
-      const btn = document.getElementById("btn-search");
-      state.searchOpen = false;
-      bar.classList.remove("open");
-      btn.classList.remove("active");
-      btn.setAttribute("aria-expanded", "false");
-    }
-
-    function jumpToMatchedCard(card, matchPos, totalMatches) {
-      const prog = loadProgress(state.lang);
-      const cardStatus = prog[card.id] || "unsolved";
-
-      state.date = "ALL";
-      state.topic = card.topic || "Alle";
-      state.statusFilter = cardStatus;
-      state.flipped = false;
-
-      rebuildDeck();
-      const idxInDeck = state.deck.findIndex(item => item.id === card.id);
-      state.index = idxInDeck >= 0 ? idxInDeck : 0;
-
-      renderAll();
-      const suffix = totalMatches > 1 ? ` (${matchPos + 1}/${totalMatches})` : "";
-      showToast(`Gefunden: ${card.topic}${suffix}`, 2000);
-    }
-
-    function runVocabSearch(cycleNext = false) {
-      const input = document.getElementById("search-input");
-      const q = (input.value || "").trim().toLowerCase();
-      if (!q) {
-        showToast("Bitte ein Wort eingeben", 1400);
-        return;
-      }
-
-      const data = getSourceData();
-      const matches = data.filter(item =>
-        String(item.foreign || "").toLowerCase().includes(q) ||
-        String(item.de || "").toLowerCase().includes(q)
-      );
-
-      if (!matches.length) {
-        state.searchQuery = q;
-        state.searchMatches = [];
-        state.searchMatchIdx = 0;
-        showToast("Nicht im Wortschatz", 1800);
-        return;
-      }
-
-      if (state.searchQuery === q && state.searchMatches.length > 0 && cycleNext) {
-        state.searchMatchIdx = (state.searchMatchIdx + 1) % matches.length;
-      } else {
-        state.searchMatchIdx = 0;
-      }
-
-      state.searchQuery = q;
-      state.searchMatches = matches;
-      jumpToMatchedCard(matches[state.searchMatchIdx], state.searchMatchIdx, matches.length);
-    }
-
-    document.getElementById("btn-search").onclick = (e) => {
-      e.stopPropagation();
-      if (state.searchOpen) closeSearchBar();
-      else openSearchBar();
-    };
-    document.getElementById("btn-search-close").onclick = () => closeSearchBar();
-    document.getElementById("btn-search-next").onclick = () => runVocabSearch(true);
-    document.getElementById("search-input").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        runVocabSearch(true);
-      } else if (e.key === "Escape") {
-        closeSearchBar();
-      }
-    });
-
-    const savedTopicHeight = (() => {
-      try { return localStorage.getItem(TOPIC_HEIGHT_STORAGE_KEY) || String(TOPIC_H_DEFAULT); } catch { return String(TOPIC_H_DEFAULT); }
-    })();
-    applyTopicButtonHeight(savedTopicHeight, false);
-
+    applyDeviceProfile(detectInitialDevice());
     const savedTheme = parseInt(localStorage.getItem(SHEET_SOURCES.CS.storageKey) || "0", 10);
     if (!Number.isNaN(savedTheme) && savedTheme < THEMES.length) applyTheme(savedTheme);
     rebuildDeck();
@@ -1523,3 +1193,4 @@
   </script>
 </body>
 </html>
+```[cite: 3]
