@@ -42,6 +42,7 @@
       --icon-badge-bg: #E6F0FF;
       --icon-badge-fg: #0D2C8E;
       --topic-btn-h: 28px;
+      --topic-font-size: 9.5px;
     }
 
     * {
@@ -252,13 +253,13 @@
       border: 1px solid var(--border-col);
       background-color: var(--btn-bg);
       color: var(--text-light);
-      font-size: 9.5px;
+      font-size: var(--topic-font-size, 9.5px);
       font-weight: 600;
-      padding: 0 4px;
+      padding: 0 3px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
@@ -278,15 +279,18 @@
       pointer-events: none;
     }
 
-    .topic-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .topic-label {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
     .topic-badge {
       background-color: transparent;
       color: inherit;
       border: none;
       border-radius: 4px;
-      padding: 0 2px;
-      font-size: 8.5px;
+      padding: 0 1px;
+      font-size: 0.9em;
       font-weight: 700;
       line-height: 1.15;
       flex-shrink: 0;
@@ -718,7 +722,7 @@
   <div id="toast"></div>
 
   <script>
-    const APP_VERSION = "2027-01-01-v15";
+    const APP_VERSION = "2027-01-01-v16";
 
     (async function checkDisplayCache() {
       const savedVer = localStorage.getItem("vocabu_app_version");
@@ -808,6 +812,24 @@
       const plusBtn = $("btn-h-plus");
       if (minusBtn) minusBtn.disabled = topicBtnH <= 18;
       if (plusBtn) plusBtn.disabled = topicBtnH >= 44;
+    }
+
+    // Einheitliche Schriftgröße für alle Themen-Buttons in #ab (kein Text wird gekürzt)
+    function fitTopicFontSizes() {
+      const buttons = Array.from(document.querySelectorAll("#ab .topic-btn:not(.empty-slot)"));
+      if (!buttons.length) return;
+      const root = document.documentElement;
+      const maxSize = 11;
+      const minSize = 6;
+      let size = maxSize;
+
+      root.style.setProperty("--topic-font-size", `${size}px`);
+      while (size > minSize) {
+        const overflow = buttons.some(btn => btn.scrollWidth > btn.clientWidth + 1);
+        if (!overflow) break;
+        size = Math.round((size - 0.25) * 100) / 100;
+        root.style.setProperty("--topic-font-size", `${size}px`);
+      }
     }
 
     function parseCSV(text) {
@@ -1082,6 +1104,8 @@
         });
         grid.appendChild(rowEl);
       });
+
+      requestAnimationFrame(fitTopicFontSizes);
     }
 
     function renderDates() {
@@ -1363,6 +1387,8 @@
       if (e.key === "Enter") { e.preventDefault(); runVocabSearch(true); }
       else if (e.key === "Escape") closeSearchBar();
     });
+
+    window.addEventListener("resize", () => requestAnimationFrame(fitTopicFontSizes));
 
     applyTopicBtnHeight(topicBtnH);
     const savedTheme = parseInt(localStorage.getItem(SHEET_SOURCES.CS.storageKey) || "0", 10);
