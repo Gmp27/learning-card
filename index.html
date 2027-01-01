@@ -41,6 +41,7 @@
     .icon-btn { flex: 0 0 28px; height: 28px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
     .topic-btn { flex: 1 1 0; min-width: 0; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; overflow: hidden; }
     .topic-row .topic-btn { height: var(--topic-h); font-size: 8.8px; }
+    .topic-btn.empty-slot { opacity: 0.25; cursor: default; pointer-events: none; background: transparent; border-style: dashed; }
     .topic-badge, .ls-badge { background: transparent; border: none; color: inherit; font-weight: 700; opacity: 0.9; flex-shrink: 0; font-size: 8px; }
     .dropdown-menu { position: absolute; top: calc(100% + 2px); left: 0; min-width: 170px; max-height: 220px; overflow-y: auto; background: var(--panel-bg); border: 1px solid var(--border-col); border-radius: 4px; padding: 2px; z-index: 80; display: none; flex-direction: column; gap: 2px; box-shadow: 0 6px 14px rgba(0,0,0,.45); }
     .dropdown-menu.open { display: flex; }
@@ -175,20 +176,23 @@
     const SOURCES = {
       JWE: { key: "jwe_progress_v1", cache: "vocabu_cache_jwe_v1", url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTFbI_DLh9XXTlqIzy8sN7IApfBIkoG3nBHaYL5jkVISXC2NE4rIMuz7yO8Fo03Cz6sHSUOxZyccFbF/pub?gid=0&single=true&output=csv" },
       JWS: { key: "jws_progress_v1", cache: "vocabu_cache_jws_v1", url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQc9sy1oqTKfuDXaMRaZpwmt5OrwheJTJN7otvW8Z1tDY18L-8GdEydIwzN6LQwML1gwcMplrAmodpM/pub?gid=0&single=true&output=csv" },
-      CS:  { key: "vamos_6d_theme",  cache: "vocabu_cache_cs_v1",  url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3RVcnG1rkvpBK2fpaStdsGt54WIAXjStiT8e0KxDfV_amfxyHODxgP-rsrJcV3RpiLowdHmAIQj_/pub?gid=0&single=true&output=csv" }
+      CS:  { key: "vamos_6d_theme",  cache: "vocabu_cache_cs_v1",  url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3RVcnG1rkvpBK2fpaStdsGt54WIAXjStiT8e0KxDfV_amfxyHODxgP-rsrJcV3RpiLowdHmAIQj_/pub?gid=0&single=true&output=csv" },
+      TH:  { cache: "vocabu_cache_th_v1", url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQPmDylGDrkN6Odu3WzL2iF5g3N1oOCbKWn0kHKzcI6g5yt27ikLjvQDtamsF25wlHo4smjcv5s_5l/pub?gid=0&single=true&output=csv" }
     };
-    const TOPIC_ROWS = [
-      ["Nomen", "Menschen", "Orte", "Natur"],
-      ["Dinge", "Schule", "Verben", "Adjektive"],
-      ["Zahlen & Zeiten", "Satzbausteine", "Sätze & Phrasen"],
-      ["Simple Past"]
-    ];
     const DEFAULT_THEME = { name: "c14-royal-sapphire", label: "C14 Royal Sapphire", vars: null };
     const HEIGHT_KEY = "vocabu_topic_height";
 
     let JWE_DATA = getJSON(SOURCES.JWE.cache, [{ id: "e1", topic: "Nomen", foreign: "conversation", de: "das Gespräch, die Unterhaltung", date: "09.12.2026" }]);
     let JWS_DATA = getJSON(SOURCES.JWS.cache, [{ id: "s1", topic: "Sätze & Phrasen", foreign: "la fiesta", de: "die Feier, die Party", date: "01.12.2026" }]);
     let THEMES   = getJSON(SOURCES.CS.cache, [DEFAULT_THEME]);
+    let TOPIC_ROWS = getJSON(SOURCES.TH.cache, [
+      ["Nomen", "Menschen", "Orte", "Natur"],
+      ["Dinge", "Schule", "Verben", "Adjektive"],
+      ["[leer]", "[leer]", "[leer]", "[leer]"],
+      ["Zahlen & Zeiten", "Satzbausteine", "Sätze & Phrasen"],
+      ["Simple Past", "[leer]", "[leer]"],
+      ["[leer]", "[leer]"]
+    ]);
     let animTimer = null;
 
     const state = { lang: "en", dirEn: "F2D", dirEs: "F2D", topic: "Alle", date: "ALL", status: "unsolved", query: "", searchOpen: false, deck: [], index: 0, flipped: false, themeIdx: 0, topicH: 26, resetTimer: null };
@@ -262,15 +266,21 @@
       }).filter(Boolean);
     }
 
+    function rowsToTopics(rows) {
+      return rows.slice(0, 6).map(r => r.filter(c => c !== "").map(c => c.trim())).filter(r => r.length > 0);
+    }
+
     async function syncSheets() {
       const res = await Promise.allSettled([
         fetch(SOURCES.JWE.url, { cache: "no-store" }).then(r => r.text()),
         fetch(SOURCES.JWS.url, { cache: "no-store" }).then(r => r.text()),
-        fetch(SOURCES.CS.url,  { cache: "no-store" }).then(r => r.text())
+        fetch(SOURCES.CS.url,  { cache: "no-store" }).then(r => r.text()),
+        fetch(SOURCES.TH.url,  { cache: "no-store" }).then(r => r.text())
       ]);
       if (res[0].status === "fulfilled") { const p = rowsToVocab(parseCSV(res[0].value), "e"); if (p.length) { JWE_DATA = p; setJSON(SOURCES.JWE.cache, p); } }
       if (res[1].status === "fulfilled") { const p = rowsToVocab(parseCSV(res[1].value), "s"); if (p.length) { JWS_DATA = p; setJSON(SOURCES.JWS.cache, p); } }
       if (res[2].status === "fulfilled") { const p = rowsToThemes(parseCSV(res[2].value)); if (p.length) { THEMES = [DEFAULT_THEME, ...p.filter(t => t.label !== DEFAULT_THEME.label)]; setJSON(SOURCES.CS.cache, THEMES); } }
+      if (res[3].status === "fulfilled") { const p = rowsToTopics(parseCSV(res[3].value)); if (p.length) { TOPIC_ROWS = p; setJSON(SOURCES.TH.cache, p); } }
       update();
       toast(`En ${JWE_DATA.length}, Es ${JWS_DATA.length}`, 3000);
     }
@@ -328,13 +338,22 @@
       $("btn-topic-alle").classList.toggle("active", state.topic === "Alle");
       const grid = $("topics-grid"); grid.innerHTML = "";
       TOPIC_ROWS.forEach(row => {
-        const vis = row.filter(t => !(state.lang === "es" && t === "Simple Past"));
-        if (!vis.length) return;
+        if (!row.length) return;
         const rEl = document.createElement("div"); rEl.className = "topic-row";
-        vis.forEach(t => {
-          const b = document.createElement("button"); b.type = "button"; b.className = "topic-btn" + (state.topic === t ? " active" : "");
-          b.innerHTML = `<span class="topic-label">${t}</span><span class="topic-badge">${tCounts[t] || 0}</span>`;
-          b.onclick = () => { state.topic = t; state.index = 0; update(); };
+        row.forEach(t => {
+          const isEmpty = !t || t.toLowerCase() === "[leer]" || (state.lang === "es" && t === "Simple Past");
+          const cnt = isEmpty ? 0 : (tCounts[t] || 0);
+          const b = document.createElement("button"); b.type = "button";
+          if (!isEmpty && cnt > 0) {
+            b.className = "topic-btn" + (state.topic === t ? " active" : "");
+            b.innerHTML = `<span class="topic-label">${t}</span><span class="topic-badge">${cnt}</span>`;
+            b.onclick = () => { state.topic = t; state.index = 0; update(); };
+          } else {
+            b.className = "topic-btn empty-slot";
+            b.disabled = true;
+            b.setAttribute("aria-hidden", "true");
+            b.innerHTML = `<span class="topic-label"></span>`;
+          }
           rEl.appendChild(b);
         });
         grid.appendChild(rEl);
